@@ -1,0 +1,4851 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "artifacts": [
+        {
+          "hashes": {
+            "sha-256": "337fb44d44806c03a9ad07ee555d16d65a2e0bae3bd87774d34e56c6a5a26965"
+          },
+          "length": 2567,
+          "location": {
+            "uri": "valid_minimal.xlsx"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "descriptor": {
+                "id": "B-SCH-001",
+                "index": 37
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "E-NAT-001",
+                "index": 62
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "E-RTR-001",
+                "index": 64
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "F-VAL-001",
+                "index": 68
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "G-PRV-001",
+                "index": 69
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "G-SRC-001",
+                "index": 70
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "H-UX-001",
+                "index": 71
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "I-NEST-001",
+                "index": 78
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "I-VBA-001",
+                "index": 85
+              },
+              "level": "warning",
+              "message": {
+                "text": "NOT_TESTED: capability not implemented in this build"
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "axes": {
+          "financial": "NOT_TESTED",
+          "numerical": "PASS",
+          "provenance": "NOT_TESTED",
+          "security": "INCOMPLETE",
+          "sourcing": "NOT_TESTED",
+          "submission": "NOT_TESTED",
+          "technical": "INCOMPLETE",
+          "user_experience": "INCOMPLETE"
+        },
+        "full_verification": false,
+        "profile": "general",
+        "profile_version": "1.0",
+        "statement": "No failure was found among the tests that ran, but required coverage is missing. This is NOT a pass.",
+        "verdict": "INCOMPLETE"
+      },
+      "results": [
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "File has 2567 bytes."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-INT-001 --profile general",
+              "independent": "wc -c valid_minimal.xlsx"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "A-INT-001",
+          "ruleIndex": 0
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ZIP container detected."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "evidence": [
+              {
+                "kind": "file",
+                "location": {
+                  "byte_offset": 0
+                },
+                "observed": "ZIP signature 504b0304 at offset 0"
+              }
+            ],
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-INT-002 --profile general",
+              "independent": "xxd -l 16 valid_minimal.xlsx"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "A-INT-002",
+          "ruleIndex": 1
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Extension '.xlsx' is allowed and consistent with container 'zip'."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-INT-003 --profile general",
+              "independent": "file valid_minimal.xlsx"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "A-INT-003",
+          "ruleIndex": 2
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "8 XML parts are well-formed."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-XML-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | head -c 2000"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "A-XML-001",
+          "ruleIndex": 3
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No DTD or entity declarations in 8 XML parts."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-XML-002 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | head -c 2000"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "A-XML-002",
+          "ruleIndex": 4
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 8 XML parts within the nesting limit."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-XML-003 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | head -c 2000"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "A-XML-003",
+          "ruleIndex": 5
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 8 XML parts use UTF-8 or UTF-16."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-XML-004 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | head -c 2000"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "A-XML-004",
+          "ruleIndex": 6
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No XInclude elements in 8 XML parts."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-XML-005 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | head -c 2000"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "A-XML-005",
+          "ruleIndex": 7
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "8 central directory records parsed; end record consistent."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-001 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "A-ZIP-001",
+          "ruleIndex": 8
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 8 entry names are <= 1024 bytes."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-002 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "A-ZIP-002",
+          "ruleIndex": 9
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All entry names are unique."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-003 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "A-ZIP-003",
+          "ruleIndex": 10
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No case or normalisation collisions."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-004 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "A-ZIP-004",
+          "ruleIndex": 11
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No unsafe entry paths."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-005 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "A-ZIP-005",
+          "ruleIndex": 12
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No symbolic-link entries."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-006 --profile general",
+              "independent": "zipinfo valid_minimal.xlsx"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "A-ZIP-006",
+          "ruleIndex": 13
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No encrypted entries."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-007 --profile general",
+              "independent": "zipinfo -v valid_minimal.xlsx"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "A-ZIP-007",
+          "ruleIndex": 14
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All entries use stored or deflate compression."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-008 --profile general",
+              "independent": "zipinfo -v valid_minimal.xlsx"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "A-ZIP-008",
+          "ruleIndex": 15
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 8 local headers agree with the central directory."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-009 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "A-ZIP-009",
+          "ruleIndex": 16
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No entries overlap."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-010 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "A-ZIP-010",
+          "ruleIndex": 17
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Every byte belongs to an entry, the central directory or the end record."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-011 --profile general",
+              "independent": "xxd valid_minimal.xlsx | head"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "A-ZIP-011",
+          "ruleIndex": 18
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "3273 bytes inflated in total; all entries within limits."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-012 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "A-ZIP-012",
+          "ruleIndex": 19
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 8 entries match their CRC-32 and size."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-013 --profile general",
+              "independent": "python3 -m zipfile -t valid_minimal.xlsx"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "A-ZIP-013",
+          "ruleIndex": 20
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No nested ZIP or OLE/CFB containers found."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "No nested ZIP or OLE/CFB containers found.",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only A-ZIP-014 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "A-ZIP-014",
+          "ruleIndex": 21
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No calcChain.xml. This is permitted: the calculation chain is optional and Excel rebuilds it on load. Not a defect and not evidence of authorship."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "No calcChain.xml. This is permitted: the calculation chain is optional and Excel rebuilds it on load. Not a defect and not evidence of authorship.",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-CALC-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/calcChain.xml | head -c 2000"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "B-CALC-001",
+          "ruleIndex": 22
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "[Content_Types].xml present and valid at the root level."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-OPC-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx '[Content_Types].xml'"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "B-OPC-001",
+          "ruleIndex": 23
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "2 Default and 5 Override declarations are valid."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-OPC-002 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx '[Content_Types].xml'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "B-OPC-002",
+          "ruleIndex": 24
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 7 parts have a content type."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-OPC-003 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx '[Content_Types].xml'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "B-OPC-003",
+          "ruleIndex": 25
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 8 part names are valid."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-OPC-004 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "B-OPC-004",
+          "ruleIndex": 26
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Every part is reachable from the package root."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-PKG-001 --profile general",
+              "independent": "unzip -l valid_minimal.xlsx '*.rels' && unzip -p valid_minimal.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "B-PKG-001",
+          "ruleIndex": 27
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Workbook content type matches '.xlsx'."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-PKG-002 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx '[Content_Types].xml'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "B-PKG-002",
+          "ruleIndex": 28
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "2 SpreadsheetML part(s) use the Transitional namespace."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-PKG-003 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml | head -c 600"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "B-PKG-003",
+          "ruleIndex": 29
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "0 part(s) with mc:Ignorable checked; all prefixes declared."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-PKG-004 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | head -c 800"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "B-PKG-004",
+          "ruleIndex": 30
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "_rels/.rels",
+                  "kind": "resource"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Main workbook part is 'xl/workbook.xml'."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "evidence": [
+              {
+                "kind": "relationship",
+                "location": {
+                  "part": "_rels/.rels",
+                  "relationship_id": "rId1"
+                },
+                "note": "Type=http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument Target=xl/workbook.xml",
+                "observed": "resolves to xl/workbook.xml"
+              }
+            ],
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-REL-001 --profile general",
+              "independent": "unzip -l valid_minimal.xlsx '*.rels' && unzip -p valid_minimal.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "B-REL-001",
+          "ruleIndex": 31
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "5 relationships in 2 relationship parts are well-formed."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-REL-002 --profile general",
+              "independent": "unzip -l valid_minimal.xlsx '*.rels' && unzip -p valid_minimal.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "B-REL-002",
+          "ruleIndex": 32
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 5 internal relationship targets exist."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-REL-003 --profile general",
+              "independent": "unzip -l valid_minimal.xlsx '*.rels' && unzip -p valid_minimal.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "B-REL-003",
+          "ruleIndex": 33
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "5 relationship(s) checked; 0 of unlisted types not checked."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-REL-004 --profile general",
+              "independent": "unzip -l valid_minimal.xlsx '*.rels' && unzip -p valid_minimal.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "B-REL-004",
+          "ruleIndex": 34
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Every relationship part has an existing source part."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-REL-005 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "B-REL-005",
+          "ruleIndex": 35
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No relationship targets a forbidden part."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-REL-006 --profile general",
+              "independent": "unzip -l valid_minimal.xlsx '*.rels' && unzip -p valid_minimal.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "B-REL-006",
+          "ruleIndex": 36
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Planned stage 6 (.NET OpenXmlValidator bridge)."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-SCH-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only B-SCH-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "B-SCH-001",
+          "ruleIndex": 37
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 1 sheets resolve to sheet parts."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-WB-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml xl/_rels/workbook.xml.rels"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "B-WB-001",
+          "ruleIndex": 38
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "1 sheet names are valid and unique."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-WB-002 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "B-WB-002",
+          "ruleIndex": 39
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "1 sheetId values are unique positive integers."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-WB-003 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "B-WB-003",
+          "ruleIndex": 40
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "1 visible sheet(s); 0 hidden."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only B-WB-004 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "B-WB-004",
+          "ruleIndex": 41
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "xl/workbook.xml",
+                  "kind": "resource"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Automatic, full-precision calculation without iteration."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "evidence": [
+              {
+                "kind": "package-part",
+                "location": {
+                  "part": "xl/workbook.xml"
+                },
+                "observed": "calcPr {'calcId': '191029'}"
+              }
+            ],
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only C-CALC-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml | grep -o '<calcPr[^>]*>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "C-CALC-001",
+          "ruleIndex": 42
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No very hidden sheets or hidden user-defined names (0 ordinary hidden sheet(s) listed)."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only C-HID-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml | grep -oE 'state=\"veryHidden\"|<definedName[^>]*hidden=\"1\"[^>]*>'"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "C-HID-001",
+          "ruleIndex": 43
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "1 worksheet(s) scanned: 3 populated cells, 1 formulas."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only C-INV-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --json | jq .inventory"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "C-INV-001",
+          "ruleIndex": 44
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The workbook defines no names."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "The workbook defines no names.",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only C-NAME-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml | grep -o '<definedName[^<]*</definedName>'"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "C-NAME-001",
+          "ruleIndex": 45
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Inputs",
+                  "kind": "element"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "1 sheet(s) classified; 1 with LOW confidence (declare them in the profile's sheet_roles)."
+          },
+          "properties": {
+            "confidence": "LOW",
+            "eae_status": "PASS",
+            "evidence": [
+              {
+                "kind": "sheet",
+                "location": {
+                  "sheet": "Inputs"
+                },
+                "note": "1 formulas, 2 numeric constants, 0 text cells; referenced 0 time(s) from other sheets, refers to other sheets 0 time(s); the sheet name suggests 'input'",
+                "observed": "role=mixed confidence=LOW"
+              }
+            ],
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only C-ROLE-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --json | jq .inventory.sheet_roles"
+            },
+            "severity": "INFO"
+          },
+          "ruleId": "C-ROLE-001",
+          "ruleIndex": 46
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 1 formula cells carry cached results (not verified; see E-REC-001)."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-CACHE-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | grep -o '<c r=\"<cell>\"[^/]*</c>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "D-CACHE-001",
+          "ruleIndex": 47
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No circular references among 1 formula cells (0 graph edges)."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-CYC-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "D-CYC-001",
+          "ruleIndex": 48
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No stored error values in 3 cells (cached values only; see E-REC-001 for recalculation)."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-ERR-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | grep -o '<c r=\"<cell>\"[^/]*</c>'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "D-ERR-001",
+          "ruleIndex": 49
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No function calls in formulas."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-FN-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "D-FN-001",
+          "ruleIndex": 50
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No post-2007 function is stored without its _xlfn. prefix."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-FN-002 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "D-FN-002",
+          "ruleIndex": 51
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 1 formula cells (1 distinct texts) and 0 defined names were parsed."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-FRM-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "D-FRM-001",
+          "ruleIndex": 52
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No hard-coded numbers in arithmetic."
+          },
+          "properties": {
+            "confidence": "LOW",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-HC-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "D-HC-001",
+          "ruleIndex": 53
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "All 0 labelled single-value inputs are read by the model."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-INP-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "D-INP-001",
+          "ruleIndex": 54
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No typed copy of an input is used in its place (unique, distinctive matches only)."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-INP-002 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "D-INP-002",
+          "ruleIndex": 55
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No typed value equals what its row's formula would give in its place."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-INP-003 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "D-INP-003",
+          "ruleIndex": 56
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No pattern breaks among 1 formula cells."
+          },
+          "properties": {
+            "confidence": "LOW",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-PAT-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "D-PAT-001",
+          "ruleIndex": 57
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No typed numbers between identical formulas."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-PAT-002 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "D-PAT-002",
+          "ruleIndex": 58
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Every reference a formula uses resolves to an existing sheet, name or table."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-REF-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "D-REF-001",
+          "ruleIndex": 59
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No sensitivity grid with a typed, evenly stepped axis was found."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "No sensitivity grid with a typed, evenly stepped axis was found.",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-SENS-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "D-SENS-001",
+          "ruleIndex": 60
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No volatile functions."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only D-VOL-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "D-VOL-001",
+          "ruleIndex": 61
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Planned stage 7 (optional Windows Excel Desktop agent). Never inferred from parser success."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only E-NAT-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only E-NAT-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "E-NAT-001",
+          "ruleIndex": 62
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Every stored formula result was reproduced independently. Coverage: 1 of 1 stored results recalculated by the built-in evaluator."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only E-REC-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'  (shows the formula, stored value and inputs)"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "E-REC-001",
+          "ruleIndex": 63
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Manual today: save a copy in Excel, then run 'eae diff ORIGINAL RESAVED' (formulas, values, names, sheets, calc settings). Automated native save planned for stage 7."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only E-RTR-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only E-RTR-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "E-RTR-001",
+          "ruleIndex": 64
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No check formulas were found."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "No check formulas were found.",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only F-CHK-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "F-CHK-001",
+          "ruleIndex": 65
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No check formulas were found (formulas comparing two amounts that are labelled as checks or return OK/Error text)."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "No check formulas were found (formulas comparing two amounts that are labelled as checks or return OK/Error text).",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only F-CTL-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'  (then change one listed input on a copy in Excel)"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "F-CTL-001",
+          "ruleIndex": 66
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No period-based line items were found (no header row with three or more increasing years or period-end dates and labelled rows beneath it)."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "No period-based line items were found (no header row with three or more increasing years or period-end dates and labelled rows beneath it).",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only F-FIN-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "F-FIN-001",
+          "ruleIndex": 67
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Planned stage 5."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only F-VAL-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only F-VAL-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "F-VAL-001",
+          "ruleIndex": 68
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Planned stage 6."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only G-PRV-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only G-PRV-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "G-PRV-001",
+          "ruleIndex": 69
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Planned stage 8."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only G-SRC-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only G-SRC-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "G-SRC-001",
+          "ruleIndex": 70
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Planned stage 6."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only H-UX-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only H-UX-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "H-UX-001",
+          "ruleIndex": 71
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No external relationships other than hyperlinks."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-EXT-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx 'xl/externalLinks/_rels/*'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "I-EXT-001",
+          "ruleIndex": 72
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No data connection or query table parts."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-EXT-002 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "I-EXT-002",
+          "ruleIndex": 73
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No DDE, code-calling or external-data functions in formulas."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-FRM-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "I-FRM-001",
+          "ruleIndex": 74
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "0 external hyperlink(s) checked; none use risky schemes."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-HYP-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx 'xl/worksheets/_rels/*'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "I-HYP-001",
+          "ruleIndex": 75
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No VBA project or macro-sheet parts found (by name, content type or relationship)."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-MAC-001 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "I-MAC-001",
+          "ruleIndex": 76
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "0 defined names checked; none are auto-run names."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-MAC-002 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx xl/workbook.xml | grep -io 'definedName[^>]*auto_[a-z]*'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "I-MAC-002",
+          "ruleIndex": 77
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Planned stage 6."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-NEST-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only I-NEST-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "I-NEST-001",
+          "ruleIndex": 78
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No embedded OLE objects or ActiveX controls."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-OLE-001 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "I-OLE-001",
+          "ruleIndex": 79
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No local user-folder or UNC paths found in XML parts."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-PII-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | grep -aoE '[A-Za-z]:\\\\Users\\\\[^\\\\]+'"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "I-PII-001",
+          "ruleIndex": 80
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No personal identifiers found in properties, comments or cell text."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-PII-002 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx docProps/core.xml"
+            },
+            "severity": "MINOR"
+          },
+          "ruleId": "I-PII-002",
+          "ruleIndex": 81
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No credential or key patterns found."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-SEC-002 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | grep -aoiE 'password=[^;]+'"
+            },
+            "severity": "CRITICAL"
+          },
+          "ruleId": "I-SEC-002",
+          "ruleIndex": 82
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No package digital signature parts."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "No package digital signature parts.",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-SIG-001 --profile general",
+              "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" valid_minimal.xlsx"
+            },
+            "severity": "INFO"
+          },
+          "ruleId": "I-SIG-001",
+          "ruleIndex": 83
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "8 entries sniffed; no executable signatures."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-SNF-001 --profile general",
+              "independent": "unzip -p valid_minimal.xlsx <part> | xxd | head -2"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "I-SNF-001",
+          "ruleIndex": 84
+        },
+        {
+          "kind": "open",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Not implemented in this build. Planned stage 6."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_TESTED",
+            "reason": "capability not implemented in this build",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only I-VBA-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --only I-VBA-001"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "I-VBA-001",
+          "ruleIndex": 85
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "No functions are used in formulas or defined names."
+          },
+          "properties": {
+            "confidence": "MEDIUM",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "No functions are used in formulas or defined names.",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only J-CMP-001 --profile general",
+              "independent": "eae trace valid_minimal.xlsx '<sheet>!<cell>'"
+            },
+            "severity": "MAJOR"
+          },
+          "ruleId": "J-CMP-001",
+          "ruleIndex": 86
+        },
+        {
+          "kind": "pass",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The audit ran to completion inside the worker."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "PASS",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only K-ENG-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --timeout 600 --memory-mb 4096"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "K-ENG-001",
+          "ruleIndex": 87
+        },
+        {
+          "kind": "notApplicable",
+          "level": "none",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "valid_minimal.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Profile 'general' defines no submission constraints."
+          },
+          "properties": {
+            "confidence": "HIGH",
+            "eae_status": "NOT_APPLICABLE",
+            "reason": "Profile 'general' defines no submission constraints.",
+            "reproduce": {
+              "engine": "eae audit valid_minimal.xlsx --only K-SUB-001 --profile general",
+              "independent": "eae audit valid_minimal.xlsx --profile <profile> --only K-SUB-001"
+            },
+            "severity": "BLOCKER"
+          },
+          "ruleId": "K-SUB-001",
+          "ruleIndex": 88
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Excel Assurance Engine",
+          "properties": {
+            "rule_catalog_version": "2026.10.9"
+          },
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A zero-byte upload cannot be a workbook; it usually indicates a failed transfer."
+              },
+              "help": {
+                "text": "Re-export or re-upload the workbook."
+              },
+              "id": "A-INT-001",
+              "name": "AINT001",
+              "properties": {
+                "axis": "technical",
+                "category": "intake",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Input file is non-empty"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "OOXML workbooks are ZIP packages. OLE2/CFB containers are either legacy .xls or encrypted / rights-managed OOXML, which this engine never decrypts."
+              },
+              "help": {
+                "text": "Provide an unencrypted .xlsx/.xlsm. If encrypted, supply an authorised decrypted copy."
+              },
+              "id": "A-INT-002",
+              "name": "AINT002",
+              "properties": {
+                "axis": "technical",
+                "category": "intake",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Container is a supported OOXML (ZIP) package"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Extensions select the application's trust behaviour; a mismatch can hide macros or legacy formats."
+              },
+              "help": {
+                "text": "Save the workbook in an allowed format with the matching extension."
+              },
+              "id": "A-INT-003",
+              "name": "AINT003",
+              "properties": {
+                "axis": "technical",
+                "category": "intake",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "File extension is allowed by the profile and consistent with the container"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A malformed part makes Excel refuse the file or 'repair' it by discarding content."
+              },
+              "help": {
+                "text": "Re-save from the authoring application; never patch XML by hand without a diff."
+              },
+              "id": "A-XML-001",
+              "name": "AXML001",
+              "properties": {
+                "axis": "technical",
+                "category": "xml",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "XML parts are well-formed"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "OOXML never needs a DTD. DOCTYPE and ENTITY declarations enable external entity (XXE) reads and billion-laughs expansion in vulnerable consumers."
+              },
+              "help": {
+                "text": "Reject the file."
+              },
+              "id": "A-XML-002",
+              "name": "AXML002",
+              "properties": {
+                "axis": "security",
+                "category": "xml",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "No DTD or entity declarations (XXE / entity expansion)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Pathologically deep nesting exhausts recursive consumers (stack exhaustion)."
+              },
+              "help": {
+                "text": "Reject the file."
+              },
+              "id": "A-XML-003",
+              "name": "AXML003",
+              "properties": {
+                "axis": "security",
+                "category": "xml",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "XML nesting depth within limit"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "OPC requires XML parts to use UTF-8 or UTF-16."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "A-XML-004",
+              "name": "AXML004",
+              "properties": {
+                "axis": "technical",
+                "category": "xml",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "XML parts are encoded as UTF-8 or UTF-16"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "XInclude can pull external content into a document in consumers that process it; OOXML does not use it."
+              },
+              "help": {
+                "text": "Reject the file."
+              },
+              "id": "A-XML-005",
+              "name": "AXML005",
+              "properties": {
+                "axis": "security",
+                "category": "xml",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "No XInclude elements"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Truncated or inconsistent archives are read differently by different tools; Excel may refuse or 'repair' them, silently discarding content."
+              },
+              "help": {
+                "text": "Re-save the workbook from the authoring application; do not hand-repack the archive."
+              },
+              "id": "A-ZIP-001",
+              "name": "AZIP001",
+              "properties": {
+                "axis": "technical",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "ZIP end record and central directory are readable and consistent"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Oversized entry names are used to exhaust parsers and to hide content in listings."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "A-ZIP-002",
+              "name": "AZIP002",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Entry names are within the configured length limit"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "With duplicate names, different readers pick different copies: a reviewer and Excel can see different content in the same file."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "A-ZIP-003",
+              "name": "AZIP003",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "No duplicate entry names"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "OPC part names are compared case-insensitively; names that differ only by case or Unicode normalisation are the same part to a conforming consumer."
+              },
+              "help": {
+                "text": "Remove or rename the colliding part after confirming which copy is authoritative."
+              },
+              "id": "A-ZIP-004",
+              "name": "AZIP004",
+              "properties": {
+                "axis": "technical",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "No case-insensitive or Unicode-normalisation name collisions"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Absolute paths, '..' segments, drive letters and backslashes can write outside an extraction directory in naive tools (zip-slip)."
+              },
+              "help": {
+                "text": "Reject the file; re-export cleanly."
+              },
+              "id": "A-ZIP-005",
+              "name": "AZIP005",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "No unsafe entry paths (zip-slip)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Symlink entries can redirect extraction to arbitrary filesystem locations; OOXML never needs them."
+              },
+              "help": {
+                "text": "Reject the file."
+              },
+              "id": "A-ZIP-006",
+              "name": "AZIP006",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "No symbolic-link entries"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "OPC packages must not use ZIP encryption; encrypted entries cannot be inspected."
+              },
+              "help": {
+                "text": "Remove ZIP encryption."
+              },
+              "id": "A-ZIP-007",
+              "name": "AZIP007",
+              "properties": {
+                "axis": "technical",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "No ZIP-level encrypted entries"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "OPC permits only the stored (0) and deflate (8) methods; anything else is unreadable to Office."
+              },
+              "help": {
+                "text": "Re-save the workbook."
+              },
+              "id": "A-ZIP-008",
+              "name": "AZIP008",
+              "properties": {
+                "axis": "technical",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Only stored or deflate compression is used"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Streaming readers use local headers, Office uses the central directory. Disagreement means two tools can extract different files from the same archive."
+              },
+              "help": {
+                "text": "Reject; re-save from the authoring application."
+              },
+              "id": "A-ZIP-009",
+              "name": "AZIP009",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Local headers agree with the central directory"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Overlapping entries are the basis of non-recursive ZIP bombs and of hiding one part inside another."
+              },
+              "help": {
+                "text": "Reject the file."
+              },
+              "id": "A-ZIP-010",
+              "name": "AZIP010",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "No overlapping entries"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Bytes before the first entry, between entries, or after the end record let one file be valid as two formats (polyglot) or carry content no listing shows."
+              },
+              "help": {
+                "text": "Reject or re-save from the authoring application."
+              },
+              "id": "A-ZIP-011",
+              "name": "AZIP011",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "No data outside the ZIP structure (polyglot / hidden content)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Declared sizes can lie. Limits are enforced on bytes actually produced while inflating."
+              },
+              "help": {
+                "text": "Reject the file, or for a trusted, explained workbook raise the profile limits max_entry_uncompressed, max_total_uncompressed, max_ratio or ratio_floor_bytes in a custom profile."
+              },
+              "id": "A-ZIP-012",
+              "name": "AZIP012",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Decompressed sizes and ratios stay within limits (ZIP bomb guard)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A CRC or size mismatch means corruption or tampering after the archive was written."
+              },
+              "help": {
+                "text": "Obtain an uncorrupted copy; do not repair by repacking."
+              },
+              "id": "A-ZIP-013",
+              "name": "AZIP013",
+              "properties": {
+                "axis": "technical",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Every entry decompresses with matching CRC-32 and size"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Embedded ZIP or OLE/CFB payloads can carry their own macros, links or malware."
+              },
+              "help": {
+                "text": "Inspect embedded objects separately, or remove them in the authoring application."
+              },
+              "id": "A-ZIP-014",
+              "name": "AZIP014",
+              "properties": {
+                "axis": "security",
+                "category": "container",
+                "confidence": "HIGH",
+                "layer": "A",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Nested containers are identified (not recursively inspected in this build)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "calcChain.xml is OPTIONAL: its absence is legal, is not corruption and is not evidence of how the file was authored (Excel rebuilds the chain at load). A chain that names non-existent sheets is stale and can trigger Excel's repair prompt."
+              },
+              "help": {
+                "text": "Let Excel rebuild the chain (remove calcChain.xml and its relationship in a reviewed re-save)."
+              },
+              "id": "B-CALC-001",
+              "name": "BCALC001",
+              "properties": {
+                "axis": "technical",
+                "category": "calculation",
+                "confidence": "MEDIUM",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "calcChain.xml, if present, refers only to existing sheets"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Without a valid content-types stream no part has a defined type; Excel refuses or repairs."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-OPC-001",
+              "name": "BOPC001",
+              "properties": {
+                "axis": "technical",
+                "category": "package",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "[Content_Types].xml is present, parseable and in the OPC namespace"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Duplicate or incomplete declarations are ambiguous; overrides for absent parts indicate a package assembled or edited outside the authoring application."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-OPC-002",
+              "name": "BOPC002",
+              "properties": {
+                "axis": "technical",
+                "category": "package",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Content-type declarations are unique, complete and refer to existing parts"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A part without a content type is not a valid OPC part; Excel shows a repair prompt."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-OPC-003",
+              "name": "BOPC003",
+              "properties": {
+                "axis": "technical",
+                "category": "package",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Every part has a content type"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Invalid part names (empty segments, trailing dots, encoded separators) are rejected or remapped inconsistently by consumers."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-OPC-004",
+              "name": "BOPC004",
+              "properties": {
+                "axis": "technical",
+                "category": "package",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Part names follow the OPC part-name grammar"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Parts no relationship chain reaches are invisible to Excel but still travel with the file; they can carry stale or hidden data."
+              },
+              "help": {
+                "text": "Inspect orphaned parts; remove them in a reviewed re-save if they are not needed."
+              },
+              "id": "B-PKG-001",
+              "name": "BPKG001",
+              "properties": {
+                "axis": "technical",
+                "category": "package",
+                "confidence": "MEDIUM",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "No orphaned parts (unreachable from the package root)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A macro-enabled workbook renamed to .xlsx (or vice versa) misleads users and gatekeepers; Excel refuses to open such files."
+              },
+              "help": {
+                "text": "Save with the extension that matches the workbook type."
+              },
+              "id": "B-PKG-002",
+              "name": "BPKG002",
+              "properties": {
+                "axis": "technical",
+                "category": "package",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Workbook content type matches the file extension"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A wrong root namespace makes the part unreadable; mixing Strict and Transitional namespaces in one package is not a valid conformance class."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-PKG-003",
+              "name": "BPKG003",
+              "properties": {
+                "axis": "technical",
+                "category": "package",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "SpreadsheetML parts use the correct root namespace consistently"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Markup Compatibility requires every prefix listed in mc:Ignorable to be a declared namespace; otherwise conforming consumers must treat the part as an error."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-PKG-004",
+              "name": "BPKG004",
+              "properties": {
+                "axis": "technical",
+                "category": "package",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "mc:Ignorable prefixes are declared"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Excel locates the workbook only through the officeDocument relationship in _rels/.rels."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-REL-001",
+              "name": "BREL001",
+              "properties": {
+                "axis": "technical",
+                "category": "relationships",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Package root relationships identify exactly one main workbook part"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Duplicate or missing relationship Ids make references ambiguous; Excel repairs such files."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-REL-002",
+              "name": "BREL002",
+              "properties": {
+                "axis": "technical",
+                "category": "relationships",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Relationship parts are well-formed (namespace, attributes, unique valid Ids)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A dangling relationship points to content that does not exist; Excel repairs or refuses."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-REL-003",
+              "name": "BREL003",
+              "properties": {
+                "axis": "technical",
+                "category": "relationships",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Internal relationship targets resolve to existing parts"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A worksheet relationship pointing at a styles part (for example) breaks loading."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-REL-004",
+              "name": "BREL004",
+              "properties": {
+                "axis": "technical",
+                "category": "relationships",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Relationship targets have the content type their relationship type requires"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "A .rels part whose source part is missing is a leftover from incomplete editing."
+              },
+              "help": {
+                "text": "Remove the orphan relationships part after confirming it is unused."
+              },
+              "id": "B-REL-005",
+              "name": "BREL005",
+              "properties": {
+                "axis": "technical",
+                "category": "relationships",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "Relationship parts belong to existing source parts"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "OPC forbids relationships to the content-types stream or to relationship parts."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-REL-006",
+              "name": "BREL006",
+              "properties": {
+                "axis": "technical",
+                "category": "relationships",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "No relationship targets [Content_Types].xml or a relationships part"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "B-SCH-001",
+              "name": "BSCH001",
+              "properties": {
+                "axis": "technical",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Schema validation of every part against ECMA-376 (Open XML SDK OpenXmlValidator or XSD)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Each <sheet r:id> must reference a worksheet/chartsheet/dialogsheet/macrosheet relationship whose target exists, or the sheet cannot load."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-WB-001",
+              "name": "BWB001",
+              "properties": {
+                "axis": "technical",
+                "category": "workbook",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Workbook sheet entries resolve to sheet parts"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Excel requires sheet names of 1-31 characters, without []:*?/\\, not beginning or ending with an apostrophe, and unique ignoring case."
+              },
+              "help": {
+                "text": "Rename the sheet in Excel."
+              },
+              "id": "B-WB-002",
+              "name": "BWB002",
+              "properties": {
+                "axis": "technical",
+                "category": "workbook",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Sheet names are valid and unique"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Duplicate or invalid sheetId values break calcChain and defined-name scoping."
+              },
+              "help": {
+                "text": "Re-save from the authoring application."
+              },
+              "id": "B-WB-003",
+              "name": "BWB003",
+              "properties": {
+                "axis": "technical",
+                "category": "workbook",
+                "confidence": "HIGH",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "sheetId values are unique positive integers"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A workbook whose sheets are all hidden or veryHidden is unusable without repair or VBA."
+              },
+              "help": {
+                "text": "Unhide at least one sheet in Excel."
+              },
+              "id": "B-WB-004",
+              "name": "BWB004",
+              "properties": {
+                "axis": "user_experience",
+                "category": "workbook",
+                "confidence": "MEDIUM",
+                "layer": "B",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "At least one sheet is visible"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "'Set precision as displayed' permanently rounds stored values at the next recalculation; manual calculation mode lets saved results go stale; iterative calculation hides circular references unless convergence is documented."
+              },
+              "help": {
+                "text": "File > Options > Formulas: automatic calculation, full precision; document any intended iteration."
+              },
+              "id": "C-CALC-001",
+              "name": "CCALC001",
+              "properties": {
+                "axis": "numerical",
+                "category": "calculation",
+                "confidence": "HIGH",
+                "layer": "C",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Calculation settings do not silently alter or freeze results"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "'veryHidden' sheets and hidden names cannot be revealed from Excel's normal interface, so a reviewer may never see the logic or data they contain."
+              },
+              "help": {
+                "text": "Unhide (VBA editor or a reviewed re-save) or document why the content is hidden."
+              },
+              "id": "C-HID-001",
+              "name": "CHID001",
+              "properties": {
+                "axis": "user_experience",
+                "category": "hidden-content",
+                "confidence": "HIGH",
+                "layer": "C",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "Very hidden sheets and hidden user-defined names"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Every later check depends on a complete inventory; a sheet that could not be scanned is a gap that must be visible."
+              },
+              "help": {
+                "text": "If a sheet could not be scanned, see the related A-/B- rules for the cause."
+              },
+              "id": "C-INV-001",
+              "name": "CINV001",
+              "properties": {
+                "axis": "technical",
+                "category": "inventory",
+                "confidence": "HIGH",
+                "layer": "C",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Workbook inventory completed for every worksheet"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "A defined name that refers to #REF!, #NAME? or another error, to a missing sheet or to an undefined name is broken; hidden ones are invisible in Name Manager's default view yet show in any review tool. One that no formula uses is clutter that a reviewer still counts."
+              },
+              "help": {
+                "text": "Delete the unused broken names (`eae fix` does this): Formulas > Name Manager, filter 'Names with Errors'."
+              },
+              "id": "C-NAME-001",
+              "name": "CNAME001",
+              "properties": {
+                "axis": "numerical",
+                "category": "names",
+                "confidence": "HIGH",
+                "layer": "C",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "No broken defined names are left unused"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Financial checks need to know which sheets are inputs, calculations and outputs; mixed sheets (typed inputs among formulas) are a common source of error."
+              },
+              "help": {
+                "text": "Declare roles in the profile when discovery is LOW confidence."
+              },
+              "id": "C-ROLE-001",
+              "name": "CROLE001",
+              "properties": {
+                "axis": "technical",
+                "category": "inventory",
+                "confidence": "LOW",
+                "layer": "C",
+                "rule_version": "1.0",
+                "severity": "INFO"
+              },
+              "shortDescription": {
+                "text": "Sheet roles discovered"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A formula without a cached value has no result until a spreadsheet engine recalculates it, so viewers, previews and graders that do not recalculate see blanks. This is NOT evidence of how or by whom the file was made."
+              },
+              "help": {
+                "text": "Open in Excel, recalculate (Ctrl+Alt+F9) and save."
+              },
+              "id": "D-CACHE-001",
+              "name": "DCACHE001",
+              "properties": {
+                "axis": "numerical",
+                "category": "caches",
+                "confidence": "HIGH",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Formula cells carry cached results"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A circular reference has no well-defined result unless iterative calculation is deliberately enabled and converges; with iteration off Excel returns 0 or the last value and warns on open."
+              },
+              "help": {
+                "text": "Break the loop (move the feedback into an explicit input or a copy-paste-values step), or enable iterative calculation deliberately and document convergence."
+              },
+              "id": "D-CYC-001",
+              "name": "DCYC001",
+              "properties": {
+                "axis": "numerical",
+                "category": "formula-graph",
+                "confidence": "HIGH",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "No circular references"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Cells whose saved value is #REF!, #DIV/0!, #VALUE!, #NAME? etc. are broken results that propagate into totals and outputs."
+              },
+              "help": {
+                "text": "Fix the formula or its inputs; avoid masking with IFERROR unless the fallback is intended."
+              },
+              "id": "D-ERR-001",
+              "name": "DERR001",
+              "properties": {
+                "axis": "numerical",
+                "category": "errors",
+                "confidence": "MEDIUM",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "No stored formula error values"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A function Excel does not know evaluates to #NAME?; add-in (_xll.) and external user functions only work where that add-in or workbook is installed."
+              },
+              "help": {
+                "text": "Replace the function, or document the add-in the workbook requires."
+              },
+              "id": "D-FN-001",
+              "name": "DFN001",
+              "properties": {
+                "axis": "numerical",
+                "category": "functions",
+                "confidence": "MEDIUM",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Functions are known Excel worksheet functions"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Functions added after Excel 2007 (XLOOKUP, IFS, TEXTJOIN, FILTER, STDEV.S ...) are stored as _xlfn.NAME. A file that stores the bare name (typical of generated workbooks) shows #NAME? in Excel until each formula is re-entered."
+              },
+              "help": {
+                "text": "Write the function as _xlfn.NAME in the file (the user still sees NAME), or have Excel re-save it."
+              },
+              "id": "D-FN-002",
+              "name": "DFN002",
+              "properties": {
+                "axis": "numerical",
+                "category": "functions",
+                "confidence": "MEDIUM",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Newer functions are stored with the _xlfn. prefix"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Static checks (cycles, broken references, function checks) only cover formulas the engine could parse; anything it could not read must be visible as a gap."
+              },
+              "help": {
+                "text": "Inspect the listed formulas; if Excel accepts them, report the formula so the parser can be extended."
+              },
+              "id": "D-FRM-001",
+              "name": "DFRM001",
+              "properties": {
+                "axis": "numerical",
+                "category": "formula-graph",
+                "confidence": "HIGH",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Every formula and defined name was parsed"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Numbers typed into formulas (=B5*1.17) are invisible assumptions: they are not labelled, not sourced and are missed when inputs change."
+              },
+              "help": {
+                "text": "Move the number into a labelled input cell and reference it; for a number that changes from row to row, reference the column that holds it (a period counter, a year)."
+              },
+              "id": "D-HC-001",
+              "name": "DHC001",
+              "properties": {
+                "axis": "numerical",
+                "category": "patterns",
+                "confidence": "LOW",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "Hard-coded numbers in formulas"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A labelled input that no formula reads looks like a model driver, but changing it changes nothing. A reviewer reads it as a dead input, often with a typed copy used in its place."
+              },
+              "help": {
+                "text": "Link the model to the input, or delete it (and its label). If a typed copy is used instead, replace the copy with a link to the input (see D-INP-002)."
+              },
+              "id": "D-INP-001",
+              "name": "DINP001",
+              "properties": {
+                "axis": "numerical",
+                "category": "inputs",
+                "confidence": "MEDIUM",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Every labelled input is used by the model"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A calculation that uses a typed copy of an input stops following the input: change the input and the model silently keeps the old value."
+              },
+              "help": {
+                "text": "Replace the copy with a link to the input (`eae fix` does this when the match is unique: the value stays the same, so no result changes)."
+              },
+              "id": "D-INP-002",
+              "name": "DINP002",
+              "properties": {
+                "axis": "numerical",
+                "category": "inputs",
+                "confidence": "MEDIUM",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Inputs are linked, not typed again"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "A number typed where the row calculates (the first period of a row of formulas) stops following its inputs; if they change, this period silently keeps the old figure."
+              },
+              "help": {
+                "text": "Replace the typed number with the row's formula (`eae fix` does this: the value stays the same)."
+              },
+              "id": "D-INP-003",
+              "name": "DINP003",
+              "properties": {
+                "axis": "numerical",
+                "category": "inputs",
+                "confidence": "HIGH",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "No calculated values typed by hand"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A formula that differs from identical formulas directly above and below it (or left and right) is the classic sign of an overwritten or mis-copied cell."
+              },
+              "help": {
+                "text": "Re-copy the formula from its neighbour, or document why this cell is different."
+              },
+              "id": "D-PAT-001",
+              "name": "DPAT001",
+              "properties": {
+                "axis": "numerical",
+                "category": "patterns",
+                "confidence": "LOW",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Copied formulas are consistent with their neighbours"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A constant sitting between identical formulas is usually a formula overwritten with a typed value; it stops updating when inputs change."
+              },
+              "help": {
+                "text": "Restore the formula, or move the override to a clearly marked input cell."
+              },
+              "id": "D-PAT-002",
+              "name": "DPAT002",
+              "properties": {
+                "axis": "numerical",
+                "category": "patterns",
+                "confidence": "MEDIUM",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "No typed numbers inside runs of copied formulas"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "#REF! fragments, references to sheets that do not exist, undefined names and structured references to missing tables or columns all evaluate to errors, sometimes hidden by IFERROR."
+              },
+              "help": {
+                "text": "Repoint or delete the broken reference; delete unused broken names (Formulas > Name Manager)."
+              },
+              "id": "D-REF-001",
+              "name": "DREF001",
+              "properties": {
+                "axis": "numerical",
+                "category": "formula-graph",
+                "confidence": "HIGH",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Formula references resolve inside the workbook"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "A sensitivity table whose axis values are typed stays centred on the old base case when the input changes: the 'base' column no longer shows the base."
+              },
+              "help": {
+                "text": "Link the centre to the base input (`eae fix` does this when the value is equal and the match unique), then write the other axis values as the centre plus or minus the step."
+              },
+              "id": "D-SENS-001",
+              "name": "DSENS001",
+              "properties": {
+                "axis": "financial",
+                "category": "sensitivities",
+                "confidence": "MEDIUM",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "Sensitivity axes are tied to the base inputs"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "NOW, TODAY, RAND, OFFSET, INDIRECT, INFO and CELL recalculate on every change: saved results cannot be reproduced from the inputs alone, and large models slow down."
+              },
+              "help": {
+                "text": "Replace OFFSET/INDIRECT with INDEX; put the valuation date in an input cell instead of TODAY()."
+              },
+              "id": "D-VOL-001",
+              "name": "DVOL001",
+              "properties": {
+                "axis": "numerical",
+                "category": "functions",
+                "confidence": "HIGH",
+                "layer": "D",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "Volatile functions"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "E-NAT-001",
+              "name": "ENAT001",
+              "properties": {
+                "axis": "technical",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "E",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Opens, recalculates and saves in Microsoft Excel without a repair prompt"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Viewers, previews, importers and printed copies show the values stored in the file, not freshly calculated ones. A stored result that does not follow from its formula and stored inputs means the numbers a reader sees are stale or were edited by something other than Excel's calculation."
+              },
+              "help": {
+                "text": "Open the workbook in Excel, recalculate fully (Ctrl+Alt+F9) with automatic calculation on, and save. If the stored values were typed over formula results by another tool, fix that tool."
+              },
+              "id": "E-REC-001",
+              "name": "EREC001",
+              "properties": {
+                "axis": "numerical",
+                "category": "recalculation",
+                "confidence": "HIGH",
+                "layer": "E",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Stored formula results match an independent recalculation"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "E-RTR-001",
+              "name": "ERTR001",
+              "properties": {
+                "axis": "technical",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "E",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Excel save round-trip preserves formulas, dates, names and styles (verify-excel-save)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A model whose own balance or reconciliation checks show an error is internally inconsistent."
+              },
+              "help": {
+                "text": "Trace the failing check to the line items it compares and fix the model, not the check."
+              },
+              "id": "F-CHK-001",
+              "name": "FCHK001",
+              "properties": {
+                "axis": "financial",
+                "category": "controls",
+                "confidence": "MEDIUM",
+                "layer": "F",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "The model's own checks report no errors"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A check that compares a value with itself, with a copy of itself, or with a tolerance wider than the amounts involved shows 'OK' whatever the model does. It gives false assurance."
+              },
+              "help": {
+                "text": "Compare independently derived quantities (e.g. assets vs liabilities + equity, a register total vs the statement line), use a tolerance in proportion to rounding, and compute every status."
+              },
+              "id": "F-CTL-001",
+              "name": "FCTL001",
+              "properties": {
+                "axis": "financial",
+                "category": "controls",
+                "confidence": "MEDIUM",
+                "layer": "F",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "The model's checks can actually fail (control effectiveness)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A balance sheet that does not balance, cash that does not roll forward, or an opening balance that differs from the previous closing balance means the statements are wrong, whatever the checks say."
+              },
+              "help": {
+                "text": "Trace the unbalanced period to the line that breaks the identity (the evidence lists every cell on both sides) and correct the model."
+              },
+              "id": "F-FIN-001",
+              "name": "FFIN001",
+              "properties": {
+                "axis": "financial",
+                "category": "statements",
+                "confidence": "MEDIUM",
+                "layer": "F",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Financial statements are internally consistent"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "F-VAL-001",
+              "name": "FVAL001",
+              "properties": {
+                "axis": "financial",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "F",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Valuation plugins (DCF, LBO, comps, project finance) with independent Decimal recomputation"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "G-PRV-001",
+              "name": "GPRV001",
+              "properties": {
+                "axis": "provenance",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "G",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Provenance consistency against a declared author/provenance record (never authorship inference)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "G-SRC-001",
+              "name": "GSRC001",
+              "properties": {
+                "axis": "sourcing",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "G",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Primary-source verification of material inputs (network-consent profile only)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "H-UX-001",
+              "name": "HUX001",
+              "properties": {
+                "axis": "user_experience",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "H",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Presentation, accessibility and print checks"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "External targets make results depend on files the reviewer does not have and can leak paths or fetch remote content when opened."
+              },
+              "help": {
+                "text": "Break links in Excel (Data > Edit Links) after pasting verified values, or include the sources."
+              },
+              "id": "I-EXT-001",
+              "name": "IEXT001",
+              "properties": {
+                "axis": "security",
+                "category": "external",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "External (non-hyperlink) relationships: linked workbooks, remote resources"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Connections (ODBC/OLEDB/web/Power Query) can refresh from remote sources; this engine never refreshes them, so their results are unverified."
+              },
+              "help": {
+                "text": "Document each connection's source, or convert to static values with source citations."
+              },
+              "id": "I-EXT-002",
+              "name": "IEXT002",
+              "properties": {
+                "axis": "security",
+                "category": "external",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Data connections and query tables"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "DDE references (app|'topic'!item) and CALL/REGISTER.ID can start programs or load code when the workbook recalculates; WEBSERVICE, RTD, IMAGE, STOCKHISTORY and CUBE functions contact external services; HYPERLINK to non-web targets can open local files."
+              },
+              "help": {
+                "text": "Remove DDE and CALL/REGISTER.ID formulas; review every external data function."
+              },
+              "id": "I-FRM-001",
+              "name": "IFRM001",
+              "properties": {
+                "axis": "security",
+                "category": "formula-security",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Formulas that execute code or reach outside the workbook"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Script schemes run code when clicked; file/UNC/protocol-handler links can leak credentials or launch local handlers."
+              },
+              "help": {
+                "text": "Replace with https links or remove."
+              },
+              "id": "I-HYP-001",
+              "name": "IHYP001",
+              "properties": {
+                "axis": "security",
+                "category": "external",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Hyperlinks use safe schemes"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Macros are executable code. In a macro-free format (.xlsx/.xltx) they indicate a disguised package; in a macro-enabled format they require explicit review."
+              },
+              "help": {
+                "text": "Remove macros in Excel and save as .xlsx, or obtain an approved exception for a reviewed .xlsm."
+              },
+              "id": "I-MAC-001",
+              "name": "IMAC001",
+              "properties": {
+                "axis": "security",
+                "category": "macros",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Macro content (VBA project, Excel 4.0 macro sheets)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Defined names such as Auto_Open trigger Excel 4.0 macros automatically when the file opens."
+              },
+              "help": {
+                "text": "Remove the auto-run name and its macro."
+              },
+              "id": "I-MAC-002",
+              "name": "IMAC002",
+              "properties": {
+                "axis": "security",
+                "category": "macros",
+                "confidence": "MEDIUM",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Auto-run defined names (Auto_Open and similar)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "I-NEST-001",
+              "name": "INEST001",
+              "properties": {
+                "axis": "security",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Recursive inspection of embedded packages and OLE objects"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "OLE objects and ActiveX controls can carry executable content or links; this build does not inspect their contents."
+              },
+              "help": {
+                "text": "Remove the objects or have them reviewed."
+              },
+              "id": "I-OLE-001",
+              "name": "IOLE001",
+              "properties": {
+                "axis": "security",
+                "category": "embedded",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Embedded OLE objects and ActiveX controls"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Absolute paths (e.g. x15ac:absPath, external-link paths, connection files) reveal user names, folder structures and network shares to every recipient."
+              },
+              "help": {
+                "text": "Use Excel's Document Inspector on a COPY, or re-save from a neutral location; check external links."
+              },
+              "id": "I-PII-001",
+              "name": "IPII001",
+              "properties": {
+                "axis": "security",
+                "category": "privacy",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "No local file paths or user names embedded in the package"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Author names, companies, comment authors and e-mail addresses travel with the file. Whether that is acceptable is a policy decision; under the 'strict' privacy policy it is a WARN."
+              },
+              "help": {
+                "text": "Run Document Inspector on a COPY (it can remove substantive data), or remove the identifiers manually."
+              },
+              "id": "I-PII-002",
+              "name": "IPII002",
+              "properties": {
+                "axis": "security",
+                "category": "privacy",
+                "confidence": "MEDIUM",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "MINOR"
+              },
+              "shortDescription": {
+                "text": "Personal identifiers in properties, comments and cell text"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Passwords in data-connection strings and API keys or private keys pasted into cells are exposed to every recipient."
+              },
+              "help": {
+                "text": "Remove the secret, rotate it, and use integrated authentication or a credential store."
+              },
+              "id": "I-SEC-002",
+              "name": "ISEC002",
+              "properties": {
+                "axis": "security",
+                "category": "secrets",
+                "confidence": "MEDIUM",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "No embedded credentials or secret keys"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Signed packages carry integrity claims that must be verified, not assumed."
+              },
+              "help": {
+                "text": "None required if absent."
+              },
+              "id": "I-SIG-001",
+              "name": "ISIG001",
+              "properties": {
+                "axis": "security",
+                "category": "signatures",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "INFO"
+              },
+              "shortDescription": {
+                "text": "Package digital signatures"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Executables or scripts have no place in a workbook package regardless of their part name."
+              },
+              "help": {
+                "text": "Reject the file."
+              },
+              "id": "I-SNF-001",
+              "name": "ISNF001",
+              "properties": {
+                "axis": "security",
+                "category": "content-sniffing",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "No executable payloads inside the package"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Required by the master specification."
+              },
+              "help": {
+                "text": "n/a"
+              },
+              "id": "I-VBA-001",
+              "name": "IVBA001",
+              "properties": {
+                "axis": "security",
+                "category": "not-implemented",
+                "confidence": "HIGH",
+                "layer": "I",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "VBA / XLM macro source analysis"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A function newer than the reader's Excel shows #NAME? (or a stale cached value until the next recalculation); Windows-only functions fail on Mac and on the web."
+              },
+              "help": {
+                "text": "Replace the newer functions (e.g. XLOOKUP with INDEX/MATCH) or raise the declared target version."
+              },
+              "id": "J-CMP-001",
+              "name": "JCMP001",
+              "properties": {
+                "axis": "technical",
+                "category": "compatibility",
+                "confidence": "MEDIUM",
+                "layer": "J",
+                "rule_version": "1.0",
+                "severity": "MAJOR"
+              },
+              "shortDescription": {
+                "text": "Functions used are available in the target Excel version and platforms"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "If the isolated worker is killed (time, memory, crash) no other result can be trusted, and the run must never read as a pass."
+              },
+              "help": {
+                "text": "Re-run with a larger limit on a trusted file (eae audit --memory-mb N, or the profile limit worker_memory_mb; --verbose shows memory per stage), or treat the file as hostile."
+              },
+              "id": "K-ENG-001",
+              "name": "KENG001",
+              "properties": {
+                "axis": "technical",
+                "category": "engine",
+                "confidence": "HIGH",
+                "layer": "K",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Audit worker completed within its resource limits"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Platforms impose explicit, versioned eligibility rules. They are policy, not evidence of quality, and are checked only when the profile states them."
+              },
+              "help": {
+                "text": "Meet the constraint with real content. Never pad files or add filler formulas to reach thresholds."
+              },
+              "id": "K-SUB-001",
+              "name": "KSUB001",
+              "properties": {
+                "axis": "submission",
+                "category": "eligibility",
+                "confidence": "HIGH",
+                "layer": "K",
+                "rule_version": "1.0",
+                "severity": "BLOCKER"
+              },
+              "shortDescription": {
+                "text": "Workbook meets the profile's submission constraints"
+              }
+            }
+          ],
+          "semanticVersion": "0.9.0",
+          "version": "0.9.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

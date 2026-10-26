@@ -1,0 +1,8 @@
+{
+  "id": "general",
+  "version": "1.0",
+  "description": "Default profile. Every verdict axis is required, so a run can only PASS once every axis has real, implemented coverage. In stage 1 this profile therefore returns INCOMPLETE at best: that is deliberate.",
+  "required_axes": ["security", "technical", "numerical", "financial", "sourcing", "submission", "provenance", "user_experience"],
+  "macros": "fail",
+  "external_links": "warn"
+}

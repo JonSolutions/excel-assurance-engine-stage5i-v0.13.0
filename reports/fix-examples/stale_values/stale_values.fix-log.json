@@ -1,0 +1,219 @@
+{
+  "changes": [
+    {
+      "after": "1200.0",
+      "before": "1000.0",
+      "class": "store-results",
+      "location": "Calc!B2",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A2-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "720.0",
+      "before": "600.0",
+      "class": "store-results",
+      "location": "Calc!C2",
+      "note": "formula =B2*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "480.0",
+      "before": "400.0",
+      "class": "store-results",
+      "location": "Calc!D2",
+      "note": "formula =B2-C2 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "1260.0",
+      "before": "1050.0",
+      "class": "store-results",
+      "location": "Calc!B3",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A3-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "756.0",
+      "before": "630.0",
+      "class": "store-results",
+      "location": "Calc!C3",
+      "note": "formula =B3*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "504.0",
+      "before": "420.0",
+      "class": "store-results",
+      "location": "Calc!D3",
+      "note": "formula =B3-C3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "1323.0",
+      "before": "1102.5",
+      "class": "store-results",
+      "location": "Calc!B4",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A4-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "793.8",
+      "before": "661.5",
+      "class": "store-results",
+      "location": "Calc!C4",
+      "note": "formula =B4*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "529.2",
+      "before": "441.0",
+      "class": "store-results",
+      "location": "Calc!D4",
+      "note": "formula =B4-C4 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "1513.2",
+      "before": "1261.0",
+      "class": "store-results",
+      "location": "Calc!D5",
+      "note": "formula =SUM(D2:D4) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    },
+    {
+      "after": "504.0",
+      "before": "420.0",
+      "class": "store-results",
+      "location": "Calc!A7",
+      "note": "formula =VLOOKUP(2023,A2:D4,4,FALSE) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "E-REC-001"
+    }
+  ],
+  "classes_applied": [
+    "store-results"
+  ],
+  "classes_dropped_after_verification": {},
+  "input": {
+    "file_name": "stale_values.xlsx",
+    "sha256": "0e105c00b7b31843544d0cec36ad47405608c8b2cfba44a4bb71de805c124a44"
+  },
+  "not_applied": [],
+  "output": {
+    "file_name": "stale_values.fixed.xlsx",
+    "sha256": "07b393c138d15952c89d138ce72ccc3753f3ab5f3f1554e93d1bd7b8072a4dff"
+  },
+  "plan_before": {
+    "auto_fixable": [
+      "E-REC-001"
+    ],
+    "human_minutes_estimate": 3,
+    "reviewer_style": {
+      "basis": "Inferred, not published: one submission review priced 16 warnings and 9 minor findings at 283 minutes; 15 minutes per warning and 5 per minor finding give 285. Critical findings had no price in that review and are counted here at the warning rate, so this is a lower bound when any exist. A reviewer finding is counted per rule and sheet: one issue in one place, however many cells. Use it to compare with the reviewer, not as this engine's estimate.",
+      "critical": 0,
+      "minor": 1,
+      "minutes_estimate": 5,
+      "warning": 0,
+      "within_budget": true
+    }
+  },
+  "remaining_plan": {
+    "auto_fixable": [],
+    "budget_minutes": 30,
+    "budget_plan": {
+      "left_out": [],
+      "minutes_estimate": 3.0,
+      "partial": {},
+      "rule_ids": [
+        "D-HC-001"
+      ]
+    },
+    "drivers": [
+      {
+        "items": 1,
+        "kind": "mechanical",
+        "minutes_estimate": 3,
+        "rule_id": "D-HC-001",
+        "share": 1.0
+      }
+    ],
+    "estimate_basis": "Estimate, not a measurement: the author's per-finding-type judgement of the minutes an analyst who knows the workbook needs in desktop Excel (base minutes per rule plus minutes per root cause; table in eae.remediation.FIXES; criteria in docs/time-budget.md). A root cause is one formula copied to many cells, one run of adjacent cells with the same finding, one statement identity off by the same amount in every period, or one cell where an error chain starts: fixing it once and copying the fix is one item. A cause that shows under several rules is charged once. Expect +/-50%. Judgment items (diagnosing why a check fails) vary most.",
+    "findings": [
+      {
+        "action": "Put the number in a labelled input cell and refer to that cell instead.",
+        "cells": 3,
+        "items": 1,
+        "kind": "mechanical",
+        "minutes_estimate": 3,
+        "rank": 1,
+        "rule_id": "D-HC-001",
+        "severity": "MINOR",
+        "status": "WARN",
+        "steps": [
+          "Calc!B2: =Inputs!$B$1*(1+Inputs!$B$2)^(A2-2022) (expected: references to labelled inputs)"
+        ],
+        "title": "Hard-coded numbers in formulas"
+      }
+    ],
+    "human_minutes_estimate": 3,
+    "open_checks": [
+      "B-SCH-001",
+      "E-NAT-001",
+      "E-RTR-001",
+      "F-VAL-001",
+      "G-PRV-001",
+      "G-SRC-001",
+      "H-UX-001",
+      "I-NEST-001",
+      "I-VBA-001"
+    ],
+    "reviewer_style": {
+      "basis": "Inferred, not published: one submission review priced 16 warnings and 9 minor findings at 283 minutes; 15 minutes per warning and 5 per minor finding give 285. Critical findings had no price in that review and are counted here at the warning rate, so this is a lower bound when any exist. A reviewer finding is counted per rule and sheet: one issue in one place, however many cells. Use it to compare with the reviewer, not as this engine's estimate.",
+      "critical": 0,
+      "minor": 1,
+      "minutes_estimate": 5,
+      "warning": 0,
+      "within_budget": true
+    },
+    "statement": "About 3 minutes of human work (estimate): within 30 minutes. Even with every fix done this cannot show the workbook has no errors: the audit is INCOMPLETE and 9 check(s) could not run or reach a conclusion. Only a PASS verdict from a fresh audit says that.",
+    "within_budget": true
+  },
+  "statement": "11 change(s) written to a copy; the copy was audited again: FAIL -> INCOMPLETE. The original file is unchanged. The copy is not a PASS, so it cannot be called error-free; the remaining plan lists what is left.",
+  "verification": {
+    "after": {
+      "counts": {
+        "NOT_APPLICABLE": 10,
+        "NOT_TESTED": 9,
+        "PASS": 69,
+        "WARN": 1
+      },
+      "overall": "INCOMPLETE"
+    },
+    "before": {
+      "counts": {
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "NOT_TESTED": 9,
+        "PASS": 68,
+        "WARN": 1
+      },
+      "overall": "FAIL"
+    },
+    "fixed": [
+      {
+        "after": "PASS",
+        "before": "FAIL",
+        "class": "store-results",
+        "locations_cleared": 3,
+        "rule_id": "E-REC-001"
+      }
+    ],
+    "independent_diff": {
+      "counts": {
+        "stored-result-changed": 11
+      },
+      "problems": [],
+      "unexpected": {}
+    },
+    "regressions": []
+  }
+}

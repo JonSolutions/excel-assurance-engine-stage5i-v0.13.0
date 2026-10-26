@@ -1,0 +1,656 @@
+$ python -m pytest -rA -q   (2026-10-14T14:13Z, Python 3.13.16, engine 0.9.0, rules 2026.10.9, LibreOffice 24.2.7.2 present)
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 35%]
+........................................................................ [ 47%]
+........................................................................ [ 59%]
+........................................................................ [ 71%]
+........................................................................ [ 83%]
+........................................................................ [ 95%]
+.........................                                                [100%]
+==================================== PASSES ====================================
+_________________________________ test_cli_fix _________________________________
+----------------------------- Captured stderr call -----------------------------
+not fixed: the package itself fails structural or security checks; repair or replace the file first (see the fix plan): Not fixable by editing: A-ZIP-005 require a clean copy of the file from its source. Even with every fix done this cannot show the workbook has no errors: the audit is FAIL and 9 check(s) could not run or reach a conclusion. Only a PASS verdict from a fresh audit says that.
+error: unknown fix class(es): ['nope']; available: remove-stale-calcchain, remove-orphaned-parts, remove-macros-from-xlsx, remove-saved-path, add-xlfn-prefix, store-results, clear-personal-properties, remove-broken-names, link-typed-copies, tie-sensitivity-centre, restore-row-formula
+____________________________ test_cli_usage_errors _____________________________
+----------------------------- Captured stderr call -----------------------------
+error: profile 'nope' not found; built-in profiles: ['general', 'package', 'submission']
+error: unknown rule id(s): ['Z-ZZZ-999']
+error: not a file: /tmp/pytest-of-root/pytest-120/test_cli_usage_errors0/missing.xlsx
+error: 2 is not in list
+________________ test_cli_rule_list_explain_validate_self_test _________________
+----------------------------- Captured stdout call -----------------------------
+OK: profile 'package' v1.0 sha256=fc0d9d97f0bb1c847e0827165bd37d7c6e226393f63ae2117f9f32e0e8fb121e
+  [ok] valid_minimal          overall=INCOMPLETE         Minimal valid workbook, no calcChain.xml (negative control)
+  [ok] valid_with_calcchain   overall=INCOMPLETE         Valid workbook with a consistent calcChain.xml
+  [ok] stale_calcchain        overall=INCOMPLETE         calcChain.xml references a sheet id that does not exist
+  [ok] not_zip                overall=FAIL               Text file renamed to .xlsx
+  [ok] empty                  overall=FAIL               Zero-byte file
+  [ok] truncated              overall=FAIL               Valid workbook truncated to 60% of its length
+  [ok] duplicate_entry        overall=FAIL               Two ZIP entries named xl/workbook.xml
+  [ok] case_collision         overall=FAIL               xl/Styles.xml and xl/styles.xml
+  [ok] zip_slip               overall=FAIL               Entry name with ../ traversal
+  [ok] symlink                overall=FAIL               Unix symlink entry
+  [ok] overlap                overall=FAIL               Two central-directory entries share one local header
+  [ok] prepended              overall=FAIL               Arbitrary bytes prepended to a valid package (polyglot)
+  [ok] bad_crc                overall=FAIL               Central directory CRC does not match content
+  [ok] billion_laughs         overall=FAIL               Entity-expansion bomb in styles.xml
+  [ok] xxe                    overall=FAIL               External entity in styles.xml
+  [ok] malformed_xml          overall=FAIL               Unclosed element in sheet1.xml
+  [ok] missing_content_types  overall=FAIL               [Content_Types].xml removed
+  [ok] dangling_rel           overall=FAIL               Workbook relationship points to a missing sheet
+  [ok] wrong_namespace        overall=FAIL               Workbook root element in a wrong namespace
+  [ok] vba_in_xlsx            overall=FAIL               vbaProject.bin inside a package declared as .xlsx
+  [ok] external_link          overall=INCOMPLETE         External workbook link
+  [ok] js_hyperlink           overall=FAIL               javascript: hyperlink
+  [ok] zip_bomb               overall=FAIL               ~40 MiB part with extreme compression ratio
+  [ok] formula_defects        overall=FAIL               Small model with planted formula defects (TEST FILE)
+  [ok] stale_values           overall=FAIL               Model whose stored results were not recalculated after an input changed (TEST FILE)
+  [ok] valid_three_statement  overall=INCOMPLETE         Balanced three-statement model with one effective check (TEST FILE)
+  [ok] finance_defects        overall=FAIL               Three-statement model with planted control and statement defects (TEST FILE)
+
+self-test: 27/27 fixtures behaved as expected
+=========================== short test summary info ============================
+PASSED tests/test_compat_diff.py::test_every_post_2007_function_has_a_version_or_is_reported_unknown
+PASSED tests/test_compat_diff.py::test_no_target_reports_the_minimum_version_without_passing
+PASSED tests/test_compat_diff.py::test_target_version_decides[2016-WARN]
+PASSED tests/test_compat_diff.py::test_target_version_decides[2019-WARN]
+PASSED tests/test_compat_diff.py::test_target_version_decides[2021-PASS]
+PASSED tests/test_compat_diff.py::test_target_version_decides[365-PASS]
+PASSED tests/test_compat_diff.py::test_windows_only_function_warns_even_when_version_is_fine
+PASSED tests/test_compat_diff.py::test_unknown_version_is_inconclusive
+PASSED tests/test_compat_diff.py::test_functions_in_defined_names_count
+PASSED tests/test_compat_diff.py::test_profile_rejects_unknown_target
+PASSED tests/test_compat_diff.py::test_identical_files_have_no_differences_and_exit_zero
+PASSED tests/test_compat_diff.py::test_diff_finds_every_kind_of_change
+PASSED tests/test_compat_diff.py::test_shared_and_expanded_formulas_compare_equal
+PASSED tests/test_compat_diff.py::test_true_function_and_constant_are_equivalent_spellings
+PASSED tests/test_compat_diff.py::test_sheet_rename_and_reorder_are_reported
+PASSED tests/test_compat_diff.py::test_diff_never_modifies_either_file
+PASSED tests/test_finance.py::test_self_comparison_is_equivalent
+PASSED tests/test_finance.py::test_check_on_a_total_and_its_own_components_is_tautological
+PASSED tests/test_finance.py::test_independent_comparison_is_effective_and_faults_go_into_inputs_only
+PASSED tests/test_finance.py::test_same_inputs_but_different_computations_is_not_called_tautological
+PASSED tests/test_finance.py::test_copy_of_the_same_cell_is_reported_as_copy
+PASSED tests/test_finance.py::test_tolerance_wider_than_the_amounts_is_ineffective
+PASSED tests/test_finance.py::test_check_that_currently_fails_is_effective
+PASSED tests/test_finance.py::test_fault_injection_never_touches_the_file
+PASSED tests/test_finance.py::test_classify[Total assets-total_assets]
+PASSED tests/test_finance.py::test_classify[Total liabilities & shareholders' equity-total_le]
+PASSED tests/test_finance.py::test_classify[Total equity-total_equity]
+PASSED tests/test_finance.py::test_classify[Cash at end of year-closing_cash]
+PASSED tests/test_finance.py::test_classify[Opening cash-opening_cash]
+PASSED tests/test_finance.py::test_classify[Net increase (decrease) in cash-net_change_cash]
+PASSED tests/test_finance.py::test_classify[Cash and cash equivalents-cash]
+PASSED tests/test_finance.py::test_classify[Net income-net_income]
+PASSED tests/test_finance.py::test_classify[Retained earnings-retained_earnings]
+PASSED tests/test_finance.py::test_classify[Dividends paid-dividends]
+PASSED tests/test_finance.py::test_classify[Revenue-None]
+PASSED tests/test_finance.py::test_classify[Total assets check-None]
+PASSED tests/test_finance.py::test_unit_factor[Summary (USD 000)-1000.0]
+PASSED tests/test_finance.py::test_unit_factor[$m-1000000.0]
+PASSED tests/test_finance.py::test_unit_factor[in millions-1000000.0]
+PASSED tests/test_finance.py::test_unit_factor[\xa3'000-1000.0]
+PASSED tests/test_finance.py::test_unit_factor[USD bn-1000000000.0]
+PASSED tests/test_finance.py::test_unit_factor[Income statement (USD)-1.0]
+PASSED tests/test_finance.py::test_unit_factor[Line item-1.0]
+PASSED tests/test_finance.py::test_unit_factor[Balance sheet-1.0]
+PASSED tests/test_finance.py::test_roll_key
+PASSED tests/test_finance.py::test_balanced_sheet_passes_and_each_period_is_counted
+PASSED tests/test_finance.py::test_unbalanced_period_is_reported_with_both_sides
+PASSED tests/test_finance.py::test_sign_flip_hint
+PASSED tests/test_finance.py::test_balance_sheet_without_liabilities_and_equity_totals_is_not_identified
+PASSED tests/test_finance.py::test_retained_earnings_accepts_either_dividend_sign
+PASSED tests/test_finance.py::test_clean_three_statement_model
+PASSED tests/test_finance.py::test_planted_control_defects_each_get_the_right_verdict
+PASSED tests/test_finance.py::test_planted_defects_end_to_end
+PASSED tests/test_finance.py::test_no_period_layout_is_not_applicable
+PASSED tests/test_finance.py::test_partly_identified_statements_are_inconclusive_not_pass
+PASSED tests/test_finance.py::test_string_compared_as_data_is_not_a_status_check
+PASSED tests/test_finance.py::test_period_rows_without_statement_lines_are_not_applicable_and_say_why
+PASSED tests/test_fix.py::test_plan_has_steps_estimates_and_a_budget_verdict
+PASSED tests/test_fix.py::test_plan_never_says_error_free_when_nothing_was_found_but_coverage_is_missing
+PASSED tests/test_fix.py::test_plan_for_a_hostile_package_is_reject_not_an_estimate
+PASSED tests/test_fix.py::test_plan_is_in_every_fixture_report_and_deterministic
+PASSED tests/test_fix.py::test_stale_results_are_refreshed_and_proved
+PASSED tests/test_fix.py::test_xlfn_prefix_and_missing_results
+PASSED tests/test_fix.py::test_package_classes[stale_calcchain-B-CALC-001-remove-stale-calcchain]
+PASSED tests/test_fix.py::test_package_classes[vba_in_xlsx-I-MAC-001-remove-macros-from-xlsx]
+PASSED tests/test_fix.py::test_saved_folder_path_is_removed_from_a_real_workbook
+PASSED tests/test_fix.py::test_a_fix_that_makes_things_worse_is_dropped_and_nothing_is_written
+PASSED tests/test_fix.py::test_nothing_to_fix_writes_only_the_log
+PASSED tests/test_fix.py::test_cli_fix
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[bad_crc]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[billion_laughs]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[case_collision]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[dangling_rel]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[duplicate_entry]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[empty]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[external_link]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[finance_defects]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[formula_defects]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[js_hyperlink]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[malformed_xml]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[missing_content_types]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[not_zip]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[overlap]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[prepended]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[stale_calcchain]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[stale_values]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[symlink]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[truncated]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[valid_minimal]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[valid_three_statement]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[valid_with_calcchain]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[vba_in_xlsx]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[wrong_namespace]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[xxe]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[zip_bomb]
+PASSED tests/test_fixtures_catalogue.py::test_fixture_expectations[zip_slip]
+PASSED tests/test_fixtures_catalogue.py::test_failures_point_to_exact_location
+PASSED tests/test_fixtures_catalogue.py::test_xxe_is_reported_with_line_and_never_resolved
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[SUM(A1:B5)*C1-refs0-funcs0]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[Sheet1!A1+'My Sheet'!$B$3-refs1-funcs1]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[SUM(Sheet1:Sheet3!A1)-refs2-funcs2]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[[1]Sheet1!A1-refs3-funcs3]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[SUM(A:A,1:3)-refs4-funcs4]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[_xlfn.XLOOKUP(A1,B:B,C:C)-refs5-funcs5]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[LOG10(TAX1)-refs6-funcs6]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[IF(A1,,1)-refs7-funcs7]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[A1:B5 B2:C3-refs8-funcs8]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[(A1,B1)-refs9-funcs9]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[SUM(Sheet1!#REF!)-refs10-funcs10]
+PASSED tests/test_formulas.py::test_tokenizer_extracts_references_and_functions[[1]!LUCANET("x")-refs11-funcs11]
+PASSED tests/test_formulas.py::test_malformed_formulas_raise_syntax_error_with_offset[SUM(A1]
+PASSED tests/test_formulas.py::test_malformed_formulas_raise_syntax_error_with_offset[1+]
+PASSED tests/test_formulas.py::test_malformed_formulas_raise_syntax_error_with_offset[)]
+PASSED tests/test_formulas.py::test_malformed_formulas_raise_syntax_error_with_offset["abc]
+PASSED tests/test_formulas.py::test_malformed_formulas_raise_syntax_error_with_offset[A1 B1 +]
+PASSED tests/test_formulas.py::test_malformed_formulas_raise_syntax_error_with_offset[{A1}]
+PASSED tests/test_formulas.py::test_malformed_formulas_raise_syntax_error_with_offset[#BOGUS!]
+PASSED tests/test_formulas.py::test_excel_operator_precedence_unary_minus_binds_tighter_than_power
+PASSED tests/test_formulas.py::test_r1c1_signature_equal_for_copied_formulas_and_absolute_refs_kept
+PASSED tests/test_formulas.py::test_shift_area_moves_relative_parts_only_and_detects_grid_exit
+PASSED tests/test_formulas.py::test_analyser_never_crashes_on_arbitrary_text
+PASSED tests/test_formulas.py::test_reference_extraction_agrees_with_openpyxl_tokenizer_on_every_corpus_formula
+PASSED tests/test_formulas.py::test_every_corpus_formula_parses
+PASSED tests/test_formulas.py::test_two_cell_cycle_fails_with_reproducible_path
+PASSED tests/test_formulas.py::test_total_that_includes_itself_is_a_cycle
+PASSED tests/test_formulas.py::test_self_reference_and_cross_sheet_and_name_cycles_fail
+PASSED tests/test_formulas.py::test_cycle_through_expanded_shared_formula
+PASSED tests/test_formulas.py::test_iterative_calculation_turns_cycle_into_review
+PASSED tests/test_formulas.py::test_loop_only_through_address_function_is_review_not_fail
+PASSED tests/test_formulas.py::test_static_offset_and_literal_indirect_are_resolved
+PASSED tests/test_formulas.py::test_computed_reference_with_dependents_is_inconclusive_not_pass
+PASSED tests/test_formulas.py::test_computed_reference_without_dependents_cannot_hide_a_cycle
+PASSED tests/test_formulas.py::test_unparsable_formula_with_dependents_blocks_a_clean_cycle_result
+PASSED tests/test_formulas.py::test_graph_edge_limit_makes_cycle_check_inconclusive
+PASSED tests/test_formulas.py::test_negative_controls_long_chain_and_column_totals_have_no_cycle
+PASSED tests/test_formulas.py::test_broken_references_fail[=SUM(#REF!)]
+PASSED tests/test_formulas.py::test_broken_references_fail[=Missing!A1]
+PASSED tests/test_formulas.py::test_broken_references_fail[=UndefinedName*2]
+PASSED tests/test_formulas.py::test_broken_references_fail[=T[NoSuchColumn]]
+PASSED tests/test_formulas.py::test_broken_references_fail[=NoTable[Amount]]
+PASSED tests/test_formulas.py::test_valid_names_tables_and_lambda_parameters_resolve
+PASSED tests/test_formulas.py::test_broken_name_is_fail_when_used_and_warn_when_unused
+PASSED tests/test_formulas.py::test_unknown_and_addin_functions_need_review_but_known_and_lambda_names_pass
+PASSED tests/test_formulas.py::test_newer_function_without_xlfn_prefix_fails_and_with_prefix_passes
+PASSED tests/test_formulas.py::test_volatile_functions_warn
+PASSED tests/test_formulas.py::test_formula_security[=cmd|'/C calc'!A0-FAIL]
+PASSED tests/test_formulas.py::test_formula_security[=CALL("kernel32","x","J")-FAIL]
+PASSED tests/test_formulas.py::test_formula_security[=_xlfn.WEBSERVICE("https://example.com")-REVIEW_REQUIRED]
+PASSED tests/test_formulas.py::test_formula_security[=HYPERLINK("file:///C:/secret.txt","x")-REVIEW_REQUIRED]
+PASSED tests/test_formulas.py::test_formula_security[=HYPERLINK("https://example.com","x")-PASS]
+PASSED tests/test_formulas.py::test_formula_security[=HYPERLINK("#S!A1","x")-PASS]
+PASSED tests/test_formulas.py::test_pattern_break_with_shifted_reference_warns
+PASSED tests/test_formulas.py::test_consistent_column_and_total_rows_are_not_pattern_breaks
+PASSED tests/test_formulas.py::test_typed_number_inside_formula_run_warns
+PASSED tests/test_formulas.py::test_hard_coded_numbers_warn_but_exempt_patterns_pass
+PASSED tests/test_formulas.py::test_sheet_roles_discovery_and_declared_override
+PASSED tests/test_formulas.py::test_profile_rejects_unknown_sheet_role
+PASSED tests/test_formulas.py::test_rules_are_not_applicable_without_formulas
+PASSED tests/test_formulas.py::test_sarif_output_validates_against_the_official_schema
+PASSED tests/test_formulas.py::test_trace_command_shows_cycle_path_and_unresolved_names
+PASSED tests/test_large_files.py::test_automatic_memory_limit_comes_from_available_memory
+PASSED tests/test_large_files.py::test_time_budget_grows_with_the_input_unless_the_profile_fixes_it
+PASSED tests/test_large_files.py::test_model_caps_reserve_formulas_before_constants
+PASSED tests/test_large_files.py::test_formula_model_too_big_for_the_budget_is_not_tested_with_the_reason
+PASSED tests/test_large_files.py::test_formula_cell_limit_never_reads_as_no_formulas
+PASSED tests/test_large_files.py::test_constants_beyond_the_budget_make_recalculation_inconclusive_with_the_reason
+PASSED tests/test_large_files.py::test_input_larger_than_the_budget_is_reported_not_crashed
+PASSED tests/test_large_files.py::test_large_sheet_parts_are_streamed_not_held
+PASSED tests/test_large_files.py::test_peak_memory_on_a_streamed_100_mb_workbook
+PASSED tests/test_models_and_verdicts.py::test_problem_without_evidence_is_rejected[FAIL]
+PASSED tests/test_models_and_verdicts.py::test_problem_without_evidence_is_rejected[WARN]
+PASSED tests/test_models_and_verdicts.py::test_problem_without_evidence_is_rejected[REVIEW_REQUIRED]
+PASSED tests/test_models_and_verdicts.py::test_gap_without_reason_is_rejected[NOT_TESTED]
+PASSED tests/test_models_and_verdicts.py::test_gap_without_reason_is_rejected[INCONCLUSIVE]
+PASSED tests/test_models_and_verdicts.py::test_gap_without_reason_is_rejected[ERROR_DURING_TEST]
+PASSED tests/test_models_and_verdicts.py::test_gap_without_reason_is_rejected[NOT_APPLICABLE]
+PASSED tests/test_models_and_verdicts.py::test_accepted_exception_requires_waiver
+PASSED tests/test_models_and_verdicts.py::test_error_is_never_pass
+PASSED tests/test_models_and_verdicts.py::test_fail_dominates_error
+PASSED tests/test_models_and_verdicts.py::test_not_tested_makes_axis_incomplete_unless_accepted
+PASSED tests/test_models_and_verdicts.py::test_axis_with_nothing_executed_is_not_tested
+PASSED tests/test_models_and_verdicts.py::test_inconclusive_and_review_are_not_pass
+PASSED tests/test_models_and_verdicts.py::test_required_axis_not_tested_blocks_pass
+PASSED tests/test_models_and_verdicts.py::test_failure_in_non_required_axis_still_fails
+PASSED tests/test_models_and_verdicts.py::test_only_run_is_never_pass
+PASSED tests/test_models_and_verdicts.py::test_default_profile_cannot_pass_in_stage_1
+PASSED tests/test_models_and_verdicts.py::test_profile_rejects_unknown_keys_and_rules
+PASSED tests/test_models_and_verdicts.py::test_disabled_rule_is_reported_not_dropped
+PASSED tests/test_negative_controls.py::test_missing_calcchain_is_not_a_defect
+PASSED tests/test_negative_controls.py::test_valid_calcchain_passes
+PASSED tests/test_negative_controls.py::test_scoped_pass_is_never_full_verification
+PASSED tests/test_negative_controls.py::test_zip64_package_is_accepted
+PASSED tests/test_negative_controls.py::test_data_descriptors_are_accepted
+PASSED tests/test_negative_controls.py::test_stored_entries_are_accepted
+PASSED tests/test_negative_controls.py::test_strict_conformance_namespace_is_accepted
+PASSED tests/test_negative_controls.py::test_safe_hyperlinks_are_not_flagged
+PASSED tests/test_negative_controls.py::test_sheet_named_macros_is_not_macro_content
+PASSED tests/test_negative_controls.py::test_mc_ignorable_with_declared_prefix_is_accepted
+PASSED tests/test_negative_controls.py::test_mc_ignorable_with_undeclared_prefix_fails
+PASSED tests/test_negative_controls.py::test_macro_enabled_workbook_under_review_profile
+PASSED tests/test_negative_controls.py::test_macro_enabled_content_type_renamed_to_xlsx_fails
+PASSED tests/test_negative_controls.py::test_hidden_sheet_alongside_visible_is_fine
+PASSED tests/test_negative_controls.py::test_openpyxl_generated_workbook_is_package_clean
+PASSED tests/test_negative_controls.py::test_custom_parts_with_unknown_relationship_types_are_not_failed
+PASSED tests/test_negative_controls.py::test_fragment_only_internal_hyperlink_is_valid
+PASSED tests/test_negative_controls.py::test_empty_internal_target_still_fails
+PASSED tests/test_negative_controls.py::test_na_only_is_warn_not_fail
+PASSED tests/test_negative_controls.py::test_builtin_hidden_names_are_not_flagged
+PASSED tests/test_negative_controls.py::test_user_folder_inside_https_url_is_not_a_local_path
+PASSED tests/test_negative_controls.py::test_empty_connection_password_is_not_a_secret
+PASSED tests/test_negative_controls.py::test_personal_identifiers_are_informational_under_standard_privacy
+PASSED tests/test_negative_controls.py::test_shared_formula_children_and_inline_strings_are_counted
+PASSED tests/test_property_fuzz.py::test_truncation_never_passes
+PASSED tests/test_property_fuzz.py::test_random_byte_corruption_is_handled
+PASSED tests/test_property_fuzz.py::test_arbitrary_bytes_never_pass
+PASSED tests/test_real_corpus.py::test_real_file_verdict[1_NoIden.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[45431.xlsm]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[45540_classic_Footer.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[47090.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[47504.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[47737.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[48495.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[48703.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[48923.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[49156.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[49273.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[49783.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[49966.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[50096.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[50755_workday_formula_example.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[50784-font_theme_colours.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[50795.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[50867_with_table.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[51519.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[51585.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[52348.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[52425.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[52575_main.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[52716.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[53101.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[54034.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[54288-ref.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[54288.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[54436.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[54524.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[55406_Conditional_formatting_sample.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[55864.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[55906-MultiSheetRefs.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[55923.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[56011.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[56170.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[56278.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[56420.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[56502.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[56574.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[57181.xlsm]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[57236.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[57362.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[57423.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[57893-many-merges.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[58325_lt.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[58616.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[59021.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[59736.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[59746_NoRowNums.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[60384.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[60825.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[61034.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[61063.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[62629_target.xlsm]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[64450.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[64750.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[65016.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[Booleans.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[ConditionalFormattingSamples.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[CustomXMLMappings.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[DataTableCities.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[DateFormatTests.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[ExcelPivotTableSample.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[ExcelTables.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[ExcelWithAttachments.xlsm]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[Formatting.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[FormulaEvalTestData_Copy.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[FormulaSheetRange.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[GroupTest.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[InlineStrings.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[MatrixFormulaEvalTestData.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[NewStyleConditionalFormattings.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[NumberFormatTests.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[RepeatingRowsCols.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[SampleSS.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[SimpleWithComments.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[SingleCellTable.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[StructuredReferences.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[StructuredRefs-lots-with-lookups.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[TestShiftRowSharedFormula.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[TwoSheetsOneHidden.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithChart.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithConditionalFormatting.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithDrawing.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithMoreVariousData.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithTable.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithTextBox.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithThreeCharts.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithTwoCharts.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[WithVariousData.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[atp.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[chart_sheet.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[comments.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[evaluate_formula_with_structured_table_references.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[headerFooterTest.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[picture.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[protected_passtika.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[ref-56737.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[sample.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[shared_formulas.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[sharedhyperlink.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[styles.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_verdict[unicodeSheetName.xlsx]
+PASSED tests/test_real_corpus.py::test_unflagged_real_files_are_the_majority
+PASSED tests/test_real_corpus.py::test_every_flagged_real_file_has_a_review_note
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[45540_classic_Footer.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[47737.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[48703.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[49156.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[49783.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[49966.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[50096.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[50755_workday_formula_example.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[52575_main.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[53101.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[54436.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[54524.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[55906-MultiSheetRefs.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[56420.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[56502.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[56574.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[57181.xlsm]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[59736.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[61063.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[Booleans.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[ConditionalFormattingSamples.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[DataTableCities.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[DateFormatTests.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[ExcelTables.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[FormulaEvalTestData_Copy.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[FormulaSheetRange.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[InlineStrings.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[MatrixFormulaEvalTestData.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[NewStyleConditionalFormattings.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[NumberFormatTests.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[SampleSS.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[StructuredReferences.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[StructuredRefs-lots-with-lookups.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[TestShiftRowSharedFormula.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[WithConditionalFormatting.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[WithThreeCharts.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[WithTwoCharts.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[atp.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[evaluate_formula_with_structured_table_references.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[ref-56737.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[sample.xlsx]
+PASSED tests/test_real_corpus.py::test_real_file_recalculation_with_libreoffice[shared_formulas.xlsx]
+PASSED tests/test_recalc.py::test_scalar_semantics[=1+2*3-7.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=-2^2-4.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=2^3^2-64.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[="a"&1&TRUE-a1TRUE]
+PASSED tests/test_recalc.py::test_scalar_semantics[=1/0-expected4]
+PASSED tests/test_recalc.py::test_scalar_semantics[=1+"2"-3.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=1+"x"-expected6]
+PASSED tests/test_recalc.py::test_scalar_semantics[=TRUE+TRUE-2.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=+"text"-text]
+PASSED tests/test_recalc.py::test_scalar_semantics[=0^0-expected9]
+PASSED tests/test_recalc.py::test_scalar_semantics[="abc"="ABC"-True]
+PASSED tests/test_recalc.py::test_scalar_semantics[=1<"1"-True]
+PASSED tests/test_recalc.py::test_scalar_semantics[=TRUE>1-True]
+PASSED tests/test_recalc.py::test_scalar_semantics[=ROUND(2.5,0)-3.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=ROUND(-2.5,0)--3.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=ROUND(1.005,2)-1.01]
+PASSED tests/test_recalc.py::test_scalar_semantics[=MOD(-3,2)-1.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=INT(-1.5)--2.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=DATE(1900,3,1)-61.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=DATE(1900,2,29)-60.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=DAY(0)-0.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=MONTH(0)-1.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=YEAR(60)-1900.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=0.1+0.2-0.3-0.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=LOG(-1,1)-expected24]
+PASSED tests/test_recalc.py::test_scalar_semantics[=LOG(10,1)-expected25]
+PASSED tests/test_recalc.py::test_scalar_semantics[=IF(1,"y")-y]
+PASSED tests/test_recalc.py::test_scalar_semantics[=IF(0,1)-False]
+PASSED tests/test_recalc.py::test_scalar_semantics[=IFERROR(1/0,"z")-z]
+PASSED tests/test_recalc.py::test_scalar_semantics[=CHOOSE(2,10,20,30)-20.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=LEFT("abc",0)-]
+PASSED tests/test_recalc.py::test_scalar_semantics[=MID("abcdef",2,3)-bcd]
+PASSED tests/test_recalc.py::test_scalar_semantics[=SUBSTITUTE("aaa","a","b",2)-aba]
+PASSED tests/test_recalc.py::test_scalar_semantics[=FIND("b","abcb",3)-4.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=SEARCH("?c","abc")-2.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=TRIM("  a   b ")-a b]
+PASSED tests/test_recalc.py::test_scalar_semantics[=CEILING(-2.5,-2)--4.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=CEILING(2.5,-2)-expected37]
+PASSED tests/test_recalc.py::test_scalar_semantics[=FLOOR(0.3,0.1)-0.3]
+PASSED tests/test_recalc.py::test_scalar_semantics[=EVEN(-1.5)--2.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=ODD(2)-3.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=FACT(5)-120.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=COMBIN(5,2)-10.0]
+PASSED tests/test_recalc.py::test_scalar_semantics[=ATAN2(0,0)-expected43]
+PASSED tests/test_recalc.py::test_references_ranges_and_aggregates
+PASSED tests/test_recalc.py::test_implicit_intersection_including_other_sheets
+PASSED tests/test_recalc.py::test_whole_column_lookup_is_fast_and_correct
+PASSED tests/test_recalc.py::test_structured_totals_row_is_its_own_section
+PASSED tests/test_recalc.py::test_unsupported_constructs_are_refused_not_guessed[=TODAY()-volatile]
+PASSED tests/test_recalc.py::test_unsupported_constructs_are_refused_not_guessed[=RAND()-volatile]
+PASSED tests/test_recalc.py::test_unsupported_constructs_are_refused_not_guessed[=HYPOTHETICALFN(1)-not implemented]
+PASSED tests/test_recalc.py::test_unsupported_constructs_are_refused_not_guessed[=SUM(S:T!A1)-3-D]
+PASSED tests/test_recalc.py::test_unsupported_constructs_are_refused_not_guessed[=[1]Sheet1!A1-external]
+PASSED tests/test_recalc.py::test_text_format_codes_outside_the_modelled_subset_are_refused
+PASSED tests/test_recalc.py::test_evaluator_reproduces_excel_cached_results_on_the_poi_formula_test_workbook
+PASSED tests/test_recalc.py::test_evaluator_reproduces_excel_cached_results_across_the_corpus
+PASSED tests/test_recalc.py::test_stored_input_mode_reads_other_formulas_at_their_stored_values
+PASSED tests/test_recalc.py::test_stale_values_fail_at_the_root_cells_only_with_evidence
+PASSED tests/test_recalc.py::test_consistent_workbook_passes_with_full_coverage
+PASSED tests/test_recalc.py::test_no_stored_values_is_not_applicable_not_pass
+PASSED tests/test_recalc.py::test_unverifiable_cells_make_the_result_inconclusive_and_are_named
+PASSED tests/test_recalc.py::test_time_dependent_cells_are_excluded_and_said_so
+PASSED tests/test_recalc.py::test_manual_calculation_mode_is_named_in_the_evidence
+PASSED tests/test_recalc.py::test_precision_as_displayed_disables_the_comparison
+PASSED tests/test_recalc.py::test_circular_cells_are_not_judged
+PASSED tests/test_recalc.py::test_profile_rejects_unknown_second_engine
+PASSED tests/test_recalc.py::test_network_exposure_lists_reasons
+PASSED tests/test_recalc.py::test_libreoffice_corroborates_a_stale_value_and_never_touches_the_original
+PASSED tests/test_recalc.py::test_libreoffice_alone_disagreeing_is_review_not_fail
+PASSED tests/test_recalc.py::test_libreoffice_confirms_cells_the_builtin_evaluator_cannot
+PASSED tests/test_recalc.py::test_engines_disagreeing_downgrades_a_builtin_finding_to_inconclusive
+PASSED tests/test_recalc.py::test_report_stays_deterministic_with_the_second_engine
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=SUMPRODUCT((Data!A1:A10=5)*Data!B1:B10)-10.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=SUMPRODUCT((Data!A:A=5)*Data!B:B)-10.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=SUMPRODUCT(--(Data!A1:A10>7))-3.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=SUMPRODUCT((Data!A1:A10=A1)*1)-1.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=SUMIF(Data!A:A,5,Data!B:B)-10.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=COUNTIF(Data!A:A,"")-1046576.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=COUNTIF(Data!A1:A3000,"")-1000.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=COUNTIFS(Data!A:A,"<>5",Data!B:B,"<>")-1999.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=SUMIFS(Data!B:B,Data!A:A,">1998")-7998.0]
+PASSED tests/test_recalc.py::test_array_arguments_and_whole_column_aggregates[=AVERAGEIF(Data!A:A,">1998",Data!B:B)-3999.0]
+PASSED tests/test_recalc.py::test_huge_array_operation_is_refused_not_built
+PASSED tests/test_recalc.py::test_range_cache_stays_within_its_memory_budget
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[bad_crc]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[billion_laughs]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[case_collision]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[dangling_rel]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[duplicate_entry]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[empty]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[external_link]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[finance_defects]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[formula_defects]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[js_hyperlink]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[malformed_xml]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[missing_content_types]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[not_zip]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[overlap]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[prepended]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[stale_calcchain]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[stale_values]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[symlink]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[truncated]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[valid_minimal]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[valid_three_statement]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[valid_with_calcchain]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[vba_in_xlsx]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[wrong_namespace]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[xxe]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[zip_bomb]
+PASSED tests/test_report_cli_waivers.py::test_every_fixture_report_matches_schema[zip_slip]
+PASSED tests/test_report_cli_waivers.py::test_report_is_deterministic
+PASSED tests/test_report_cli_waivers.py::test_cli_writes_report_and_separate_run_metadata
+PASSED tests/test_report_cli_waivers.py::test_cli_exit_codes[valid_minimal-package-0]
+PASSED tests/test_report_cli_waivers.py::test_cli_exit_codes[valid_minimal-general-5]
+PASSED tests/test_report_cli_waivers.py::test_cli_exit_codes[bad_crc-package-1]
+PASSED tests/test_report_cli_waivers.py::test_cli_exit_codes[stale_calcchain-package-6]
+PASSED tests/test_report_cli_waivers.py::test_cli_exit_codes[external_link-submission-1]
+PASSED tests/test_report_cli_waivers.py::test_cli_usage_errors
+PASSED tests/test_report_cli_waivers.py::test_cli_rule_list_explain_validate_self_test
+PASSED tests/test_report_cli_waivers.py::test_waiver_converts_problem_and_keeps_audit_trail
+PASSED tests/test_report_cli_waivers.py::test_invalid_waivers_are_ignored_and_reported[change0-SHA-256]
+PASSED tests/test_report_cli_waivers.py::test_invalid_waivers_are_ignored_and_reported[change1-expired]
+PASSED tests/test_report_cli_waivers.py::test_invalid_waivers_are_ignored_and_reported[change2-only FAIL]
+PASSED tests/test_report_cli_waivers.py::test_invalid_waivers_are_ignored_and_reported[change3-approver]
+PASSED tests/test_report_cli_waivers.py::test_waivers_use_evaluation_date
+PASSED tests/test_report_cli_waivers.py::test_every_rule_has_complete_metadata
+PASSED tests/test_report_cli_waivers.py::test_committed_rule_catalogue_is_in_sync
+PASSED tests/test_report_cli_waivers.py::test_every_implemented_rule_has_a_known_positive_or_is_exempt
+PASSED tests/test_report_cli_waivers.py::test_html_and_csv_reports_are_written_and_escaped
+PASSED tests/test_reviewer_rules.py::test_dead_inputs_and_their_typed_copy_are_found
+PASSED tests/test_reviewer_rules.py::test_sensitivity_axis_centred_on_the_base_input_is_found_and_timelines_are_not
+PASSED tests/test_reviewer_rules.py::test_calculated_value_typed_by_hand_is_found_but_typed_actuals_are_not
+PASSED tests/test_reviewer_rules.py::test_broken_names_are_found_and_marked_used_or_unused
+PASSED tests/test_reviewer_rules.py::test_eae_fix_links_copies_restores_row_formulas_and_keeps_every_value
+PASSED tests/test_reviewer_rules.py::test_eae_fix_clears_author_names_only_under_strict_privacy
+PASSED tests/test_reviewer_rules.py::test_eae_fix_deletes_only_unused_broken_names
+PASSED tests/test_reviewer_rules.py::test_reviewer_style_count_uses_the_inferred_prices
+PASSED tests/test_reviewer_rules.py::test_reviewer_pricing_reproduces_the_one_published_total
+PASSED tests/test_reviewer_rules.py::test_check_that_only_moves_by_rounding_noise_cannot_fail
+PASSED tests/test_reviewer_rules.py::test_incremental_fault_evaluation_gives_the_same_results_as_fresh_evaluation
+PASSED tests/test_rule_positives.py::test_known_positive[A-INT-003]
+PASSED tests/test_rule_positives.py::test_known_positive[A-XML-003]
+PASSED tests/test_rule_positives.py::test_known_positive[A-XML-004]
+PASSED tests/test_rule_positives.py::test_known_positive[A-XML-005]
+PASSED tests/test_rule_positives.py::test_known_positive[A-ZIP-002]
+PASSED tests/test_rule_positives.py::test_known_positive[A-ZIP-007]
+PASSED tests/test_rule_positives.py::test_known_positive[A-ZIP-008]
+PASSED tests/test_rule_positives.py::test_known_positive[A-ZIP-009]
+PASSED tests/test_rule_positives.py::test_known_positive[A-ZIP-014]
+PASSED tests/test_rule_positives.py::test_known_positive[B-OPC-002]
+PASSED tests/test_rule_positives.py::test_known_positive[B-OPC-003]
+PASSED tests/test_rule_positives.py::test_known_positive[B-OPC-004]
+PASSED tests/test_rule_positives.py::test_known_positive[B-PKG-001]
+PASSED tests/test_rule_positives.py::test_known_positive[B-PKG-002]
+PASSED tests/test_rule_positives.py::test_known_positive[B-PKG-004]
+PASSED tests/test_rule_positives.py::test_known_positive[B-REL-001]
+PASSED tests/test_rule_positives.py::test_known_positive[B-REL-002]
+PASSED tests/test_rule_positives.py::test_known_positive[B-REL-004]
+PASSED tests/test_rule_positives.py::test_known_positive[B-REL-005]
+PASSED tests/test_rule_positives.py::test_known_positive[B-REL-006]
+PASSED tests/test_rule_positives.py::test_known_positive[B-WB-001]
+PASSED tests/test_rule_positives.py::test_known_positive[B-WB-002]
+PASSED tests/test_rule_positives.py::test_known_positive[B-WB-003]
+PASSED tests/test_rule_positives.py::test_known_positive[B-WB-004]
+PASSED tests/test_rule_positives.py::test_known_positive[C-CALC-001]
+PASSED tests/test_rule_positives.py::test_known_positive[C-HID-001]
+PASSED tests/test_rule_positives.py::test_known_positive[C-INV-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-CACHE-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-CYC-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-ERR-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-FN-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-FN-002]
+PASSED tests/test_rule_positives.py::test_known_positive[D-FRM-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-HC-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-PAT-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-PAT-002]
+PASSED tests/test_rule_positives.py::test_known_positive[D-REF-001]
+PASSED tests/test_rule_positives.py::test_known_positive[D-VOL-001]
+PASSED tests/test_rule_positives.py::test_known_positive[I-EXT-002]
+PASSED tests/test_rule_positives.py::test_known_positive[I-FRM-001]
+PASSED tests/test_rule_positives.py::test_known_positive[I-MAC-002]
+PASSED tests/test_rule_positives.py::test_known_positive[I-OLE-001]
+PASSED tests/test_rule_positives.py::test_known_positive[I-PII-001]
+PASSED tests/test_rule_positives.py::test_known_positive[I-PII-002]
+PASSED tests/test_rule_positives.py::test_known_positive[I-SEC-002]
+PASSED tests/test_rule_positives.py::test_known_positive[I-SIG-001]
+PASSED tests/test_rule_positives.py::test_known_positive[I-SNF-001]
+PASSED tests/test_rule_positives.py::test_known_positive[J-CMP-001]
+PASSED tests/test_rule_positives.py::test_known_positive[K-SUB-001]
+PASSED tests/test_security_and_resources.py::test_lying_declared_size_is_capped_on_actual_output
+PASSED tests/test_security_and_resources.py::test_cumulative_cap
+PASSED tests/test_security_and_resources.py::test_deep_nesting_is_bounded
+PASSED tests/test_security_and_resources.py::test_entry_count_limit
+PASSED tests/test_security_and_resources.py::test_encrypted_ooxml_is_locked_not_pass
+PASSED tests/test_security_and_resources.py::test_legacy_xls_renamed_to_xlsx
+PASSED tests/test_security_and_resources.py::test_network_guard_blocks_connections
+PASSED tests/test_security_and_resources.py::test_audit_runs_under_network_guard
+PASSED tests/test_security_and_resources.py::test_original_file_is_never_modified
+PASSED tests/test_security_and_resources.py::test_worker_timeout_is_error_not_pass
+PASSED tests/test_security_and_resources.py::test_isolated_worker_matches_in_process
+PASSED tests/test_security_and_resources.py::test_worker_memory_exhaustion_is_error_not_pass
+PASSED tests/test_security_and_resources.py::test_no_source_file_uses_eval_or_pickle
+PASSED tests/test_security_and_resources.py::test_out_of_memory_names_the_stage_and_falls_back_to_light_mode
+PASSED tests/test_security_and_resources.py::test_profile_memory_limit_is_used_and_reported
+PASSED tests/test_security_and_resources.py::test_reading_the_input_does_not_reserve_the_file_size_limit
+PASSED tests/test_security_and_resources.py::test_large_realistic_model_completes_within_default_limits
+PASSED tests/test_security_and_resources.py::test_formula_model_memory_per_constant_cell
+PASSED tests/test_triage_rules.py::test_irr_matches_the_documented_excel_example
+PASSED tests/test_triage_rules.py::test_irr_without_a_sign_change_is_num_and_bad_guess_is_not_guessed
+PASSED tests/test_triage_rules.py::test_irr_results_are_now_verified_by_the_built_in_evaluator
+PASSED tests/test_triage_rules.py::test_error_results_stored_as_text_are_read_as_errors
+PASSED tests/test_triage_rules.py::test_a_formula_returning_the_text_of_an_error_code_still_matches
+PASSED tests/test_triage_rules.py::test_non_excel_error_text_is_not_verified
+PASSED tests/test_triage_rules.py::test_worksheet_function_without_xlfn_is_flagged_not_evaluated_and_fixed
+PASSED tests/test_triage_rules.py::test_model_declared_not_applicable_is_counted_not_unknown
+PASSED tests/test_triage_rules.py::test_na_text_the_formula_cannot_return_stays_unknown
+PASSED tests/test_triage_rules.py::test_business_outcome_is_listed_for_confirmation_not_an_integrity_failure
+PASSED tests/test_triage_rules.py::test_ok_text_or_the_difference_is_read_as_failing_when_not_ok
+PASSED tests/test_triage_rules.py::test_guarded_difference_is_zero_ok
+PASSED tests/test_triage_rules.py::test_one_sided_test_is_effective_when_a_lowered_input_trips_it
+PASSED tests/test_triage_rules.py::test_first_row_of_repeated_blocks_is_a_layout_not_a_break
+PASSED tests/test_triage_rules.py::test_a_real_break_inside_repeated_blocks_is_still_reported
+PASSED tests/test_triage_rules.py::test_unit_constants_are_counted_and_typed_counters_are_one_pattern
+PASSED tests/test_triage_rules.py::test_opening_line_is_matched_to_the_closing_line_its_formulas_link_to
+PASSED tests/test_triage_rules.py::test_typed_opening_balance_against_a_linked_closing_line_is_still_found
+PASSED tests/test_triage_rules.py::test_one_identity_off_by_the_same_amount_every_period_is_one_root_cause
+PASSED tests/test_triage_rules.py::test_results_saved_with_ten_digits_are_compared_at_that_precision
+PASSED tests/test_triage_rules.py::test_full_precision_files_keep_the_strict_comparison
+PASSED tests/test_triage_rules.py::test_plan_counts_root_causes_not_cells
+PASSED tests/test_triage_rules.py::test_budget_plan_takes_part_of_a_finding_type_when_all_of_it_does_not_fit
+PASSED tests/test_triage_rules.py::test_balance_sheet_cash_is_not_compared_with_another_entitys_cash_flow
+PASSED tests/test_triage_rules.py::test_retained_earnings_gap_without_a_dividends_line_is_untested_not_a_defect
+PASSED tests/test_triage_rules.py::test_error_origins_are_separated_from_cells_that_inherit_them
+PASSED tests/test_triage_rules.py::test_a_row_that_differs_from_the_rows_around_it_but_is_consistent_is_a_line_item
+PASSED tests/test_triage_rules.py::test_plan_charges_one_cause_once
+PASSED tests/test_triage_rules.py::test_diff_does_not_report_an_unreadable_result_that_was_not_touched
+PASSED tests/test_triage_rules.py::test_name_errors_left_after_the_prefix_fix_are_stale_results
+601 passed in 288.87s (0:04:48)

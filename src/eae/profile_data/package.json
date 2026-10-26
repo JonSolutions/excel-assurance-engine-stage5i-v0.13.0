@@ -1,0 +1,21 @@
+{
+  "id": "package",
+  "version": "1.0",
+  "description": "Package-integrity scope only: container, XML safety, OPC structure and package-level security. Explicitly accepts the listed untested capabilities so a PASS is possible, and says so in every report.",
+  "required_axes": [
+    "security",
+    "technical"
+  ],
+  "macros": "fail",
+  "external_links": "warn",
+  "accepted_not_tested": [
+    "B-SCH-001",
+    "C-ROLE-001",
+    "E-NAT-001",
+    "E-RTR-001",
+    "J-CMP-001",
+    "I-VBA-001",
+    "I-NEST-001"
+  ],
+  "scope_statement": "Scope: ZIP container, XML safety, OPC/OOXML package structure and package-level security only. Not checked: schema validation, opening in Microsoft Excel, formulas, numbers, finance, sources, provenance, presentation."
+}

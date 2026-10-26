@@ -1,0 +1,172 @@
+{
+  "duration_seconds": 2.617,
+  "engine_version": "0.9.0",
+  "file_bytes": 65011,
+  "input_sha256": "01b21647d53501e8ec10f4eb522945d41ea3c8d1fdd57f8b0142ec34884c33eb",
+  "isolation": "separate process, RLIMIT_AS=13056 MiB, wall-clock timeout",
+  "limits": null,
+  "network": "blocked (socket guard)",
+  "pid": 16841,
+  "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "resources": {
+    "full": {
+      "peak": {
+        "peak_rss": 34,
+        "peak_vsz": 41,
+        "rss": 33,
+        "vsz": 39
+      },
+      "stages": [
+        {
+          "peak_rss": 24,
+          "peak_vsz": 30,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build zip_parse",
+          "vsz": 30
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 30,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build zip",
+          "vsz": 30
+        },
+        {
+          "peak_rss": 25,
+          "peak_vsz": 31,
+          "rss": 25,
+          "seconds": 0.0,
+          "stage": "build inflated",
+          "vsz": 31
+        },
+        {
+          "peak_rss": 25,
+          "peak_vsz": 32,
+          "rss": 25,
+          "seconds": 0.02,
+          "stage": "build xml",
+          "vsz": 32
+        },
+        {
+          "peak_rss": 25,
+          "peak_vsz": 32,
+          "rss": 25,
+          "seconds": 0.0,
+          "stage": "build opc",
+          "vsz": 32
+        },
+        {
+          "peak_rss": 25,
+          "peak_vsz": 32,
+          "rss": 25,
+          "seconds": 0.0,
+          "stage": "build workbook",
+          "vsz": 32
+        },
+        {
+          "peak_rss": 26,
+          "peak_vsz": 32,
+          "rss": 26,
+          "seconds": 0.04,
+          "stage": "build inventory",
+          "vsz": 32
+        },
+        {
+          "peak_rss": 30,
+          "peak_vsz": 36,
+          "rss": 30,
+          "seconds": 0.11,
+          "stage": "build formulas",
+          "vsz": 36
+        },
+        {
+          "peak_rss": 31,
+          "peak_vsz": 38,
+          "rss": 31,
+          "seconds": 0.03,
+          "stage": "build finance_checks",
+          "vsz": 38
+        },
+        {
+          "peak_rss": 33,
+          "peak_vsz": 38,
+          "rss": 33,
+          "seconds": 0.0,
+          "stage": "build zip_parse",
+          "vsz": 38
+        },
+        {
+          "peak_rss": 33,
+          "peak_vsz": 38,
+          "rss": 33,
+          "seconds": 0.0,
+          "stage": "build zip",
+          "vsz": 38
+        },
+        {
+          "peak_rss": 33,
+          "peak_vsz": 39,
+          "rss": 33,
+          "seconds": 0.0,
+          "stage": "build inflated",
+          "vsz": 39
+        },
+        {
+          "peak_rss": 33,
+          "peak_vsz": 39,
+          "rss": 33,
+          "seconds": 0.02,
+          "stage": "build xml",
+          "vsz": 39
+        },
+        {
+          "peak_rss": 33,
+          "peak_vsz": 39,
+          "rss": 33,
+          "seconds": 0.02,
+          "stage": "build opc",
+          "vsz": 39
+        },
+        {
+          "peak_rss": 33,
+          "peak_vsz": 39,
+          "rss": 33,
+          "seconds": 0.02,
+          "stage": "build workbook",
+          "vsz": 39
+        },
+        {
+          "peak_rss": 34,
+          "peak_vsz": 41,
+          "rss": 33,
+          "seconds": 2.06,
+          "stage": "build second_engine",
+          "vsz": 40
+        },
+        {
+          "peak_rss": 34,
+          "peak_vsz": 41,
+          "rss": 33,
+          "seconds": 2.1,
+          "stage": "rule E-REC-001",
+          "vsz": 40
+        },
+        {
+          "peak_rss": 34,
+          "peak_vsz": 41,
+          "rss": 33,
+          "seconds": 0.01,
+          "stage": "build line_items",
+          "vsz": 40
+        }
+      ]
+    },
+    "memory_limit_mb": 13056,
+    "memory_limit_source": "automatic: 85% of available memory (MemAvailable 15360 MiB of 16093 MiB), at least 1024 MiB",
+    "timeout_seconds": 421
+  },
+  "started_utc": "2026-10-14T14:13:17+00:00"
+}

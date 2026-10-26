@@ -1,0 +1,513 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>EAE report: StructuredRefs-lots-with-lookups.xlsx</title><style>
+:root{--bg:#fbfbfa;--fg:#1d1f21;--muted:#5f6368;--card:#fff;--line:#e3e3e0;--ok:#1e7d43;--bad:#b3261e;
+--warn:#8a5a00;--gap:#5b4bb7;--na:#6b6b6b;--okbg:#e6f4ea;--badbg:#fce8e6;--warnbg:#fef3d6;--gapbg:#ece9fb;--nabg:#efefef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151617;--fg:#e8e8e6;--muted:#a3a7ab;
+--card:#1e2022;--line:#34373a;--ok:#7fd49b;--bad:#ff8a80;--warn:#f2c46b;--gap:#b4a9ff;--na:#a0a0a0;--okbg:#17321f;
+--badbg:#3a1b19;--warnbg:#3a2e12;--gapbg:#27223f;--nabg:#2a2a2a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:28px 0 8px}.muted{color:var(--muted)}code{font-family:ui-monospace,Menlo,Consolas,monospace;
+font-size:12.5px;word-break:break-all}
+.banner{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:16px;margin:16px 0}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)}.bad{color:var(--bad);background:var(--badbg)}
+.warn{color:var(--warn);background:var(--warnbg)}.gap{color:var(--gap);background:var(--gapbg)}
+.na{color:var(--na);background:var(--nabg)}.big{font-size:16px;padding:4px 12px}
+.axes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.axes div{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;display:flex;
+justify-content:space-between;gap:8px;align-items:center}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);
+vertical-align:top}th{cursor:pointer;user-select:none;font-size:12px;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:none}details summary{cursor:pointer;color:var(--muted)}ul{margin:4px 0;padding-left:18px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.controls label{font-size:13px}
+td code{word-break:normal;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:640px){table.stack thead{display:none}table.stack tr{display:block;padding:8px 0;
+border-bottom:1px solid var(--line)}table.stack td{display:block;border:none;padding:3px 12px}
+table.stack tr:last-child{border-bottom:none}}
+</style></head>
+<body><main>
+<h1>StructuredRefs-lots-with-lookups.xlsx</h1>
+<div class="muted">SHA-256 <code>09af82b9abae2ffcff04777b69cbb23dfd15df788426153bcfa1e9359c3552be</code> · 325446 bytes · profile
+<code>general v1.0</code> · engine 0.9.0 ·
+rules 2026.10.9</div>
+<div class="banner"><span class="pill warn big">REVIEW_REQUIRED</span>
+<span class="muted">full verification: no</span>
+<p>Human review is required before any acceptance decision.</p><div class="muted">INCONCLUSIVE 1 · NOT_APPLICABLE 8 · NOT_TESTED 9 · PASS 64 · REVIEW_REQUIRED 1 · WARN 6</div></div>
+<h2>Verdict by axis</h2><div class="axes"><div><span>security</span><span class="pill warn">REVIEW_REQUIRED</span></div><div><span>technical</span><span class="pill gap">INCOMPLETE</span></div><div><span>numerical</span><span class="pill gap">INCONCLUSIVE</span></div><div><span>financial</span><span class="pill gap">NOT_TESTED</span></div><div><span>sourcing</span><span class="pill gap">NOT_TESTED</span></div><div><span>submission</span><span class="pill gap">NOT_TESTED</span></div><div><span>provenance</span><span class="pill gap">NOT_TESTED</span></div><div><span>user_experience</span><span class="pill gap">INCOMPLETE</span></div></div>
+<h2>Findings needing attention (8)</h2>
+<div class="tablewrap"><table class="stack"><thead><tr><th data-k="0">Severity</th><th data-k="1">Status</th><th data-k="2">Rule</th><th>Finding and evidence</th></tr></thead><tbody><tr><td data-s='3'><span class="pill na">MINOR</span></td><td><span class="pill warn">WARN</span></td><td><code>C-HID-001</code></td><td><strong>Very hidden sheets and hidden user-defined names</strong><br>3 very hidden sheet(s) or hidden name(s).<br><span class=muted>Remedy: Unhide (VBA editor or a reviewed re-save) or document why the content is hidden.</span><details><summary>3 evidence item(s)</summary><ul><li><code>part=xl/workbook.xml</code> hidden defined name &#x27;Query_from_RDS&#x27; <span class='muted'>(expected: visible name)</span></li><li><code>part=xl/workbook.xml</code> hidden defined name &#x27;Query_from_RDS&#x27; <span class='muted'>(expected: visible name)</span></li><li><code>part=xl/workbook.xml</code> hidden defined name &#x27;Query_from_RDS_1&#x27; <span class='muted'>(expected: visible name)</span></li></ul></details><div class='muted'>Reproduce: <code>eae audit StructuredRefs-lots-with-lookups.xlsx --only C-HID-001 --profile general</code><br>Independently: <code>unzip -p StructuredRefs-lots-with-lookups.xlsx xl/workbook.xml | grep -oE &#x27;state=&quot;veryHidden&quot;|&lt;definedName[^&gt;]*hidden=&quot;1&quot;[^&gt;]*&gt;&#x27;</code></div></td></tr><tr><td data-s='3'><span class="pill na">MINOR</span></td><td><span class="pill warn">WARN</span></td><td><code>C-NAME-001</code></td><td><strong>No broken defined names are left unused</strong><br>3 broken defined name(s) that nothing uses.<br><span class=muted>Remedy: Delete the unused broken names (`eae fix` does this): Formulas &gt; Name Manager, filter &#x27;Names with Errors&#x27;.</span><details><summary>3 evidence item(s)</summary><ul><li><code>name=countylist, part=xl/workbook.xml</code> countylist = dropdowns!#REF! <span class='muted'>(expected: a name that resolves)</span> <span class='muted'>the definition is an error value; no formula or name uses it: delete it</span></li><li><code>name=countylist2, part=xl/workbook.xml</code> countylist2 = dropdowns!#REF! <span class='muted'>(expected: a name that resolves)</span> <span class='muted'>the definition is an error value; no formula or name uses it: delete it</span></li><li><code>name=yr, part=xl/workbook.xml</code> yr = dropdowns!#REF! <span class='muted'>(expected: a name that resolves)</span> <span class='muted'>the definition is an error value; no formula or name uses it: delete it</span></li></ul></details><div class='muted'>Reproduce: <code>eae audit StructuredRefs-lots-with-lookups.xlsx --only C-NAME-001 --profile general</code><br>Independently: <code>unzip -p StructuredRefs-lots-with-lookups.xlsx xl/workbook.xml | grep -o &#x27;&lt;definedName[^&lt;]*&lt;/definedName&gt;&#x27;</code></div></td></tr><tr><td data-s='1'><span class="pill na">CRITICAL</span></td><td><span class="pill gap">INCONCLUSIVE</span></td><td><code>D-CYC-001</code></td><td><strong>No circular references</strong><br>No cycle in the static graph, but 3798 cell(s)/name(s) with computed references feed other formulas, so a hidden cycle cannot be excluded.<details><summary>50 evidence item(s)</summary><ul><li><code>cell=A2, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A3, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A4, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A5, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A6, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A7, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A8, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A9, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A10, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A11, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A12, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A13, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A14, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A15, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A16, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A17, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A18, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A19, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A20, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li><code>cell=A21, part=xl/worksheets/sheet3.xml, sheet=Query</code> =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>INDIRECT() computes its reference at calculation time</span></li><li class='muted'>3778 more in report.json</li></ul></details><div class='muted'>Reproduce: <code>eae audit StructuredRefs-lots-with-lookups.xlsx --only D-CYC-001 --profile general</code><br>Independently: <code>eae trace StructuredRefs-lots-with-lookups.xlsx &#x27;&lt;sheet&gt;!&lt;cell&gt;&#x27;</code></div></td></tr><tr><td data-s='3'><span class="pill na">MINOR</span></td><td><span class="pill warn">WARN</span></td><td><code>D-HC-001</code></td><td><strong>Hard-coded numbers in formulas</strong><br>5 pattern(s) of hard-coded numbers (7 distinct formula(s), 1646 cells). Unit and calendar conversions not flagged: 366 in 408 formula cell(s), 1000 in 14 formula cell(s).<br><span class=muted>Remedy: Move the number into a labelled input cell and reference it; for a number that changes from row to row, reference the column that holds it (a period counter, a year).</span><details><summary>5 evidence item(s)</summary><ul><li><code>cell=Q8, part=xl/worksheets/sheet1.xml, sheet=Profile</code> =IF(P8&gt;(1.5*P9),P9,P8) <span class='muted'>(expected: references to labelled inputs)</span> <span class='muted'>literal(s) 1.5; 1 cell(s) share this pattern</span></li><li><code>cell=Q9, part=xl/worksheets/sheet1.xml, sheet=Profile</code> =IF(P9&gt;(1.5*AVERAGE(P8,P10)),AVERAGE(P8,P10),P9) <span class='muted'>(expected: references to labelled inputs)</span> <span class='muted'>literal(s) 1.5; 12 cell(s) share this pattern</span></li><li><code>cell=Q21, part=xl/worksheets/sheet1.xml, sheet=Profile</code> =IF(P21&gt;(1.5*AVERAGE(P20)),AVERAGE(P20),P21) <span class='muted'>(expected: references to labelled inputs)</span> <span class='muted'>literal(s) 1.5; 1 cell(s) share this pattern</span></li><li><code>cell=B8, part=xl/worksheets/sheet2.xml, sheet=List</code> =IF(ISNA(VLOOKUP(ROW($A8)-7,Query!$A:$N,4,FALSE)),&quot; &quot;,VLOOKUP(ROW($A8)-7,Query!$A:$N,4,FALSE)) <span class='muted'>(expected: references to labelled inputs)</span> <span class='muted'>literal(s) 7; 3 hand-written variants of one formula (one fix: write it once, referencing the cells that hold the numbers, and copy it); 1224 cell(s) share this pattern</span></li><li><code>cell=H8, part=xl/worksheets/sheet2.xml, sheet=List</code> =IF(ISNA(VLOOKUP(ROW($A8)-7,Query!$A:$N,7,FALSE)),&quot; &quot;,VLOOKUP(ROW($A8)-7,Query!$A:$N,7,FALSE)/F8) <span class='muted'>(expected: references to labelled inputs)</span> <span class='muted'>literal(s) 7; 408 cell(s) share this pattern</span></li></ul></details><div class='muted'>Reproduce: <code>eae audit StructuredRefs-lots-with-lookups.xlsx --only D-HC-001 --profile general</code><br>Independently: <code>eae trace StructuredRefs-lots-with-lookups.xlsx &#x27;&lt;sheet&gt;!&lt;cell&gt;&#x27;</code></div></td></tr><tr><td data-s='3'><span class="pill na">MINOR</span></td><td><span class="pill warn">WARN</span></td><td><code>D-VOL-001</code></td><td><strong>Volatile functions</strong><br>1 volatile function(s) in use.<br><span class=muted>Remedy: Replace OFFSET/INDIRECT with INDEX; put the valuation date in an input cell instead of TODAY().</span><details><summary>1 evidence item(s)</summary><ul><li><code>cell=A2, part=xl/worksheets/sheet3.xml, sheet=Query</code> INDIRECT() in 3798 place(s); first: =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) <span class='muted'>(expected: non-volatile equivalent)</span></li></ul></details><div class='muted'>Reproduce: <code>eae audit StructuredRefs-lots-with-lookups.xlsx --only D-VOL-001 --profile general</code><br>Independently: <code>eae trace StructuredRefs-lots-with-lookups.xlsx &#x27;&lt;sheet&gt;!&lt;cell&gt;&#x27;</code></div></td></tr><tr><td data-s='2'><span class="pill na">MAJOR</span></td><td><span class="pill warn">WARN</span></td><td><code>I-EXT-001</code></td><td><strong>External (non-hyperlink) relationships: linked workbooks, remote resources</strong><br>2 external dependencies.<br><span class=muted>Remedy: Break links in Excel (Data &gt; Edit Links) after pasting verified values, or include the sources.</span><details><summary>2 evidence item(s)</summary><ul><li><code>part=xl/externalLinks/_rels/externalLink1.xml.rels, relationship_id=rId1</code> externalLinkPath -&gt; /Projects/Hospice/Shared%20Tools/EOL%20Tools/Hospital%20EOL%20Summary.xlsx <span class='muted'>(expected: no external dependencies)</span></li><li><code>part=xl/externalLinks/externalLink1.xml</code> external link part</li></ul></details><div class='muted'>Reproduce: <code>eae audit StructuredRefs-lots-with-lookups.xlsx --only I-EXT-001 --profile general</code><br>Independently: <code>unzip -p StructuredRefs-lots-with-lookups.xlsx &#x27;xl/externalLinks/_rels/*&#x27;</code></div></td></tr><tr><td data-s='2'><span class="pill na">MAJOR</span></td><td><span class="pill warn">REVIEW_REQUIRED</span></td><td><code>I-EXT-002</code></td><td><strong>Data connections and query tables</strong><br>4 data connection part(s); not refreshed.<br><span class=muted>Remedy: Document each connection&#x27;s source, or convert to static values with source citations.</span><details><summary>4 evidence item(s)</summary><ul><li><code>part=xl/connections.xml</code> data connection part (application/vnd.openxmlformats-officedocument.spreadsheetml.connections+xml)</li><li><code>part=xl/queryTables/queryTable1.xml</code> data connection part (application/vnd.openxmlformats-officedocument.spreadsheetml.querytable+xml)</li><li><code>part=xl/queryTables/queryTable2.xml</code> data connection part (application/vnd.openxmlformats-officedocument.spreadsheetml.querytable+xml)</li><li><code>part=xl/queryTables/queryTable3.xml</code> data connection part (application/vnd.openxmlformats-officedocument.spreadsheetml.querytable+xml)</li></ul></details><div class='muted'>Reproduce: <code>eae audit StructuredRefs-lots-with-lookups.xlsx --only I-EXT-002 --profile general</code><br>Independently: <code>python3 -c &quot;import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]&quot; StructuredRefs-lots-with-lookups.xlsx</code></div></td></tr><tr><td data-s='3'><span class="pill na">MINOR</span></td><td><span class="pill warn">WARN</span></td><td><code>I-PII-001</code></td><td><strong>No local file paths or user names embedded in the package</strong><br>1 local path(s) found (user names masked in this report).<br><span class=muted>Remedy: Use Excel&#x27;s Document Inspector on a COPY, or re-save from a neutral location; check external links.</span><details><summary>1 evidence item(s)</summary><ul><li><code>char_offset=701, part=xl/workbook.xml</code> Windows user folder: C:\Users\G*********y\ <span class='muted'>(expected: no local paths)</span></li></ul></details><div class='muted'>Reproduce: <code>eae audit StructuredRefs-lots-with-lookups.xlsx --only I-PII-001 --profile general</code><br>Independently: <code>unzip -p StructuredRefs-lots-with-lookups.xlsx &lt;part&gt; | grep -aoE &#x27;[A-Za-z]:\\Users\\[^\\]+&#x27;</code></div></td></tr></tbody></table></div>
+<h2>Fix plan</h2><p>About 46 minutes of human work (estimate) after `eae fix` handles 1 finding type(s) automatically: more than 30 minutes. The 30-minute plan covers 2 of 6 remaining finding types and 1 of the 2 I-EXT-001 root causes, highest risk removed per minute first. Even with every fix done this cannot show the workbook has no errors: the audit is REVIEW_REQUIRED and 10 check(s) could not run or reach a conclusion. Only a PASS verdict from a fresh audit says that.</p><p class=muted>Estimate, not a measurement: the author&#x27;s per-finding-type judgement of the minutes an analyst who knows the workbook needs in desktop Excel (base minutes per rule plus minutes per root cause; table in eae.remediation.FIXES; criteria in docs/time-budget.md). A root cause is one formula copied to many cells, one run of adjacent cells with the same finding, one statement identity off by the same amount in every period, or one cell where an error chain starts: fixing it once and copying the fix is one item. A cause that shows under several rules is charged once. Expect +/-50%. Judgment items (diagnosing why a check fails) vary most.</p><div class="tablewrap"><table class="stack"><thead><tr><th>#</th><th>Effort (estimate)</th><th>Rule</th><th>What to change</th></tr></thead><tbody><tr><td>1</td><td>eae fix</td><td><code>C-NAME-001</code></td><td><strong>No broken defined names are left unused</strong> <span class=muted>(3 item(s), auto)</span><br>Formulas &gt; Name Manager: delete names that refer to #REF! or #NAME? and that nothing uses; repair the ones formulas use. `eae fix` deletes the unused ones.<ul><li>name countylist: countylist = dropdowns!#REF! (expected: a name that resolves)</li><li>name countylist2: countylist2 = dropdowns!#REF! (expected: a name that resolves)</li><li>name yr: yr = dropdowns!#REF! (expected: a name that resolves)</li></ul></td></tr><tr><td>2</td><td>~20 min</td><td><code>I-EXT-002</code></td><td><strong>Data connections and query tables</strong> <span class=muted>(4 item(s), judgment)</span><br>Data &gt; Queries &amp; Connections: remove connections the recipient does not need, or document them.<ul><li>xl/connections.xml: data connection part (application/vnd.openxmlformats-officedocument.spreadsheetml.connections+xml)</li><li>xl/queryTables/queryTable1.xml: data connection part (application/vnd.openxmlformats-officedocument.spreadsheetml.querytable+xml)</li><li>xl/queryTables/queryTable2.xml: data connection part (application/vnd.openxmlformats-officedocument.spreadsheetml.querytable+xml)</li><li>xl/queryTables/queryTable3.xml: data connection part (application/vnd.openxmlformats-officedocument.spreadsheetml.querytable+xml)</li></ul></td></tr><tr><td>3</td><td>~4 min</td><td><code>C-HID-001</code></td><td><strong>Very hidden sheets and hidden user-defined names</strong> <span class=muted>(3 item(s), mechanical)</span><br>Unhide the sheet or name (VBA editor for &#x27;very hidden&#x27; sheets), or delete it if nothing uses it.<ul><li>xl/workbook.xml: hidden defined name &#x27;Query_from_RDS&#x27; (expected: visible name)</li><li>xl/workbook.xml: hidden defined name &#x27;Query_from_RDS&#x27; (expected: visible name)</li><li>xl/workbook.xml: hidden defined name &#x27;Query_from_RDS_1&#x27; (expected: visible name)</li></ul></td></tr><tr><td>4</td><td>~10 min</td><td><code>I-EXT-001</code></td><td><strong>External (non-hyperlink) relationships: linked workbooks, remote resources</strong> <span class=muted>(2 item(s), judgment)</span><br>Data &gt; Edit Links: update or break each link (breaking replaces the linked values with their current values; check that is intended).<ul><li>xl/externalLinks/_rels/externalLink1.xml.rels (relationship rId1): externalLinkPath -&gt; /Projects/Hospice/Shared%20Tools/EOL%20Tools/Hospital%20EOL%20Summary.xlsx (expected: no external dependencies)</li><li>xl/externalLinks/externalLink1.xml: external link part</li></ul></td></tr><tr><td>5</td><td>~6 min</td><td><code>D-HC-001</code></td><td><strong>Hard-coded numbers in formulas</strong> <span class=muted>(2 item(s), mechanical)</span><br>Put the number in a labelled input cell and refer to that cell instead.<ul><li>Profile!Q8: =IF(P8&gt;(1.5*P9),P9,P8) (expected: references to labelled inputs)</li><li>List!B8: =IF(ISNA(VLOOKUP(ROW($A8)-7,Query!$A:$N,4,FALSE)),&quot; &quot;,VLOOKUP(ROW($A8)-7,Query!$A:$N,4,FALSE)) (expected: references to labelled inputs)</li></ul></td></tr><tr><td>6</td><td>~3 min</td><td><code>D-VOL-001</code></td><td><strong>Volatile functions</strong> <span class=muted>(1 item(s), mechanical)</span><br>Replace the volatile function (e.g. INDIRECT/OFFSET with INDEX, TODAY() with a dated input cell) where the result does not need to change on every recalculation.<ul><li>Query!A2: INDIRECT() in 3798 place(s); first: =IF((Table_Query_from_RDS24[[#This Row],[valueA]]=List!$B$3),INDIRECT(&quot;A&quot;&amp;ROW(Table_Query_from_RDS24[[#This Row],[data_year]])-1)+1,0) (expected: non-volatile equivalent)</li></ul></td></tr><tr><td>7</td><td>~3 min</td><td><code>I-PII-001</code></td><td><strong>No local file paths or user names embedded in the package</strong> <span class=muted>(1 item(s), mechanical)</span><br>File &gt; Info &gt; Check for Issues &gt; Inspect Document on a copy; check external link and connection paths. `eae fix` removes the saved-folder path Excel keeps in workbook.xml.<ul><li>xl/workbook.xml: Windows user folder: C:\Users\G*********y\ (expected: no local paths)</li></ul></td></tr></tbody></table></div>
+<h2>Not tested (9)</h2><ul><li><code>B-SCH-001</code> Schema validation of every part against ECMA-376 (Open XML SDK OpenXmlValidator or XSD) <span class='muted'>(capability not implemented in this build)</span></li><li><code>E-NAT-001</code> Opens, recalculates and saves in Microsoft Excel without a repair prompt <span class='muted'>(capability not implemented in this build)</span></li><li><code>E-RTR-001</code> Excel save round-trip preserves formulas, dates, names and styles (verify-excel-save) <span class='muted'>(capability not implemented in this build)</span></li><li><code>F-VAL-001</code> Valuation plugins (DCF, LBO, comps, project finance) with independent Decimal recomputation <span class='muted'>(capability not implemented in this build)</span></li><li><code>G-PRV-001</code> Provenance consistency against a declared author/provenance record (never authorship inference) <span class='muted'>(capability not implemented in this build)</span></li><li><code>G-SRC-001</code> Primary-source verification of material inputs (network-consent profile only) <span class='muted'>(capability not implemented in this build)</span></li><li><code>H-UX-001</code> Presentation, accessibility and print checks <span class='muted'>(capability not implemented in this build)</span></li><li><code>I-NEST-001</code> Recursive inspection of embedded packages and OLE objects <span class='muted'>(capability not implemented in this build)</span></li><li><code>I-VBA-001</code> VBA / XLM macro source analysis <span class='muted'>(capability not implemented in this build)</span></li></ul>
+<h2>All rules</h2><div class="controls"><label><input type="checkbox" id="flt"> hide PASS and NOT_APPLICABLE</label></div>
+<div class="tablewrap"><table id="all" class="stack"><thead><tr><th data-k="0">Rule</th><th data-k="1">Axis</th><th data-k="2">Status</th>
+<th>Title / reason</th></tr></thead><tbody><tr data-st='PASS'><td><code>A-INT-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Input file is non-empty<br><span class='muted'>File has 325446 bytes.</span></td></tr><tr data-st='PASS'><td><code>A-INT-002</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Container is a supported OOXML (ZIP) package<br><span class='muted'>ZIP container detected.</span></td></tr><tr data-st='PASS'><td><code>A-INT-003</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>File extension is allowed by the profile and consistent with the container<br><span class='muted'>Extension &#x27;.xlsx&#x27; is allowed and consistent with container &#x27;zip&#x27;.</span></td></tr><tr data-st='PASS'><td><code>A-XML-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>XML parts are well-formed<br><span class='muted'>36 XML parts are well-formed.</span></td></tr><tr data-st='PASS'><td><code>A-XML-002</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No DTD or entity declarations (XXE / entity expansion)<br><span class='muted'>No DTD or entity declarations in 36 XML parts.</span></td></tr><tr data-st='PASS'><td><code>A-XML-003</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>XML nesting depth within limit<br><span class='muted'>All 36 XML parts within the nesting limit.</span></td></tr><tr data-st='PASS'><td><code>A-XML-004</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>XML parts are encoded as UTF-8 or UTF-16<br><span class='muted'>All 36 XML parts use UTF-8 or UTF-16.</span></td></tr><tr data-st='PASS'><td><code>A-XML-005</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No XInclude elements<br><span class='muted'>No XInclude elements in 36 XML parts.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>ZIP end record and central directory are readable and consistent<br><span class='muted'>38 central directory records parsed; end record consistent.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-002</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Entry names are within the configured length limit<br><span class='muted'>All 38 entry names are &lt;= 1024 bytes.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-003</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No duplicate entry names<br><span class='muted'>All entry names are unique.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-004</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>No case-insensitive or Unicode-normalisation name collisions<br><span class='muted'>No case or normalisation collisions.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-005</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No unsafe entry paths (zip-slip)<br><span class='muted'>No unsafe entry paths.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-006</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No symbolic-link entries<br><span class='muted'>No symbolic-link entries.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-007</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>No ZIP-level encrypted entries<br><span class='muted'>No encrypted entries.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-008</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Only stored or deflate compression is used<br><span class='muted'>All entries use stored or deflate compression.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-009</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Local headers agree with the central directory<br><span class='muted'>All 38 local headers agree with the central directory.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-010</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No overlapping entries<br><span class='muted'>No entries overlap.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-011</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No data outside the ZIP structure (polyglot / hidden content)<br><span class='muted'>Every byte belongs to an entry, the central directory or the end record.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-012</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Decompressed sizes and ratios stay within limits (ZIP bomb guard)<br><span class='muted'>2693126 bytes inflated in total; all entries within limits.</span></td></tr><tr data-st='PASS'><td><code>A-ZIP-013</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Every entry decompresses with matching CRC-32 and size<br><span class='muted'>All 38 entries match their CRC-32 and size.</span></td></tr><tr data-st='NOT_APPLICABLE'><td><code>A-ZIP-014</code></td><td>security</td><td><span class="pill na">NOT_APPLICABLE</span></td><td>Nested containers are identified (not recursively inspected in this build)<br><span class='muted'>No nested ZIP or OLE/CFB containers found.</span></td></tr><tr data-st='PASS'><td><code>B-CALC-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>calcChain.xml, if present, refers only to existing sheets<br><span class='muted'>calcChain.xml present; 7274 entries refer to existing sheets.</span></td></tr><tr data-st='PASS'><td><code>B-OPC-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>[Content_Types].xml is present, parseable and in the OPC namespace<br><span class='muted'>[Content_Types].xml present and valid at the root level.</span></td></tr><tr data-st='PASS'><td><code>B-OPC-002</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Content-type declarations are unique, complete and refer to existing parts<br><span class='muted'>3 Default and 23 Override declarations are valid.</span></td></tr><tr data-st='PASS'><td><code>B-OPC-003</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Every part has a content type<br><span class='muted'>All 37 parts have a content type.</span></td></tr><tr data-st='PASS'><td><code>B-OPC-004</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Part names follow the OPC part-name grammar<br><span class='muted'>All 38 part names are valid.</span></td></tr><tr data-st='PASS'><td><code>B-PKG-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>No orphaned parts (unreachable from the package root)<br><span class='muted'>Every part is reachable from the package root.</span></td></tr><tr data-st='PASS'><td><code>B-PKG-002</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Workbook content type matches the file extension<br><span class='muted'>Workbook content type matches &#x27;.xlsx&#x27;.</span></td></tr><tr data-st='PASS'><td><code>B-PKG-003</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>SpreadsheetML parts use the correct root namespace consistently<br><span class='muted'>6 SpreadsheetML part(s) use the Transitional namespace.</span></td></tr><tr data-st='PASS'><td><code>B-PKG-004</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>mc:Ignorable prefixes are declared<br><span class='muted'>8 part(s) with mc:Ignorable checked; all prefixes declared.</span></td></tr><tr data-st='PASS'><td><code>B-REL-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Package root relationships identify exactly one main workbook part<br><span class='muted'>Main workbook part is &#x27;xl/workbook.xml&#x27;.</span></td></tr><tr data-st='PASS'><td><code>B-REL-002</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Relationship parts are well-formed (namespace, attributes, unique valid Ids)<br><span class='muted'>26 relationships in 12 relationship parts are well-formed.</span></td></tr><tr data-st='PASS'><td><code>B-REL-003</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Internal relationship targets resolve to existing parts<br><span class='muted'>All 25 internal relationship targets exist.</span></td></tr><tr data-st='PASS'><td><code>B-REL-004</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Relationship targets have the content type their relationship type requires<br><span class='muted'>22 relationship(s) checked; 3 of unlisted types not checked.</span></td></tr><tr data-st='PASS'><td><code>B-REL-005</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Relationship parts belong to existing source parts<br><span class='muted'>Every relationship part has an existing source part.</span></td></tr><tr data-st='PASS'><td><code>B-REL-006</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>No relationship targets [Content_Types].xml or a relationships part<br><span class='muted'>No relationship targets a forbidden part.</span></td></tr><tr data-st='NOT_TESTED'><td><code>B-SCH-001</code></td><td>technical</td><td><span class="pill gap">NOT_TESTED</span></td><td>Schema validation of every part against ECMA-376 (Open XML SDK OpenXmlValidator or XSD)<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='PASS'><td><code>B-WB-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Workbook sheet entries resolve to sheet parts<br><span class='muted'>All 5 sheets resolve to sheet parts.</span></td></tr><tr data-st='PASS'><td><code>B-WB-002</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Sheet names are valid and unique<br><span class='muted'>5 sheet names are valid and unique.</span></td></tr><tr data-st='PASS'><td><code>B-WB-003</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>sheetId values are unique positive integers<br><span class='muted'>5 sheetId values are unique positive integers.</span></td></tr><tr data-st='PASS'><td><code>B-WB-004</code></td><td>user_experience</td><td><span class="pill ok">PASS</span></td><td>At least one sheet is visible<br><span class='muted'>5 visible sheet(s); 0 hidden.</span></td></tr><tr data-st='PASS'><td><code>C-CALC-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Calculation settings do not silently alter or freeze results<br><span class='muted'>Automatic, full-precision calculation without iteration.</span></td></tr><tr data-st='WARN'><td><code>C-HID-001</code></td><td>user_experience</td><td><span class="pill warn">WARN</span></td><td>Very hidden sheets and hidden user-defined names<br><span class='muted'>3 very hidden sheet(s) or hidden name(s).</span></td></tr><tr data-st='PASS'><td><code>C-INV-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Workbook inventory completed for every worksheet<br><span class='muted'>5 worksheet(s) scanned: 37696 populated cells, 7274 formulas.</span></td></tr><tr data-st='WARN'><td><code>C-NAME-001</code></td><td>numerical</td><td><span class="pill warn">WARN</span></td><td>No broken defined names are left unused<br><span class='muted'>3 broken defined name(s) that nothing uses.</span></td></tr><tr data-st='PASS'><td><code>C-ROLE-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Sheet roles discovered<br><span class='muted'>5 sheet(s) classified.</span></td></tr><tr data-st='PASS'><td><code>D-CACHE-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Formula cells carry cached results<br><span class='muted'>All 7274 formula cells carry cached results (not verified; see E-REC-001).</span></td></tr><tr data-st='INCONCLUSIVE'><td><code>D-CYC-001</code></td><td>numerical</td><td><span class="pill gap">INCONCLUSIVE</span></td><td>No circular references<br><span class='muted'>computed references (INDIRECT/OFFSET/etc.) have dependents</span></td></tr><tr data-st='PASS'><td><code>D-ERR-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>No stored formula error values<br><span class='muted'>No stored error values in 37696 cells (cached values only; see E-REC-001 for recalculation).</span></td></tr><tr data-st='PASS'><td><code>D-FN-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Functions are known Excel worksheet functions<br><span class='muted'>All 6 distinct functions are known.</span></td></tr><tr data-st='PASS'><td><code>D-FN-002</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Newer functions are stored with the _xlfn. prefix<br><span class='muted'>No post-2007 function is stored without its _xlfn. prefix.</span></td></tr><tr data-st='PASS'><td><code>D-FRM-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Every formula and defined name was parsed<br><span class='muted'>All 7274 formula cells (1778 distinct texts) and 14 defined names were parsed.</span></td></tr><tr data-st='WARN'><td><code>D-HC-001</code></td><td>numerical</td><td><span class="pill warn">WARN</span></td><td>Hard-coded numbers in formulas<br><span class='muted'>5 pattern(s) of hard-coded numbers (7 distinct formula(s), 1646 cells). Unit and calendar conversions not flagged: 366 in 408 formula cell(s), 1000 in 14 formula cell(s).</span></td></tr><tr data-st='PASS'><td><code>D-INP-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Every labelled input is used by the model<br><span class='muted'>All 13 labelled single-value inputs are read by the model.</span></td></tr><tr data-st='PASS'><td><code>D-INP-002</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Inputs are linked, not typed again<br><span class='muted'>No typed copy of an input is used in its place (unique, distinctive matches only).</span></td></tr><tr data-st='PASS'><td><code>D-INP-003</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>No calculated values typed by hand<br><span class='muted'>No typed value equals what its row&#x27;s formula would give in its place.</span></td></tr><tr data-st='PASS'><td><code>D-PAT-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Copied formulas are consistent with their neighbours<br><span class='muted'>No pattern breaks among 7274 formula cells.</span></td></tr><tr data-st='PASS'><td><code>D-PAT-002</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>No typed numbers inside runs of copied formulas<br><span class='muted'>No typed numbers between identical formulas.</span></td></tr><tr data-st='PASS'><td><code>D-REF-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Formula references resolve inside the workbook<br><span class='muted'>Every reference a formula uses resolves to an existing sheet, name or table (1 cell(s)/name(s) refer to external workbooks; see I-EXT-001). 3 broken name(s) that nothing uses are reported under C-NAME-001.</span></td></tr><tr data-st='NOT_APPLICABLE'><td><code>D-SENS-001</code></td><td>financial</td><td><span class="pill na">NOT_APPLICABLE</span></td><td>Sensitivity axes are tied to the base inputs<br><span class='muted'>No sensitivity grid with a typed, evenly stepped axis was found.</span></td></tr><tr data-st='WARN'><td><code>D-VOL-001</code></td><td>numerical</td><td><span class="pill warn">WARN</span></td><td>Volatile functions<br><span class='muted'>1 volatile function(s) in use.</span></td></tr><tr data-st='NOT_TESTED'><td><code>E-NAT-001</code></td><td>technical</td><td><span class="pill gap">NOT_TESTED</span></td><td>Opens, recalculates and saves in Microsoft Excel without a repair prompt<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='PASS'><td><code>E-REC-001</code></td><td>numerical</td><td><span class="pill ok">PASS</span></td><td>Stored formula results match an independent recalculation<br><span class='muted'>Every stored formula result was reproduced independently. Coverage: 7274 of 7274 stored results recalculated by the built-in evaluator.</span></td></tr><tr data-st='NOT_TESTED'><td><code>E-RTR-001</code></td><td>technical</td><td><span class="pill gap">NOT_TESTED</span></td><td>Excel save round-trip preserves formulas, dates, names and styles (verify-excel-save)<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='NOT_APPLICABLE'><td><code>F-CHK-001</code></td><td>financial</td><td><span class="pill na">NOT_APPLICABLE</span></td><td>The model&#x27;s own checks report no errors<br><span class='muted'>No check formulas were found.</span></td></tr><tr data-st='NOT_APPLICABLE'><td><code>F-CTL-001</code></td><td>financial</td><td><span class="pill na">NOT_APPLICABLE</span></td><td>The model&#x27;s checks can actually fail (control effectiveness)<br><span class='muted'>No check formulas were found (formulas comparing two amounts that are labelled as checks or return OK/Error text).</span></td></tr><tr data-st='NOT_APPLICABLE'><td><code>F-FIN-001</code></td><td>financial</td><td><span class="pill na">NOT_APPLICABLE</span></td><td>Financial statements are internally consistent<br><span class='muted'>653 period-based line item(s) were found, but none is labelled as a statement line this rule recognises (total assets, total liabilities/equity, opening/closing cash, net change in cash, net income, retained earnings, dividends). Statements with other labels are not tested.</span></td></tr><tr data-st='NOT_TESTED'><td><code>F-VAL-001</code></td><td>financial</td><td><span class="pill gap">NOT_TESTED</span></td><td>Valuation plugins (DCF, LBO, comps, project finance) with independent Decimal recomputation<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='NOT_TESTED'><td><code>G-PRV-001</code></td><td>provenance</td><td><span class="pill gap">NOT_TESTED</span></td><td>Provenance consistency against a declared author/provenance record (never authorship inference)<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='NOT_TESTED'><td><code>G-SRC-001</code></td><td>sourcing</td><td><span class="pill gap">NOT_TESTED</span></td><td>Primary-source verification of material inputs (network-consent profile only)<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='NOT_TESTED'><td><code>H-UX-001</code></td><td>user_experience</td><td><span class="pill gap">NOT_TESTED</span></td><td>Presentation, accessibility and print checks<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='WARN'><td><code>I-EXT-001</code></td><td>security</td><td><span class="pill warn">WARN</span></td><td>External (non-hyperlink) relationships: linked workbooks, remote resources<br><span class='muted'>2 external dependencies.</span></td></tr><tr data-st='REVIEW_REQUIRED'><td><code>I-EXT-002</code></td><td>security</td><td><span class="pill warn">REVIEW_REQUIRED</span></td><td>Data connections and query tables<br><span class='muted'>4 data connection part(s); not refreshed.</span></td></tr><tr data-st='PASS'><td><code>I-FRM-001</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Formulas that execute code or reach outside the workbook<br><span class='muted'>No DDE, code-calling or external-data functions in formulas.</span></td></tr><tr data-st='PASS'><td><code>I-HYP-001</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Hyperlinks use safe schemes<br><span class='muted'>0 external hyperlink(s) checked; none use risky schemes.</span></td></tr><tr data-st='PASS'><td><code>I-MAC-001</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Macro content (VBA project, Excel 4.0 macro sheets)<br><span class='muted'>No VBA project or macro-sheet parts found (by name, content type or relationship).</span></td></tr><tr data-st='PASS'><td><code>I-MAC-002</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Auto-run defined names (Auto_Open and similar)<br><span class='muted'>14 defined names checked; none are auto-run names.</span></td></tr><tr data-st='NOT_TESTED'><td><code>I-NEST-001</code></td><td>security</td><td><span class="pill gap">NOT_TESTED</span></td><td>Recursive inspection of embedded packages and OLE objects<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='PASS'><td><code>I-OLE-001</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Embedded OLE objects and ActiveX controls<br><span class='muted'>No embedded OLE objects or ActiveX controls.</span></td></tr><tr data-st='WARN'><td><code>I-PII-001</code></td><td>security</td><td><span class="pill warn">WARN</span></td><td>No local file paths or user names embedded in the package<br><span class='muted'>1 local path(s) found (user names masked in this report).</span></td></tr><tr data-st='PASS'><td><code>I-PII-002</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>Personal identifiers in properties, comments and cell text<br><span class='muted'>1 personal identifier(s) listed for information (privacy policy &#x27;standard&#x27;).</span></td></tr><tr data-st='PASS'><td><code>I-SEC-002</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No embedded credentials or secret keys<br><span class='muted'>No credential or key patterns found.</span></td></tr><tr data-st='NOT_APPLICABLE'><td><code>I-SIG-001</code></td><td>security</td><td><span class="pill na">NOT_APPLICABLE</span></td><td>Package digital signatures<br><span class='muted'>No package digital signature parts.</span></td></tr><tr data-st='PASS'><td><code>I-SNF-001</code></td><td>security</td><td><span class="pill ok">PASS</span></td><td>No executable payloads inside the package<br><span class='muted'>38 entries sniffed; no executable signatures.</span></td></tr><tr data-st='NOT_TESTED'><td><code>I-VBA-001</code></td><td>security</td><td><span class="pill gap">NOT_TESTED</span></td><td>VBA / XLM macro source analysis<br><span class='muted'>capability not implemented in this build</span></td></tr><tr data-st='NOT_APPLICABLE'><td><code>J-CMP-001</code></td><td>technical</td><td><span class="pill na">NOT_APPLICABLE</span></td><td>Functions used are available in the target Excel version and platforms<br><span class='muted'>no compatibility target declared</span></td></tr><tr data-st='PASS'><td><code>K-ENG-001</code></td><td>technical</td><td><span class="pill ok">PASS</span></td><td>Audit worker completed within its resource limits<br><span class='muted'>The audit ran to completion inside the worker.</span></td></tr><tr data-st='NOT_APPLICABLE'><td><code>K-SUB-001</code></td><td>submission</td><td><span class="pill na">NOT_APPLICABLE</span></td><td>Workbook meets the profile&#x27;s submission constraints<br><span class='muted'>Profile &#x27;general&#x27; defines no submission constraints.</span></td></tr></tbody></table></div>
+<h2>Coverage by layer</h2><ul><li><strong>A</strong> Safe upload / packaging: implemented</li><li><strong>B</strong> Format, schema and relationships: partially implemented</li><li><strong>C</strong> Workbook structure and features: implemented</li><li><strong>D</strong> Calculation and static formula graph: implemented</li><li><strong>E</strong> Independent recalculation and round-trip: partially implemented</li><li><strong>F</strong> Financial, accounting and quantitative: partially implemented</li><li><strong>G</strong> Source, provenance and authorship policy: not implemented</li><li><strong>H</strong> Usability, accessibility and presentation: not implemented</li><li><strong>I</strong> Security and privacy: partially implemented</li><li><strong>J</strong> Cross-engine and performance: implemented</li><li><strong>K</strong> Evidence, reporting and human review: implemented</li></ul>
+<h2>Limitations</h2><ul><li>ZIP and XML validity are not equivalent to opening, recalculating and saving in Microsoft Excel; that is reported as E-NAT-001 (NOT_TESTED unless a native Excel run was actually performed).</li><li>Stored formula results are checked by an independent evaluator that implements a measured subset of Excel&#x27;s semantics, and optionally cross-checked with LibreOffice (which is not Excel). Cells neither engine can reproduce are counted and named in E-REC-001, never assumed correct.</li><li>Financial checks (F) find check formulas and statement lines by their labels and layout (periods across columns); unrecognised checks and statements are not tested, and the rules say so. Valuation plugins (F-VAL-001) are not implemented.</li><li>Macros, data connections, external links and embedded objects are detected, never executed, refreshed or followed; their contents are not analysed.</li><li>Encrypted or rights-managed workbooks are reported as LOCKED_OR_ENCRYPTED; no decryption is attempted.</li><li>A PASS is scoped to the named profile version, rule catalogue version and recorded coverage. It is not a guarantee of acceptance by any external reviewer.</li><li>Nothing in this report is evidence of human or AI authorship.</li></ul>
+<h2>Inventory</h2><details><summary>Show inventory JSON</summary><pre><code>{
+  &quot;calc_chain_present&quot;: true,
+  &quot;calc_properties&quot;: {
+    &quot;calcId&quot;: &quot;162913&quot;
+  },
+  &quot;date1904&quot;: false,
+  &quot;defined_names&quot;: 14,
+  &quot;document_properties_present&quot;: [
+    &quot;app:AppVersion&quot;,
+    &quot;app:Application&quot;,
+    &quot;app:DocSecurity&quot;,
+    &quot;app:HyperlinksChanged&quot;,
+    &quot;app:LinksUpToDate&quot;,
+    &quot;app:ScaleCrop&quot;,
+    &quot;app:SharedDoc&quot;,
+    &quot;core:created&quot;,
+    &quot;core:lastModifiedBy&quot;,
+    &quot;core:lastPrinted&quot;,
+    &quot;core:modified&quot;
+  ],
+  &quot;features&quot;: {
+    &quot;charts&quot;: 1,
+    &quot;connections&quot;: true,
+    &quot;custom_xml&quot;: 0,
+    &quot;data_model&quot;: false,
+    &quot;drawings&quot;: 1,
+    &quot;external_links&quot;: 1,
+    &quot;images&quot;: 0,
+    &quot;legacy_comments&quot;: 0,
+    &quot;pivot_caches&quot;: 0,
+    &quot;pivot_tables&quot;: 0,
+    &quot;power_query&quot;: false,
+    &quot;query_tables&quot;: 3,
+    &quot;slicers&quot;: 0,
+    &quot;tables&quot;: 3,
+    &quot;threaded_comments&quot;: 0,
+    &quot;timelines&quot;: 0
+  },
+  &quot;formula_analysis&quot;: {
+    &quot;circular_groups&quot;: 0,
+    &quot;distinct_formula_texts&quot;: 1778,
+    &quot;dynamic_reference_cells&quot;: 3798,
+    &quot;external_reference_cells&quot;: 1,
+    &quot;formula_cells&quot;: 7274,
+    &quot;graph_edges&quot;: 13085,
+    &quot;graph_incomplete_reasons&quot;: [],
+    &quot;graph_nodes&quot;: 7301,
+    &quot;self_references&quot;: 0,
+    &quot;tables&quot;: 3,
+    &quot;unparsed_formula_texts&quot;: 0
+  },
+  &quot;parts&quot;: [
+    {
+      &quot;content_type&quot;: &quot;application/xml&quot;,
+      &quot;name&quot;: &quot;[Content_Types].xml&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;_rels/.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/_rels/workbook.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml&quot;,
+      &quot;name&quot;: &quot;xl/workbook.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/sheet4.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/sheet3.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/sheet2.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/_rels/sheet1.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/_rels/sheet2.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/_rels/sheet3.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/_rels/sheet5.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/drawings/_rels/drawing1.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/charts/_rels/chart1.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.themeOverride+xml&quot;,
+      &quot;name&quot;: &quot;xl/theme/themeOverride1.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/sheet1.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml&quot;,
+      &quot;name&quot;: &quot;xl/sharedStrings.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml&quot;,
+      &quot;name&quot;: &quot;xl/worksheets/sheet5.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.theme+xml&quot;,
+      &quot;name&quot;: &quot;xl/theme/theme1.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml&quot;,
+      &quot;name&quot;: &quot;xl/styles.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.drawingml.chart+xml&quot;,
+      &quot;name&quot;: &quot;xl/charts/chart1.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.drawing+xml&quot;,
+      &quot;name&quot;: &quot;xl/drawings/drawing1.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.connections+xml&quot;,
+      &quot;name&quot;: &quot;xl/connections.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings&quot;,
+      &quot;name&quot;: &quot;xl/printerSettings/printerSettings2.bin&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/externalLinks/_rels/externalLink1.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/tables/_rels/table1.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/tables/_rels/table2.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.relationships+xml&quot;,
+      &quot;name&quot;: &quot;xl/tables/_rels/table3.xml.rels&quot;,
+      &quot;reachable&quot;: false
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml&quot;,
+      &quot;name&quot;: &quot;xl/externalLinks/externalLink1.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings&quot;,
+      &quot;name&quot;: &quot;xl/printerSettings/printerSettings1.bin&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-package.core-properties+xml&quot;,
+      &quot;name&quot;: &quot;docProps/core.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml&quot;,
+      &quot;name&quot;: &quot;xl/tables/table1.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.queryTable+xml&quot;,
+      &quot;name&quot;: &quot;xl/queryTables/queryTable1.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml&quot;,
+      &quot;name&quot;: &quot;xl/tables/table2.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.queryTable+xml&quot;,
+      &quot;name&quot;: &quot;xl/queryTables/queryTable2.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml&quot;,
+      &quot;name&quot;: &quot;xl/tables/table3.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.queryTable+xml&quot;,
+      &quot;name&quot;: &quot;xl/queryTables/queryTable3.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.calcChain+xml&quot;,
+      &quot;name&quot;: &quot;xl/calcChain.xml&quot;,
+      &quot;reachable&quot;: true
+    },
+    {
+      &quot;content_type&quot;: &quot;application/vnd.openxmlformats-officedocument.extended-properties+xml&quot;,
+      &quot;name&quot;: &quot;docProps/app.xml&quot;,
+      &quot;reachable&quot;: true
+    }
+  ],
+  &quot;relationships&quot;: {
+    &quot;by_type&quot;: {
+      &quot;calcChain&quot;: 1,
+      &quot;chart&quot;: 1,
+      &quot;connections&quot;: 1,
+      &quot;core-properties&quot;: 1,
+      &quot;drawing&quot;: 1,
+      &quot;extended-properties&quot;: 1,
+      &quot;externalLink&quot;: 1,
+      &quot;externalLinkPath&quot;: 1,
+      &quot;officeDocument&quot;: 1,
+      &quot;printerSettings&quot;: 2,
+      &quot;queryTable&quot;: 3,
+      &quot;sharedStrings&quot;: 1,
+      &quot;styles&quot;: 1,
+      &quot;table&quot;: 3,
+      &quot;theme&quot;: 1,
+      &quot;themeOverride&quot;: 1,
+      &quot;worksheet&quot;: 5
+    },
+    &quot;external&quot;: 1,
+    &quot;total&quot;: 26
+  },
+  &quot;shared_strings&quot;: 4631,
+  &quot;sheet_roles&quot;: [
+    {
+      &quot;basis&quot;: &quot;211 formulas, 42 numeric constants, 17 text cells; referenced 0 time(s) from other sheets, refers to other sheets 84 time(s)&quot;,
+      &quot;confidence&quot;: &quot;MEDIUM&quot;,
+      &quot;role&quot;: &quot;output&quot;,
+      &quot;sheet&quot;: &quot;Profile&quot;
+    },
+    {
+      &quot;basis&quot;: &quot;3265 formulas, 3 numeric constants, 9 text cells; referenced 3798 time(s) from other sheets, refers to other sheets 3264 time(s)&quot;,
+      &quot;confidence&quot;: &quot;MEDIUM&quot;,
+      &quot;role&quot;: &quot;calculation&quot;,
+      &quot;sheet&quot;: &quot;List&quot;
+    },
+    {
+      &quot;basis&quot;: &quot;3798 formulas, 15192 numeric constants, 7603 text cells; referenced 3264 time(s) from other sheets, refers to other sheets 3798 time(s)&quot;,
+      &quot;confidence&quot;: &quot;MEDIUM&quot;,
+      &quot;role&quot;: &quot;mixed&quot;,
+      &quot;sheet&quot;: &quot;Query&quot;
+    },
+    {
+      &quot;basis&quot;: &quot;0 formulas, 24 numeric constants, 122 text cells; referenced 84 time(s) from other sheets, refers to other sheets 0 time(s)&quot;,
+      &quot;confidence&quot;: &quot;MEDIUM&quot;,
+      &quot;role&quot;: &quot;input&quot;,
+      &quot;sheet&quot;: &quot;dropdowns&quot;
+    },
+    {
+      &quot;basis&quot;: &quot;0 formulas, 5936 numeric constants, 1474 text cells; referenced 0 time(s) from other sheets, refers to other sheets 0 time(s)&quot;,
+      &quot;confidence&quot;: &quot;MEDIUM&quot;,
+      &quot;role&quot;: &quot;data&quot;,
+      &quot;sheet&quot;: &quot;query2&quot;
+    }
+  ],
+  &quot;sheets&quot;: [
+    {
+      &quot;name&quot;: &quot;Profile&quot;,
+      &quot;position&quot;: 1,
+      &quot;sheet_id&quot;: &quot;57&quot;,
+      &quot;state&quot;: &quot;visible&quot;
+    },
+    {
+      &quot;name&quot;: &quot;List&quot;,
+      &quot;position&quot;: 2,
+      &quot;sheet_id&quot;: &quot;54&quot;,
+      &quot;state&quot;: &quot;visible&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Query&quot;,
+      &quot;position&quot;: 3,
+      &quot;sheet_id&quot;: &quot;55&quot;,
+      &quot;state&quot;: &quot;visible&quot;
+    },
+    {
+      &quot;name&quot;: &quot;dropdowns&quot;,
+      &quot;position&quot;: 4,
+      &quot;sheet_id&quot;: &quot;42&quot;,
+      &quot;state&quot;: &quot;visible&quot;
+    },
+    {
+      &quot;name&quot;: &quot;query2&quot;,
+      &quot;position&quot;: 5,
+      &quot;sheet_id&quot;: &quot;56&quot;,
+      &quot;state&quot;: &quot;visible&quot;
+    }
+  ],
+  &quot;workbook_part&quot;: &quot;xl/workbook.xml&quot;,
+  &quot;worksheets&quot;: [
+    {
+      &quot;array_formulas&quot;: 0,
+      &quot;cell_types&quot;: {
+        &quot;n&quot;: 252,
+        &quot;s&quot;: 17,
+        &quot;str&quot;: 1
+      },
+      &quot;cells&quot;: 270,
+      &quot;conditional_formats&quot;: 1,
+      &quot;data_validations&quot;: 4,
+      &quot;dimension&quot;: &quot;B1:Q37&quot;,
+      &quot;error_values&quot;: {},
+      &quot;formulas&quot;: 211,
+      &quot;formulas_without_cached_value&quot;: 0,
+      &quot;hyperlinks&quot;: 0,
+      &quot;iferror_formulas&quot;: 0,
+      &quot;merged_ranges&quot;: 17,
+      &quot;name&quot;: &quot;Profile&quot;,
+      &quot;part&quot;: &quot;xl/worksheets/sheet1.xml&quot;,
+      &quot;protected&quot;: false,
+      &quot;shared_formula_children&quot;: 101,
+      &quot;used_range&quot;: &quot;B2:Q37&quot;
+    },
+    {
+      &quot;array_formulas&quot;: 0,
+      &quot;cell_types&quot;: {
+        &quot;n&quot;: 1095,
+        &quot;s&quot;: 9,
+        &quot;str&quot;: 2173
+      },
+      &quot;cells&quot;: 3277,
+      &quot;conditional_formats&quot;: 11,
+      &quot;data_validations&quot;: 3,
+      &quot;dimension&quot;: &quot;B1:J415&quot;,
+      &quot;error_values&quot;: {},
+      &quot;formulas&quot;: 3265,
+      &quot;formulas_without_cached_value&quot;: 0,
+      &quot;hyperlinks&quot;: 0,
+      &quot;iferror_formulas&quot;: 0,
+      &quot;merged_ranges&quot;: 409,
+      &quot;name&quot;: &quot;List&quot;,
+      &quot;part&quot;: &quot;xl/worksheets/sheet2.xml&quot;,
+      &quot;protected&quot;: false,
+      &quot;shared_formula_children&quot;: 1598,
+      &quot;used_range&quot;: &quot;B2:J415&quot;
+    },
+    {
+      &quot;array_formulas&quot;: 0,
+      &quot;cell_types&quot;: {
+        &quot;n&quot;: 18990,
+        &quot;s&quot;: 7603
+      },
+      &quot;cells&quot;: 26593,
+      &quot;conditional_formats&quot;: 0,
+      &quot;data_validations&quot;: 0,
+      &quot;dimension&quot;: &quot;A1:G3799&quot;,
+      &quot;error_values&quot;: {},
+      &quot;formulas&quot;: 3798,
+      &quot;formulas_without_cached_value&quot;: 0,
+      &quot;hyperlinks&quot;: 0,
+      &quot;iferror_formulas&quot;: 0,
+      &quot;merged_ranges&quot;: 0,
+      &quot;name&quot;: &quot;Query&quot;,
+      &quot;part&quot;: &quot;xl/worksheets/sheet3.xml&quot;,
+      &quot;protected&quot;: false,
+      &quot;shared_formula_children&quot;: 0,
+      &quot;used_range&quot;: &quot;A1:G3799&quot;
+    },
+    {
+      &quot;array_formulas&quot;: 0,
+      &quot;cell_types&quot;: {
+        &quot;n&quot;: 24,
+        &quot;s&quot;: 122
+      },
+      &quot;cells&quot;: 146,
+      &quot;conditional_formats&quot;: 0,
+      &quot;data_validations&quot;: 0,
+      &quot;dimension&quot;: &quot;A1:G54&quot;,
+      &quot;error_values&quot;: {},
+      &quot;formulas&quot;: 0,
+      &quot;formulas_without_cached_value&quot;: 0,
+      &quot;hyperlinks&quot;: 0,
+      &quot;iferror_formulas&quot;: 0,
+      &quot;merged_ranges&quot;: 0,
+      &quot;name&quot;: &quot;dropdowns&quot;,
+      &quot;part&quot;: &quot;xl/worksheets/sheet4.xml&quot;,
+      &quot;protected&quot;: false,
+      &quot;shared_formula_children&quot;: 0,
+      &quot;used_range&quot;: &quot;A1:G54&quot;
+    },
+    {
+      &quot;array_formulas&quot;: 0,
+      &quot;cell_types&quot;: {
+        &quot;n&quot;: 5936,
+        &quot;s&quot;: 1474
+      },
+      &quot;cells&quot;: 7410,
+      &quot;conditional_formats&quot;: 0,
+      &quot;data_validations&quot;: 0,
+      &quot;dimension&quot;: &quot;A1:S729&quot;,
+      &quot;error_values&quot;: {},
+      &quot;formulas&quot;: 0,
+      &quot;formulas_without_cached_value&quot;: 0,
+      &quot;hyperlinks&quot;: 0,
+      &quot;iferror_formulas&quot;: 0,
+      &quot;merged_ranges&quot;: 0,
+      &quot;name&quot;: &quot;query2&quot;,
+      &quot;part&quot;: &quot;xl/worksheets/sheet5.xml&quot;,
+      &quot;protected&quot;: false,
+      &quot;shared_formula_children&quot;: 0,
+      &quot;used_range&quot;: &quot;A1:S729&quot;
+    }
+  ],
+  &quot;worksheets_not_scanned&quot;: {},
+  &quot;zip&quot;: {
+    &quot;comment_bytes&quot;: 0,
+    &quot;create_systems&quot;: {
+      &quot;0&quot;: 38
+    },
+    &quot;entries&quot;: 38,
+    &quot;total_inflated_bytes&quot;: 2693126,
+    &quot;zip64&quot;: false
+  }
+}</code></pre></details>
+</main><script>
+document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{
+ const tb=th.closest('table').tBodies[0],k=+th.dataset.k,asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+ [...tb.rows].sort((a,b)=>{const x=a.cells[k].dataset.s||a.cells[k].innerText,y=b.cells[k].dataset.s||b.cells[k].innerText;
+ return (x>y?1:x<y?-1:0)*(asc?1:-1)}).forEach(r=>tb.appendChild(r))}));
+const f=document.getElementById('flt');if(f)f.addEventListener('change',()=>{document.querySelectorAll('#all tbody tr')
+ .forEach(r=>{r.style.display=(f.checked&&['PASS','NOT_APPLICABLE'].includes(r.dataset.st))?'none':''})});
+</script></body></html>

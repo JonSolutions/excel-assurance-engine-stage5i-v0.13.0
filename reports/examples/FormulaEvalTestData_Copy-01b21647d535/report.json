@@ -1,0 +1,3981 @@
+{
+  "counts": {
+    "FAIL": 2,
+    "INCONCLUSIVE": 1,
+    "NOT_APPLICABLE": 9,
+    "NOT_TESTED": 9,
+    "PASS": 63,
+    "WARN": 5
+  },
+  "coverage": {
+    "layers": {
+      "A": {
+        "name": "Safe upload / packaging",
+        "status": "implemented"
+      },
+      "B": {
+        "name": "Format, schema and relationships",
+        "status": "partially implemented"
+      },
+      "C": {
+        "name": "Workbook structure and features",
+        "status": "implemented"
+      },
+      "D": {
+        "name": "Calculation and static formula graph",
+        "status": "implemented"
+      },
+      "E": {
+        "name": "Independent recalculation and round-trip",
+        "status": "partially implemented"
+      },
+      "F": {
+        "name": "Financial, accounting and quantitative",
+        "status": "partially implemented"
+      },
+      "G": {
+        "name": "Source, provenance and authorship policy",
+        "status": "not implemented"
+      },
+      "H": {
+        "name": "Usability, accessibility and presentation",
+        "status": "not implemented"
+      },
+      "I": {
+        "name": "Security and privacy",
+        "status": "partially implemented"
+      },
+      "J": {
+        "name": "Cross-engine and performance",
+        "status": "implemented"
+      },
+      "K": {
+        "name": "Evidence, reporting and human review",
+        "status": "implemented"
+      }
+    },
+    "not_tested": [
+      {
+        "axis": "technical",
+        "reason": "capability not implemented in this build",
+        "rule_id": "B-SCH-001",
+        "title": "Schema validation of every part against ECMA-376 (Open XML SDK OpenXmlValidator or XSD)"
+      },
+      {
+        "axis": "technical",
+        "reason": "capability not implemented in this build",
+        "rule_id": "E-NAT-001",
+        "title": "Opens, recalculates and saves in Microsoft Excel without a repair prompt"
+      },
+      {
+        "axis": "technical",
+        "reason": "capability not implemented in this build",
+        "rule_id": "E-RTR-001",
+        "title": "Excel save round-trip preserves formulas, dates, names and styles (verify-excel-save)"
+      },
+      {
+        "axis": "financial",
+        "reason": "capability not implemented in this build",
+        "rule_id": "F-VAL-001",
+        "title": "Valuation plugins (DCF, LBO, comps, project finance) with independent Decimal recomputation"
+      },
+      {
+        "axis": "provenance",
+        "reason": "capability not implemented in this build",
+        "rule_id": "G-PRV-001",
+        "title": "Provenance consistency against a declared author/provenance record (never authorship inference)"
+      },
+      {
+        "axis": "sourcing",
+        "reason": "capability not implemented in this build",
+        "rule_id": "G-SRC-001",
+        "title": "Primary-source verification of material inputs (network-consent profile only)"
+      },
+      {
+        "axis": "user_experience",
+        "reason": "capability not implemented in this build",
+        "rule_id": "H-UX-001",
+        "title": "Presentation, accessibility and print checks"
+      },
+      {
+        "axis": "security",
+        "reason": "capability not implemented in this build",
+        "rule_id": "I-NEST-001",
+        "title": "Recursive inspection of embedded packages and OLE objects"
+      },
+      {
+        "axis": "security",
+        "reason": "capability not implemented in this build",
+        "rule_id": "I-VBA-001",
+        "title": "VBA / XLM macro source analysis"
+      }
+    ]
+  },
+  "engine": {
+    "name": "Excel Assurance Engine",
+    "rule_catalog_version": "2026.10.9",
+    "version": "0.9.0"
+  },
+  "fix_plan": {
+    "auto_fixable": [
+      "D-CACHE-001"
+    ],
+    "budget_minutes": 30,
+    "budget_plan": {
+      "left_out": [
+        "D-ERR-001",
+        "D-REF-001",
+        "D-PAT-001",
+        "D-HC-001",
+        "D-VOL-001",
+        "I-PII-001"
+      ],
+      "minutes_estimate": 28.0,
+      "partial": {
+        "D-ERR-001": {
+          "minutes_estimate": 28,
+          "of": 251,
+          "root_causes": 7
+        }
+      },
+      "rule_ids": []
+    },
+    "drivers": [
+      {
+        "items": 251,
+        "kind": "judgment",
+        "minutes_estimate": 1004,
+        "rule_id": "D-ERR-001",
+        "share": 0.839
+      },
+      {
+        "items": 49,
+        "kind": "mechanical",
+        "minutes_estimate": 147,
+        "rule_id": "D-HC-001",
+        "share": 0.123
+      },
+      {
+        "items": 5,
+        "kind": "judgment",
+        "minutes_estimate": 25,
+        "rule_id": "D-REF-001",
+        "share": 0.021
+      },
+      {
+        "items": 4,
+        "kind": "mechanical",
+        "minutes_estimate": 12,
+        "rule_id": "D-PAT-001",
+        "share": 0.01
+      },
+      {
+        "items": 2,
+        "kind": "mechanical",
+        "minutes_estimate": 6,
+        "rule_id": "D-VOL-001",
+        "share": 0.005
+      },
+      {
+        "items": 1,
+        "kind": "mechanical",
+        "minutes_estimate": 3,
+        "rule_id": "I-PII-001",
+        "share": 0.003
+      }
+    ],
+    "estimate_basis": "Estimate, not a measurement: the author's per-finding-type judgement of the minutes an analyst who knows the workbook needs in desktop Excel (base minutes per rule plus minutes per root cause; table in eae.remediation.FIXES; criteria in docs/time-budget.md). A root cause is one formula copied to many cells, one run of adjacent cells with the same finding, one statement identity off by the same amount in every period, or one cell where an error chain starts: fixing it once and copying the fix is one item. A cause that shows under several rules is charged once. Expect +/-50%. Judgment items (diagnosing why a check fails) vary most.",
+    "findings": [
+      {
+        "action": "Store the missing results: recalculate in Excel (Ctrl+Alt+F9) and save. `eae fix` fills those it can recalculate exactly.",
+        "auto_fix": {
+          "class": "store-results",
+          "command": "eae fix",
+          "covers": "missing results the built-in evaluator can recalculate exactly; the re-audit lists any left"
+        },
+        "cells": 19,
+        "items": 14,
+        "kind": "auto",
+        "minutes_estimate": 0.0,
+        "rank": 1,
+        "rule_id": "D-CACHE-001",
+        "severity": "MAJOR",
+        "status": "WARN",
+        "steps": [
+          "EverythingTests!E7: formula with no cached value (expected: cached result)",
+          "EverythingTests!S9: formula with no cached value (expected: cached result)",
+          "EverythingTests!L87: formula with no cached value (expected: cached result)",
+          "EverythingTests!D824: formula with no cached value (expected: cached result)",
+          "EverythingTests!G900: formula with no cached value (expected: cached result)",
+          "EverythingTests!D1168: formula with no cached value (expected: cached result)",
+          "EverythingTests!O1312: formula with no cached value (expected: cached result)",
+          "EverythingTests!S1312: formula with no cached value (expected: cached result)",
+          "EverythingTests!D1352: formula with no cached value (expected: cached result)",
+          "EverythingTests!H1352: formula with no cached value (expected: cached result)",
+          "EverythingTests!M1352: formula with no cached value (expected: cached result)",
+          "EverythingTests!D1408: formula with no cached value (expected: cached result)",
+          "EverythingTests!Q1408: formula with no cached value (expected: cached result)",
+          "EverythingTests!R1436: formula with no cached value (expected: cached result)"
+        ],
+        "title": "Formula cells carry cached results"
+      },
+      {
+        "action": "Find the first cell in the chain that produces the error and fix that cell.",
+        "cells": 205,
+        "diagnose": "Select the cell, Formulas > Error Checking > Trace Error; or run eae trace FILE 'Sheet!Cell'. Many cells usually share one root cause.",
+        "estimate_note": "one item per formula where an error starts; cells that inherit an error are not counted, and origins caused by a missing _xlfn. prefix (D-FN-002) or a deleted reference (D-REF-001) are charged under those rules; a #NAME? left after every function is known is a stale result, cleared by the recalculation E-REC-001 asks for",
+        "items": 251,
+        "kind": "judgment",
+        "likely_causes": "a deleted row/column/sheet (#REF!), division by zero or blank (#DIV/0!), a lookup that finds nothing (#N/A), text in arithmetic (#VALUE!), or an error typed as a value",
+        "minutes_estimate": 1004,
+        "rank": 2,
+        "rule_id": "D-ERR-001",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "steps": [
+          "EverythingTests!I23: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!K23: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!H27: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!I27: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!G31: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!H31: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!I31: #DIV/0! (error origin) (expected: a non-error value)",
+          "EverythingTests!K31: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!L31: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!O31: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!P31: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!Q31: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!K39: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!L39: #VALUE! (error origin) (expected: a non-error value)",
+          "EverythingTests!L43: #VALUE! (error origin) (expected: a non-error value)",
+          "... 236 more located in report.json"
+        ],
+        "title": "No stored formula error values"
+      },
+      {
+        "action": "Point the reference at the intended cell, sheet or name again.",
+        "cells": 5,
+        "diagnose": "Compare with an earlier version of the file or with neighbouring formulas.",
+        "items": 5,
+        "kind": "judgment",
+        "likely_causes": "rows, columns or a sheet were deleted, or a sheet was renamed outside Excel",
+        "minutes_estimate": 25,
+        "rank": 3,
+        "rule_id": "D-REF-001",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "steps": [
+          "EverythingTests!E240: =CHOOSE(#REF!, 1) (expected: references that resolve)",
+          "EverythingTests!G240: =CHOOSE(2,#REF!,3) (expected: references that resolve)",
+          "EverythingTests!F284: =COUNT(2, \"A\",  \"\",#REF!, #DIV/0!) (expected: references that resolve)",
+          "EverythingTests!F288: =COUNTA(2, \"A\",  \"\",#REF!, #DIV/0!) (expected: references that resolve)",
+          "EverythingTests!H1496: =YEAR(#REF!) (expected: references that resolve)"
+        ],
+        "title": "Formula references resolve inside the workbook"
+      },
+      {
+        "action": "Compare the formula with its neighbour's; if the difference is not intended, copy the neighbour's formula into this cell.",
+        "cells": 4,
+        "items": 4,
+        "kind": "mechanical",
+        "minutes_estimate": 12,
+        "rank": 4,
+        "rule_id": "D-PAT-001",
+        "severity": "MAJOR",
+        "status": "WARN",
+        "steps": [
+          "EverythingTests!H83: =-G11:I11 differs from its neighbours (like G83: =-F10:H10); copy the neighbour's formula if unintended",
+          "EverythingTests!I420: =DOLLAR(E7) differs from its neighbours (like H420: =DOLLAR(C15)); copy the neighbour's formula if unintended",
+          "EverythingTests!H1360: =TANH(F7:H7) differs from its neighbours (like G1360: =TANH(F1358:F1361)); copy the neighbour's formula if unintended",
+          "StatsLibTests!F14: =DEVSQ(F1:F5) differs from its neighbours (like E14: =DEVSQ(E1:E10)); copy the neighbour's formula if unintended"
+        ],
+        "title": "Copied formulas are consistent with their neighbours"
+      },
+      {
+        "action": "Put the number in a labelled input cell and refer to that cell instead.",
+        "cells": 51,
+        "items": 49,
+        "kind": "mechanical",
+        "minutes_estimate": 147,
+        "rank": 5,
+        "rule_id": "D-HC-001",
+        "severity": "MINOR",
+        "status": "WARN",
+        "steps": [
+          "EverythingTests!E7: =\"\" (expected: references to labelled inputs)",
+          "EverythingTests!R8: =2/3 (expected: references to labelled inputs)",
+          "EverythingTests!E13: =\"0\" (expected: references to labelled inputs)",
+          "EverythingTests!E14: =\"0.000001\" (expected: references to labelled inputs)",
+          "EverythingTests!E15: =\"1\" (expected: references to labelled inputs)",
+          "EverythingTests!E16: =\"1.1\" (expected: references to labelled inputs)",
+          "EverythingTests!E17: =\"2.99999\" (expected: references to labelled inputs)",
+          "EverythingTests!B18: =\"TRUE\" (expected: references to labelled inputs)",
+          "EverythingTests!E18: =\"99999999\" (expected: references to labelled inputs)",
+          "EverythingTests!B19: =\"FALSE\" (expected: references to labelled inputs)",
+          "EverythingTests!D23: =0+0 (expected: references to labelled inputs)",
+          "EverythingTests!E23: =999999+1.001 (expected: references to labelled inputs)",
+          "EverythingTests!F23: =-8888+8887.9 (expected: references to labelled inputs)",
+          "EverythingTests!D27: =0&1 (expected: references to labelled inputs)",
+          "EverythingTests!E27: =2&\"hello world\" (expected: references to labelled inputs)",
+          "... 34 more located in report.json"
+        ],
+        "title": "Hard-coded numbers in formulas"
+      },
+      {
+        "action": "Replace the volatile function (e.g. INDIRECT/OFFSET with INDEX, TODAY() with a dated input cell) where the result does not need to change on every recalculation.",
+        "cells": 2,
+        "items": 2,
+        "kind": "mechanical",
+        "minutes_estimate": 6,
+        "rank": 6,
+        "rule_id": "D-VOL-001",
+        "severity": "MINOR",
+        "status": "WARN",
+        "steps": [
+          "EverythingTests!D740: INDIRECT() in 3 place(s); first: =INDIRECT(\"B9\") (expected: non-volatile equivalent)",
+          "EverythingTests!D1008: OFFSET() in 11 place(s); first: =OFFSET(G7, 2, 0) (expected: non-volatile equivalent)"
+        ],
+        "title": "Volatile functions"
+      },
+      {
+        "action": "File > Info > Check for Issues > Inspect Document on a copy; check external link and connection paths. `eae fix` removes the saved-folder path Excel keeps in workbook.xml.",
+        "auto_fix": {
+          "class": "remove-saved-path",
+          "command": "eae fix",
+          "covers": "the saved-folder path in xl/workbook.xml only"
+        },
+        "cells": 1,
+        "items": 1,
+        "kind": "mechanical",
+        "minutes_estimate": 3,
+        "rank": 7,
+        "rule_id": "I-PII-001",
+        "severity": "MINOR",
+        "status": "WARN",
+        "steps": [
+          "xl/workbook.xml: Windows user folder: C:\\Users\\M***k\\ (expected: no local paths)"
+        ],
+        "title": "No local file paths or user names embedded in the package"
+      }
+    ],
+    "human_minutes_estimate": 1197,
+    "open_checks": [
+      "B-SCH-001",
+      "E-NAT-001",
+      "E-REC-001",
+      "E-RTR-001",
+      "F-VAL-001",
+      "G-PRV-001",
+      "G-SRC-001",
+      "H-UX-001",
+      "I-NEST-001",
+      "I-VBA-001"
+    ],
+    "reviewer_style": {
+      "basis": "Inferred, not published: one submission review priced 16 warnings and 9 minor findings at 283 minutes; 15 minutes per warning and 5 per minor finding give 285. Critical findings had no price in that review and are counted here at the warning rate, so this is a lower bound when any exist. A reviewer finding is counted per rule and sheet: one issue in one place, however many cells. Use it to compare with the reviewer, not as this engine's estimate.",
+      "critical": 2,
+      "minor": 6,
+      "minutes_estimate": 90,
+      "warning": 2,
+      "within_budget": false
+    },
+    "statement": "About 1197 minutes of human work (estimate) after `eae fix` handles 1 finding type(s) automatically: more than 30 minutes. The 30-minute plan covers 0 of 6 remaining finding types and 7 of the 251 D-ERR-001 root causes, highest risk removed per minute first. Even with every fix done this cannot show the workbook has no errors: the audit is FAIL and 10 check(s) could not run or reach a conclusion. Only a PASS verdict from a fresh audit says that.",
+    "within_budget": false
+  },
+  "input": {
+    "container": "zip",
+    "extension": ".xlsx",
+    "file_name": "FormulaEvalTestData_Copy.xlsx",
+    "sha256": "01b21647d53501e8ec10f4eb522945d41ea3c8d1fdd57f8b0142ec34884c33eb",
+    "size_bytes": 65011
+  },
+  "inventory": {
+    "calc_chain_present": true,
+    "calc_properties": {
+      "calcId": "152511"
+    },
+    "date1904": false,
+    "defined_names": 0,
+    "document_properties_present": [
+      "app:AppVersion",
+      "app:Application",
+      "app:DocSecurity",
+      "app:HyperlinksChanged",
+      "app:LinksUpToDate",
+      "app:ScaleCrop",
+      "app:SharedDoc",
+      "app:TotalTime",
+      "core:created",
+      "core:creator",
+      "core:lastModifiedBy",
+      "core:lastPrinted",
+      "core:modified",
+      "core:revision"
+    ],
+    "features": {
+      "charts": 0,
+      "connections": false,
+      "custom_xml": 0,
+      "data_model": false,
+      "drawings": 0,
+      "external_links": 0,
+      "images": 0,
+      "legacy_comments": 1,
+      "pivot_caches": 0,
+      "pivot_tables": 0,
+      "power_query": false,
+      "query_tables": 0,
+      "slicers": 0,
+      "tables": 0,
+      "threaded_comments": 0,
+      "timelines": 0
+    },
+    "formula_analysis": {
+      "circular_groups": 0,
+      "distinct_formula_texts": 1232,
+      "dynamic_reference_cells": 3,
+      "external_reference_cells": 0,
+      "formula_cells": 1295,
+      "graph_edges": 991,
+      "graph_incomplete_reasons": [],
+      "graph_nodes": 1624,
+      "self_references": 0,
+      "tables": 0,
+      "unparsed_formula_texts": 0
+    },
+    "parts": [
+      {
+        "content_type": "application/xml",
+        "name": "[Content_Types].xml",
+        "reachable": false
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-package.relationships+xml",
+        "name": "_rels/.rels",
+        "reachable": false
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-package.relationships+xml",
+        "name": "xl/_rels/workbook.xml.rels",
+        "reachable": false
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+        "name": "xl/workbook.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+        "name": "xl/worksheets/sheet4.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-package.relationships+xml",
+        "name": "xl/worksheets/_rels/sheet3.xml.rels",
+        "reachable": false
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-package.relationships+xml",
+        "name": "xl/worksheets/_rels/sheet1.xml.rels",
+        "reachable": false
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+        "name": "xl/worksheets/sheet2.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+        "name": "xl/worksheets/sheet3.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+        "name": "xl/worksheets/sheet1.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.theme+xml",
+        "name": "xl/theme/theme1.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+        "name": "xl/styles.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
+        "name": "xl/sharedStrings.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.vmlDrawing",
+        "name": "xl/drawings/vmlDrawing1.vml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.comments+xml",
+        "name": "xl/comments1.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.extended-properties+xml",
+        "name": "docProps/app.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-package.core-properties+xml",
+        "name": "docProps/core.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.calcChain+xml",
+        "name": "xl/calcChain.xml",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings",
+        "name": "xl/printerSettings/printerSettings2.bin",
+        "reachable": true
+      },
+      {
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings",
+        "name": "xl/printerSettings/printerSettings1.bin",
+        "reachable": true
+      }
+    ],
+    "relationships": {
+      "by_type": {
+        "calcChain": 1,
+        "comments": 1,
+        "core-properties": 1,
+        "extended-properties": 1,
+        "hyperlink": 1,
+        "officeDocument": 1,
+        "printerSettings": 2,
+        "sharedStrings": 1,
+        "styles": 1,
+        "theme": 1,
+        "vmlDrawing": 1,
+        "worksheet": 4
+      },
+      "external": 1,
+      "total": 16
+    },
+    "shared_strings": 1222,
+    "sheet_roles": [
+      {
+        "basis": "1189 formulas, 815 numeric constants, 1424 text cells; referenced 0 time(s) from other sheets, refers to other sheets 1 time(s)",
+        "confidence": "MEDIUM",
+        "role": "mixed",
+        "sheet": "EverythingTests"
+      },
+      {
+        "basis": "27 formulas, 141 numeric constants, 16 text cells; referenced 0 time(s) from other sheets, refers to other sheets 0 time(s)",
+        "confidence": "MEDIUM",
+        "role": "mixed",
+        "sheet": "FinanceLibTests"
+      },
+      {
+        "basis": "62 formulas, 44 numeric constants, 8 text cells; referenced 0 time(s) from other sheets, refers to other sheets 0 time(s)",
+        "confidence": "MEDIUM",
+        "role": "mixed",
+        "sheet": "StatsLibTests"
+      },
+      {
+        "basis": "17 formulas, 5 numeric constants, 2 text cells; referenced 1 time(s) from other sheets, refers to other sheets 0 time(s)",
+        "confidence": "MEDIUM",
+        "role": "mixed",
+        "sheet": "misc"
+      }
+    ],
+    "sheets": [
+      {
+        "name": "EverythingTests",
+        "position": 1,
+        "sheet_id": "1",
+        "state": "visible"
+      },
+      {
+        "name": "FinanceLibTests",
+        "position": 2,
+        "sheet_id": "2",
+        "state": "visible"
+      },
+      {
+        "name": "StatsLibTests",
+        "position": 3,
+        "sheet_id": "3",
+        "state": "visible"
+      },
+      {
+        "name": "misc",
+        "position": 4,
+        "sheet_id": "4",
+        "state": "visible"
+      }
+    ],
+    "workbook_part": "xl/workbook.xml",
+    "worksheets": [
+      {
+        "array_formulas": 0,
+        "cell_types": {
+          "b": 320,
+          "e": 522,
+          "n": 1448,
+          "s": 1424,
+          "str": 139
+        },
+        "cells": 3853,
+        "conditional_formats": 0,
+        "data_validations": 0,
+        "dimension": "A2:AL1504",
+        "error_values": {
+          "#DIV/0!": 47,
+          "#N/A": 23,
+          "#NAME?": 5,
+          "#NULL!": 3,
+          "#NUM!": 101,
+          "#REF!": 14,
+          "#VALUE!": 329
+        },
+        "formulas": 1189,
+        "formulas_without_cached_value": 19,
+        "hyperlinks": 1,
+        "iferror_formulas": 0,
+        "merged_ranges": 6,
+        "name": "EverythingTests",
+        "part": "xl/worksheets/sheet1.xml",
+        "protected": false,
+        "shared_formula_children": 0,
+        "used_range": "A6:AL1504"
+      },
+      {
+        "array_formulas": 0,
+        "cell_types": {
+          "n": 168,
+          "s": 16
+        },
+        "cells": 184,
+        "conditional_formats": 0,
+        "data_validations": 0,
+        "dimension": "A1:X34",
+        "error_values": {},
+        "formulas": 27,
+        "formulas_without_cached_value": 0,
+        "hyperlinks": 0,
+        "iferror_formulas": 0,
+        "merged_ranges": 0,
+        "name": "FinanceLibTests",
+        "part": "xl/worksheets/sheet2.xml",
+        "protected": false,
+        "shared_formula_children": 10,
+        "used_range": "A1:X34"
+      },
+      {
+        "array_formulas": 0,
+        "cell_types": {
+          "e": 3,
+          "n": 103,
+          "s": 8
+        },
+        "cells": 114,
+        "conditional_formats": 0,
+        "data_validations": 0,
+        "dimension": "A1:I19",
+        "error_values": {
+          "#N/A": 3
+        },
+        "formulas": 62,
+        "formulas_without_cached_value": 0,
+        "hyperlinks": 0,
+        "iferror_formulas": 0,
+        "merged_ranges": 0,
+        "name": "StatsLibTests",
+        "part": "xl/worksheets/sheet3.xml",
+        "protected": false,
+        "shared_formula_children": 43,
+        "used_range": "A1:I19"
+      },
+      {
+        "array_formulas": 0,
+        "cell_types": {
+          "b": 3,
+          "e": 2,
+          "n": 12,
+          "s": 2,
+          "str": 7
+        },
+        "cells": 26,
+        "conditional_formats": 0,
+        "data_validations": 0,
+        "dimension": "A1:F18",
+        "error_values": {
+          "#NUM!": 1,
+          "#VALUE!": 1
+        },
+        "formulas": 17,
+        "formulas_without_cached_value": 0,
+        "hyperlinks": 0,
+        "iferror_formulas": 0,
+        "merged_ranges": 0,
+        "name": "misc",
+        "part": "xl/worksheets/sheet4.xml",
+        "protected": false,
+        "shared_formula_children": 0,
+        "used_range": "A1:F18"
+      }
+    ],
+    "worksheets_not_scanned": {},
+    "zip": {
+      "comment_bytes": 0,
+      "create_systems": {
+        "0": 20
+      },
+      "entries": 20,
+      "total_inflated_bytes": 333930,
+      "zip64": false
+    }
+  },
+  "limitations": [
+    "ZIP and XML validity are not equivalent to opening, recalculating and saving in Microsoft Excel; that is reported as E-NAT-001 (NOT_TESTED unless a native Excel run was actually performed).",
+    "Stored formula results are checked by an independent evaluator that implements a measured subset of Excel's semantics, and optionally cross-checked with LibreOffice (which is not Excel). Cells neither engine can reproduce are counted and named in E-REC-001, never assumed correct.",
+    "Financial checks (F) find check formulas and statement lines by their labels and layout (periods across columns); unrecognised checks and statements are not tested, and the rules say so. Valuation plugins (F-VAL-001) are not implemented.",
+    "Macros, data connections, external links and embedded objects are detected, never executed, refreshed or followed; their contents are not analysed.",
+    "Encrypted or rights-managed workbooks are reported as LOCKED_OR_ENCRYPTED; no decryption is attempted.",
+    "A PASS is scoped to the named profile version, rule catalogue version and recorded coverage. It is not a guarantee of acceptance by any external reviewer.",
+    "Nothing in this report is evidence of human or AI authorship."
+  ],
+  "profile": {
+    "accepted_not_tested": [],
+    "compat_target": "",
+    "disabled_rules": [],
+    "id": "general",
+    "required_axes": [
+      "security",
+      "technical",
+      "numerical",
+      "financial",
+      "sourcing",
+      "submission",
+      "provenance",
+      "user_experience"
+    ],
+    "scope_statement": "",
+    "second_engine": "libreoffice",
+    "sha256": "19661436a579dd4b6d688b0aed01ec55e111086cf8c5d8f044659638c4cfa152",
+    "sheet_roles": {},
+    "submission": {},
+    "version": "1.0"
+  },
+  "results": [
+    {
+      "axis": "technical",
+      "category": "intake",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "File has 65011 bytes.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-INT-001 --profile general",
+        "independent": "wc -c FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-INT-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "Input file is non-empty"
+    },
+    {
+      "axis": "technical",
+      "category": "intake",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "byte_offset": 0
+          },
+          "observed": "ZIP signature 504b0304 at offset 0"
+        }
+      ],
+      "layer": "A",
+      "message": "ZIP container detected.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-INT-002 --profile general",
+        "independent": "xxd -l 16 FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-INT-002",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "Container is a supported OOXML (ZIP) package"
+    },
+    {
+      "axis": "technical",
+      "category": "intake",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "Extension '.xlsx' is allowed and consistent with container 'zip'.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-INT-003 --profile general",
+        "independent": "file FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-INT-003",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "File extension is allowed by the profile and consistent with the container"
+    },
+    {
+      "axis": "technical",
+      "category": "xml",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "18 XML parts are well-formed.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-XML-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | head -c 2000"
+      },
+      "rule_id": "A-XML-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "XML parts are well-formed"
+    },
+    {
+      "axis": "security",
+      "category": "xml",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "No DTD or entity declarations in 18 XML parts.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-XML-002 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | head -c 2000"
+      },
+      "rule_id": "A-XML-002",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "No DTD or entity declarations (XXE / entity expansion)"
+    },
+    {
+      "axis": "security",
+      "category": "xml",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "All 18 XML parts within the nesting limit.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-XML-003 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | head -c 2000"
+      },
+      "rule_id": "A-XML-003",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "XML nesting depth within limit"
+    },
+    {
+      "axis": "technical",
+      "category": "xml",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "All 18 XML parts use UTF-8 or UTF-16.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-XML-004 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | head -c 2000"
+      },
+      "rule_id": "A-XML-004",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "XML parts are encoded as UTF-8 or UTF-16"
+    },
+    {
+      "axis": "security",
+      "category": "xml",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "No XInclude elements in 18 XML parts.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-XML-005 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | head -c 2000"
+      },
+      "rule_id": "A-XML-005",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "No XInclude elements"
+    },
+    {
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "20 central directory records parsed; end record consistent.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-001 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "ZIP end record and central directory are readable and consistent"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "All 20 entry names are <= 1024 bytes.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-002 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-002",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Entry names are within the configured length limit"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "All entry names are unique.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-003 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-003",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "No duplicate entry names"
+    },
+    {
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "No case or normalisation collisions.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-004 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-004",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "No case-insensitive or Unicode-normalisation name collisions"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "No unsafe entry paths.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-005 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-005",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "No unsafe entry paths (zip-slip)"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "No symbolic-link entries.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-006 --profile general",
+        "independent": "zipinfo FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-006",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "No symbolic-link entries"
+    },
+    {
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "No encrypted entries.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-007 --profile general",
+        "independent": "zipinfo -v FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-007",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "No ZIP-level encrypted entries"
+    },
+    {
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "All entries use stored or deflate compression.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-008 --profile general",
+        "independent": "zipinfo -v FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-008",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Only stored or deflate compression is used"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "All 20 local headers agree with the central directory.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-009 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-009",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Local headers agree with the central directory"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "No entries overlap.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-010 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-010",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "No overlapping entries"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "Every byte belongs to an entry, the central directory or the end record.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-011 --profile general",
+        "independent": "xxd FormulaEvalTestData_Copy.xlsx | head"
+      },
+      "rule_id": "A-ZIP-011",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "No data outside the ZIP structure (polyglot / hidden content)"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "333930 bytes inflated in total; all entries within limits.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-012 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-012",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "Decompressed sizes and ratios stay within limits (ZIP bomb guard)"
+    },
+    {
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "All 20 entries match their CRC-32 and size.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-013 --profile general",
+        "independent": "python3 -m zipfile -t FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-013",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "Every entry decompresses with matching CRC-32 and size"
+    },
+    {
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "layer": "A",
+      "message": "No nested ZIP or OLE/CFB containers found.",
+      "reason": "No nested ZIP or OLE/CFB containers found.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only A-ZIP-014 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "A-ZIP-014",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_APPLICABLE",
+      "title": "Nested containers are identified (not recursively inspected in this build)"
+    },
+    {
+      "axis": "technical",
+      "category": "calculation",
+      "confidence": "MEDIUM",
+      "layer": "B",
+      "message": "calcChain.xml present; 1295 entries refer to existing sheets.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-CALC-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/calcChain.xml | head -c 2000"
+      },
+      "rule_id": "B-CALC-001",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "PASS",
+      "title": "calcChain.xml, if present, refers only to existing sheets"
+    },
+    {
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "[Content_Types].xml present and valid at the root level.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-OPC-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx '[Content_Types].xml'"
+      },
+      "rule_id": "B-OPC-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "[Content_Types].xml is present, parseable and in the OPC namespace"
+    },
+    {
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "4 Default and 12 Override declarations are valid.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-OPC-002 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx '[Content_Types].xml'"
+      },
+      "rule_id": "B-OPC-002",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Content-type declarations are unique, complete and refer to existing parts"
+    },
+    {
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "All 19 parts have a content type.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-OPC-003 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx '[Content_Types].xml'"
+      },
+      "rule_id": "B-OPC-003",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Every part has a content type"
+    },
+    {
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "All 20 part names are valid.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-OPC-004 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "B-OPC-004",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Part names follow the OPC part-name grammar"
+    },
+    {
+      "axis": "technical",
+      "category": "package",
+      "confidence": "MEDIUM",
+      "layer": "B",
+      "message": "Every part is reachable from the package root.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-PKG-001 --profile general",
+        "independent": "unzip -l FormulaEvalTestData_Copy.xlsx '*.rels' && unzip -p FormulaEvalTestData_Copy.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+      },
+      "rule_id": "B-PKG-001",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "PASS",
+      "title": "No orphaned parts (unreachable from the package root)"
+    },
+    {
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "Workbook content type matches '.xlsx'.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-PKG-002 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx '[Content_Types].xml'"
+      },
+      "rule_id": "B-PKG-002",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Workbook content type matches the file extension"
+    },
+    {
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "5 SpreadsheetML part(s) use the Transitional namespace.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-PKG-003 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml | head -c 600"
+      },
+      "rule_id": "B-PKG-003",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "SpreadsheetML parts use the correct root namespace consistently"
+    },
+    {
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "6 part(s) with mc:Ignorable checked; all prefixes declared.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-PKG-004 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | head -c 800"
+      },
+      "rule_id": "B-PKG-004",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "mc:Ignorable prefixes are declared"
+    },
+    {
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "kind": "relationship",
+          "location": {
+            "part": "_rels/.rels",
+            "relationship_id": "rId1"
+          },
+          "note": "Type=http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument Target=xl/workbook.xml",
+          "observed": "resolves to xl/workbook.xml"
+        }
+      ],
+      "layer": "B",
+      "message": "Main workbook part is 'xl/workbook.xml'.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-REL-001 --profile general",
+        "independent": "unzip -l FormulaEvalTestData_Copy.xlsx '*.rels' && unzip -p FormulaEvalTestData_Copy.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+      },
+      "rule_id": "B-REL-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "Package root relationships identify exactly one main workbook part"
+    },
+    {
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "16 relationships in 4 relationship parts are well-formed.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-REL-002 --profile general",
+        "independent": "unzip -l FormulaEvalTestData_Copy.xlsx '*.rels' && unzip -p FormulaEvalTestData_Copy.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+      },
+      "rule_id": "B-REL-002",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Relationship parts are well-formed (namespace, attributes, unique valid Ids)"
+    },
+    {
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "All 15 internal relationship targets exist.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-REL-003 --profile general",
+        "independent": "unzip -l FormulaEvalTestData_Copy.xlsx '*.rels' && unzip -p FormulaEvalTestData_Copy.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+      },
+      "rule_id": "B-REL-003",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Internal relationship targets resolve to existing parts"
+    },
+    {
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "kind": "coverage",
+          "location": {},
+          "observed": "relationship types not checked: {'printerSettings': 2, 'vmlDrawing': 1}"
+        }
+      ],
+      "layer": "B",
+      "message": "12 relationship(s) checked; 3 of unlisted types not checked.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-REL-004 --profile general",
+        "independent": "unzip -l FormulaEvalTestData_Copy.xlsx '*.rels' && unzip -p FormulaEvalTestData_Copy.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+      },
+      "rule_id": "B-REL-004",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Relationship targets have the content type their relationship type requires"
+    },
+    {
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "Every relationship part has an existing source part.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-REL-005 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "B-REL-005",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "PASS",
+      "title": "Relationship parts belong to existing source parts"
+    },
+    {
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "No relationship targets a forbidden part.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-REL-006 --profile general",
+        "independent": "unzip -l FormulaEvalTestData_Copy.xlsx '*.rels' && unzip -p FormulaEvalTestData_Copy.xlsx '_rels/.rels' 'xl/_rels/workbook.xml.rels'"
+      },
+      "rule_id": "B-REL-006",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "No relationship targets [Content_Types].xml or a relationships part"
+    },
+    {
+      "axis": "technical",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "Not implemented in this build. Planned stage 6 (.NET OpenXmlValidator bridge).",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-SCH-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only B-SCH-001"
+      },
+      "rule_id": "B-SCH-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "Schema validation of every part against ECMA-376 (Open XML SDK OpenXmlValidator or XSD)"
+    },
+    {
+      "axis": "technical",
+      "category": "workbook",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "All 4 sheets resolve to sheet parts.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-WB-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml xl/_rels/workbook.xml.rels"
+      },
+      "rule_id": "B-WB-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "Workbook sheet entries resolve to sheet parts"
+    },
+    {
+      "axis": "technical",
+      "category": "workbook",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "4 sheet names are valid and unique.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-WB-002 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml"
+      },
+      "rule_id": "B-WB-002",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Sheet names are valid and unique"
+    },
+    {
+      "axis": "technical",
+      "category": "workbook",
+      "confidence": "HIGH",
+      "layer": "B",
+      "message": "4 sheetId values are unique positive integers.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-WB-003 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml"
+      },
+      "rule_id": "B-WB-003",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "sheetId values are unique positive integers"
+    },
+    {
+      "axis": "user_experience",
+      "category": "workbook",
+      "confidence": "MEDIUM",
+      "layer": "B",
+      "message": "4 visible sheet(s); 0 hidden.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only B-WB-004 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml"
+      },
+      "rule_id": "B-WB-004",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "At least one sheet is visible"
+    },
+    {
+      "axis": "numerical",
+      "category": "calculation",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "kind": "package-part",
+          "location": {
+            "part": "xl/workbook.xml"
+          },
+          "observed": "calcPr {'calcId': '152511'}"
+        }
+      ],
+      "layer": "C",
+      "message": "Automatic, full-precision calculation without iteration.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only C-CALC-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml | grep -o '<calcPr[^>]*>'"
+      },
+      "rule_id": "C-CALC-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Calculation settings do not silently alter or freeze results"
+    },
+    {
+      "axis": "user_experience",
+      "category": "hidden-content",
+      "confidence": "HIGH",
+      "layer": "C",
+      "message": "No very hidden sheets or hidden user-defined names (0 ordinary hidden sheet(s) listed).",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only C-HID-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml | grep -oE 'state=\"veryHidden\"|<definedName[^>]*hidden=\"1\"[^>]*>'"
+      },
+      "rule_id": "C-HID-001",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "PASS",
+      "title": "Very hidden sheets and hidden user-defined names"
+    },
+    {
+      "axis": "technical",
+      "category": "inventory",
+      "confidence": "HIGH",
+      "layer": "C",
+      "message": "4 worksheet(s) scanned: 4177 populated cells, 1295 formulas.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only C-INV-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --json | jq .inventory"
+      },
+      "rule_id": "C-INV-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Workbook inventory completed for every worksheet"
+    },
+    {
+      "axis": "numerical",
+      "category": "names",
+      "confidence": "HIGH",
+      "layer": "C",
+      "message": "The workbook defines no names.",
+      "reason": "The workbook defines no names.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only C-NAME-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml | grep -o '<definedName[^<]*</definedName>'"
+      },
+      "rule_id": "C-NAME-001",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "NOT_APPLICABLE",
+      "title": "No broken defined names are left unused"
+    },
+    {
+      "axis": "technical",
+      "category": "inventory",
+      "confidence": "LOW",
+      "evidence": [
+        {
+          "kind": "sheet",
+          "location": {
+            "sheet": "EverythingTests"
+          },
+          "note": "1189 formulas, 815 numeric constants, 1424 text cells; referenced 0 time(s) from other sheets, refers to other sheets 1 time(s)",
+          "observed": "role=mixed confidence=MEDIUM"
+        },
+        {
+          "kind": "sheet",
+          "location": {
+            "sheet": "FinanceLibTests"
+          },
+          "note": "27 formulas, 141 numeric constants, 16 text cells; referenced 0 time(s) from other sheets, refers to other sheets 0 time(s)",
+          "observed": "role=mixed confidence=MEDIUM"
+        },
+        {
+          "kind": "sheet",
+          "location": {
+            "sheet": "StatsLibTests"
+          },
+          "note": "62 formulas, 44 numeric constants, 8 text cells; referenced 0 time(s) from other sheets, refers to other sheets 0 time(s)",
+          "observed": "role=mixed confidence=MEDIUM"
+        },
+        {
+          "kind": "sheet",
+          "location": {
+            "sheet": "misc"
+          },
+          "note": "17 formulas, 5 numeric constants, 2 text cells; referenced 1 time(s) from other sheets, refers to other sheets 0 time(s)",
+          "observed": "role=mixed confidence=MEDIUM"
+        }
+      ],
+      "layer": "C",
+      "message": "4 sheet(s) classified.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only C-ROLE-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --json | jq .inventory.sheet_roles"
+      },
+      "rule_id": "C-ROLE-001",
+      "rule_version": "1.0",
+      "severity": "INFO",
+      "status": "PASS",
+      "title": "Sheet roles discovered"
+    },
+    {
+      "axis": "numerical",
+      "category": "caches",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "kind": "count",
+          "location": {},
+          "observed": "19 of 1295 formula cells have no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "E7",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "S9",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "L87",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "D824",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "G900",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "D1168",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "O1312",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "S1312",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "D1352",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "E1352",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "F1352",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "H1352",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "I1352",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "M1352",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "N1352",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "O1352",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "D1408",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "Q1408",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        },
+        {
+          "expected": "cached result",
+          "kind": "cell",
+          "location": {
+            "cell": "R1436",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "formula with no cached value"
+        }
+      ],
+      "false_positive_patterns": "Files written by libraries (openpyxl, XlsxWriter) legitimately omit caches.",
+      "layer": "D",
+      "message": "19 of 1295 formulas have no cached result; values are unknown until recalculated.",
+      "remedy": "Open in Excel, recalculate (Ctrl+Alt+F9) and save.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-CACHE-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | grep -o '<c r=\"<cell>\"[^/]*</c>'"
+      },
+      "rule_id": "D-CACHE-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "WARN",
+      "title": "Formula cells carry cached results"
+    },
+    {
+      "axis": "numerical",
+      "category": "formula-graph",
+      "confidence": "HIGH",
+      "layer": "D",
+      "message": "No circular references among 1295 formula cells (991 graph edges). 3 cell(s) use computed references but nothing depends on them, so they cannot close a loop.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-CYC-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-CYC-001",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "No circular references"
+    },
+    {
+      "axis": "numerical",
+      "category": "errors",
+      "confidence": "MEDIUM",
+      "evidence": [
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "I23",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =B7+C7+D7+E7; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "K23",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =C7+G7:J7; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "H27",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =K7:L10&D7&F7; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "I27",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =P7:S10&\"test\"; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "G31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =E10/D7; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "H31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =E9/C8; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "I31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =C8/D7; no input of this cell holds an error",
+          "observed": "#DIV/0! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "K31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =F7/E9; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "L31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =E9/E15; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "O31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =G7:J7/B8; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "P31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =K7:K10/B8; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "Q31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =P7:S8/B8; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "K39",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =G7:J7>=G7:J7; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "L39",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =K7:K10>=K7:K10; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "L43",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =G7:J7>F8; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "M43",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =K7:K10>F11; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "L51",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =G7:J7<=F8; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "M51",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =L7:L10<=B7; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "E59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =\"test\"*0; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "I59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =E7*C7; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "K59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =K7:K10*B10; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "M59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =\"\"*\"1\"; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "Q59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =B18*B16; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "O63",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =G7:J7<>G7:J7; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "P63",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula: =P7:S8<>P7:S8; no input of this cell holds an error",
+          "observed": "#VALUE! (error origin)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "AA7",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#NULL! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "AA8",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#DIV/0! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "AA9",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "AA10",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#REF! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "AA11",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#NAME? (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "AA12",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#NUM! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "I24",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "K24",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "H28",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "I28",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "G32",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "H32",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "I32",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#DIV/0! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "K32",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "L32",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "O32",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "P32",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "Q32",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "K40",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "L40",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "L44",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "M44",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "L52",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "M52",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        },
+        {
+          "expected": "a non-error value",
+          "kind": "cell",
+          "location": {
+            "cell": "E60",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "#VALUE! (typed constant)"
+        }
+      ],
+      "evidence_truncated": 155,
+      "false_positive_patterns": "#N/A is used deliberately for chart gaps and lookups with no match; #N/A alone is a WARN. Stale caches can show errors that a recalculation would clear (or hide errors it would produce).",
+      "layer": "D",
+      "message": "527 cell(s) store error values {'#DIV/0!': 47, '#N/A': 26, '#NAME?': 5, '#NULL!': 3, '#NUM!': 102, '#REF!': 14, '#VALUE!': 330} (as cached; not recalculated). Origins: 261 cell(s) produce an error from inputs that are not errors (258 distinct formula(s); by error {'#DIV/0!': 23, '#N/A': 12, '#NAME?': 2, '#NULL!': 1, '#NUM!': 51, '#REF!': 5, '#VALUE!': 164}); every other error cell inherits one. Fix the origins; the rest clear on recalculation.",
+      "remedy": "Fix the formula or its inputs; avoid masking with IFERROR unless the fallback is intended.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-ERR-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | grep -o '<c r=\"<cell>\"[^/]*</c>'"
+      },
+      "rule_id": "D-ERR-001",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "title": "No stored formula error values"
+    },
+    {
+      "axis": "numerical",
+      "category": "functions",
+      "confidence": "MEDIUM",
+      "layer": "D",
+      "message": "All 130 distinct functions are known.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-FN-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-FN-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Functions are known Excel worksheet functions"
+    },
+    {
+      "axis": "numerical",
+      "category": "functions",
+      "confidence": "MEDIUM",
+      "layer": "D",
+      "message": "No post-2007 function is stored without its _xlfn. prefix.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-FN-002 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-FN-002",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Newer functions are stored with the _xlfn. prefix"
+    },
+    {
+      "axis": "numerical",
+      "category": "formula-graph",
+      "confidence": "HIGH",
+      "layer": "D",
+      "message": "All 1295 formula cells (1232 distinct texts) and 0 defined names were parsed.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-FRM-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-FRM-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Every formula and defined name was parsed"
+    },
+    {
+      "axis": "numerical",
+      "category": "patterns",
+      "confidence": "LOW",
+      "evidence": [
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E7",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "R8",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=2/3"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E13",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"0\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E14",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"0.000001\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E15",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"1\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E16",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"1.1\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E17",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"2.99999\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "B18",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"TRUE\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E18",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"99999999\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "B19",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"FALSE\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "D23",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=0+0"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E23",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=999999+1.001"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "F23",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=-8888+8887.9"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "D27",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=0&1"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E27",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=2&\"hello world\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "F27",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"its \"&(2<3)&\" blue\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "D31",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=0/1"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E35",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=1000000=999999.99"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "F35",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=1.11111111111111=1.1111111111111"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "K35",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=-200=200"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "O35",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"\"=0"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "P35",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=FALSE=0"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "D39",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=2>=2"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "N43",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=FALSE>\"TRUE\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "O43",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=TRUE>\"TRUER\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "D59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=1*0"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"test\"*0"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "F59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=1.99999*0.033"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "M59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"\"*\"1\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "N59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"1\"*1"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "O59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=TRUE*34"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "P59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=FALSE*2"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "D67",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=50%"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E67",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"250\"%"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "H67",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=1000%%"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "D71",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=2^5"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E71",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=1^99999"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "E79",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=9999-9999"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "D87",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=2"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "N87",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=-\"hello\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "I940",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "literal(s) 60; 1 cell(s) share this pattern",
+          "observed": "=MONTH(C20+60)"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "G1084",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "literal(s) 2; 1 cell(s) share this pattern",
+          "observed": "=PRODUCT(0,2/0,7)"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "I1496",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "literal(s) 2000; 1 cell(s) share this pattern",
+          "observed": "=YEAR(C20+2000)"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "B7",
+            "part": "xl/worksheets/sheet2.xml",
+            "sheet": "FinanceLibTests"
+          },
+          "note": "the formula is only a typed value; 2 cell(s) share this pattern",
+          "observed": "=2/3"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "F3",
+            "part": "xl/worksheets/sheet3.xml",
+            "sheet": "StatsLibTests"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=2/3"
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "B1",
+            "part": "xl/worksheets/sheet4.xml",
+            "sheet": "misc"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"1\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "A2",
+            "part": "xl/worksheets/sheet4.xml",
+            "sheet": "misc"
+          },
+          "note": "the formula is only a typed value; 2 cell(s) share this pattern",
+          "observed": "=\"TRUE\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "B2",
+            "part": "xl/worksheets/sheet4.xml",
+            "sheet": "misc"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"2.3\""
+        },
+        {
+          "expected": "references to labelled inputs",
+          "kind": "cell",
+          "location": {
+            "cell": "A3",
+            "part": "xl/worksheets/sheet4.xml",
+            "sheet": "misc"
+          },
+          "note": "the formula is only a typed value; 1 cell(s) share this pattern",
+          "observed": "=\"FALSE\""
+        }
+      ],
+      "false_positive_patterns": "Physical constants and other conversions not in the unit list; review the list. The unit list is shown in the result.",
+      "layer": "D",
+      "message": "49 pattern(s) of hard-coded numbers (49 distinct formula(s), 51 cells).",
+      "remedy": "Move the number into a labelled input cell and reference it; for a number that changes from row to row, reference the column that holds it (a period counter, a year).",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-HC-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-HC-001",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "WARN",
+      "title": "Hard-coded numbers in formulas"
+    },
+    {
+      "axis": "numerical",
+      "category": "inputs",
+      "confidence": "MEDIUM",
+      "layer": "D",
+      "message": "All 0 labelled single-value inputs are read by the model.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-INP-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-INP-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Every labelled input is used by the model"
+    },
+    {
+      "axis": "numerical",
+      "category": "inputs",
+      "confidence": "MEDIUM",
+      "layer": "D",
+      "message": "No typed copy of an input is used in its place (unique, distinctive matches only).",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-INP-002 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-INP-002",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Inputs are linked, not typed again"
+    },
+    {
+      "axis": "numerical",
+      "category": "inputs",
+      "confidence": "HIGH",
+      "layer": "D",
+      "message": "No typed value equals what its row's formula would give in its place.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-INP-003 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-INP-003",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "PASS",
+      "title": "No calculated values typed by hand"
+    },
+    {
+      "axis": "numerical",
+      "category": "patterns",
+      "confidence": "LOW",
+      "evidence": [
+        {
+          "expected": "like G83: =-F10:H10",
+          "kind": "cell",
+          "location": {
+            "cell": "H83",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "same structure, different references from both row neighbours",
+          "observed": "=-G11:I11"
+        },
+        {
+          "expected": "like H420: =DOLLAR(C15)",
+          "kind": "cell",
+          "location": {
+            "cell": "I420",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "same structure, different references from both row neighbours",
+          "observed": "=DOLLAR(E7)"
+        },
+        {
+          "expected": "like G1360: =TANH(F1358:F1361)",
+          "kind": "cell",
+          "location": {
+            "cell": "H1360",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "same structure, different references from both row neighbours",
+          "observed": "=TANH(F7:H7)"
+        },
+        {
+          "expected": "like E14: =DEVSQ(E1:E10)",
+          "kind": "cell",
+          "location": {
+            "cell": "F14",
+            "part": "xl/worksheets/sheet3.xml",
+            "sheet": "StatsLibTests"
+          },
+          "note": "same structure, different references from both row neighbours",
+          "observed": "=DEVSQ(F1:F5)"
+        }
+      ],
+      "false_positive_patterns": "Deliberate one-off adjustments. Total rows/columns (SUM, SUBTOTAL ... over the range that ends at the preceding neighbour) are recognised and not flagged.",
+      "layer": "D",
+      "message": "4 formula(s) break the pattern of their neighbours.",
+      "remedy": "Re-copy the formula from its neighbour, or document why this cell is different.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-PAT-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-PAT-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "WARN",
+      "title": "Copied formulas are consistent with their neighbours"
+    },
+    {
+      "axis": "numerical",
+      "category": "patterns",
+      "confidence": "MEDIUM",
+      "layer": "D",
+      "message": "No typed numbers between identical formulas.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-PAT-002 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-PAT-002",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "No typed numbers inside runs of copied formulas"
+    },
+    {
+      "axis": "numerical",
+      "category": "formula-graph",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "expected": "references that resolve",
+          "kind": "cell",
+          "location": {
+            "cell": "E240",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "#REF! (deleted reference): #REF! written in the formula (a deleted reference); cached value '#REF!' (t=e)",
+          "observed": "=CHOOSE(#REF!, 1)"
+        },
+        {
+          "expected": "references that resolve",
+          "kind": "cell",
+          "location": {
+            "cell": "G240",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "#REF! (deleted reference): #REF! written in the formula (a deleted reference); cached value '3' (t=n)",
+          "observed": "=CHOOSE(2,#REF!,3)"
+        },
+        {
+          "expected": "references that resolve",
+          "kind": "cell",
+          "location": {
+            "cell": "F284",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "#REF! (deleted reference): #REF! written in the formula (a deleted reference); cached value '1' (t=n)",
+          "observed": "=COUNT(2, \"A\",  \"\",#REF!, #DIV/0!)"
+        },
+        {
+          "expected": "references that resolve",
+          "kind": "cell",
+          "location": {
+            "cell": "F288",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "#REF! (deleted reference): #REF! written in the formula (a deleted reference); cached value '5' (t=n)",
+          "observed": "=COUNTA(2, \"A\",  \"\",#REF!, #DIV/0!)"
+        },
+        {
+          "expected": "references that resolve",
+          "kind": "cell",
+          "location": {
+            "cell": "H1496",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "#REF! (deleted reference): #REF! written in the formula (a deleted reference); cached value '#REF!' (t=e)",
+          "observed": "=YEAR(#REF!)"
+        }
+      ],
+      "false_positive_patterns": "References to external workbooks ([1]Sheet!A1) are not resolved here; see I-EXT-001.",
+      "layer": "D",
+      "message": "5 broken reference(s) in formulas or used names.",
+      "remedy": "Repoint or delete the broken reference; delete unused broken names (Formulas > Name Manager).",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-REF-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-REF-001",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "title": "Formula references resolve inside the workbook"
+    },
+    {
+      "axis": "financial",
+      "category": "sensitivities",
+      "confidence": "MEDIUM",
+      "layer": "D",
+      "message": "No sensitivity grid with a typed, evenly stepped axis was found.",
+      "reason": "No sensitivity grid with a typed, evenly stepped axis was found.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-SENS-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-SENS-001",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "NOT_APPLICABLE",
+      "title": "Sensitivity axes are tied to the base inputs"
+    },
+    {
+      "axis": "numerical",
+      "category": "functions",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "expected": "non-volatile equivalent",
+          "kind": "cell",
+          "location": {
+            "cell": "D740",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "INDIRECT() in 3 place(s); first: =INDIRECT(\"B9\")"
+        },
+        {
+          "expected": "non-volatile equivalent",
+          "kind": "cell",
+          "location": {
+            "cell": "D1008",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "observed": "OFFSET() in 11 place(s); first: =OFFSET(G7, 2, 0)"
+        }
+      ],
+      "layer": "D",
+      "message": "2 volatile function(s) in use.",
+      "remedy": "Replace OFFSET/INDIRECT with INDEX; put the valuation date in an input cell instead of TODAY().",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only D-VOL-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "D-VOL-001",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "WARN",
+      "title": "Volatile functions"
+    },
+    {
+      "axis": "technical",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "E",
+      "message": "Not implemented in this build. Planned stage 7 (optional Windows Excel Desktop agent). Never inferred from parser success.",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only E-NAT-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only E-NAT-001"
+      },
+      "rule_id": "E-NAT-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "Opens, recalculates and saves in Microsoft Excel without a repair prompt"
+    },
+    {
+      "axis": "numerical",
+      "category": "recalculation",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {},
+          "note": "not verified by either engine e.g. misc!A13 =AVERAGEA(\"TRUE\",1)",
+          "observed": "2 cell(s): function AVERAGEA not implemented; LibreOffice result not usable: LibreOffice is known to differ from Excel for AVERAGEA"
+        },
+        {
+          "kind": "file",
+          "location": {},
+          "note": "not verified by either engine e.g. EverythingTests!F128 =ADDRESS(2,3,3,TRUE,\"[Book1]Sheet1\")",
+          "observed": "1 cell(s): function ADDRESS not implemented; LibreOffice result not usable: LibreOffice is known to differ from Excel for ADDRESS"
+        },
+        {
+          "kind": "file",
+          "location": {},
+          "note": "not verified by either engine e.g. EverythingTests!H420 =DOLLAR(C15)",
+          "observed": "1 cell(s): function DOLLAR not implemented; LibreOffice result not usable: LibreOffice is known to differ from Excel for DOLLAR"
+        },
+        {
+          "expected": "'its 1 blue'",
+          "kind": "cell",
+          "location": {
+            "cell": "F27",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =\"its \"&(2<3)&\" blue\"; the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "'its TRUE blue'"
+        },
+        {
+          "expected": "TRUE",
+          "kind": "cell",
+          "location": {
+            "cell": "P35",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =FALSE=0; the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "FALSE"
+        },
+        {
+          "expected": "FALSE",
+          "kind": "cell",
+          "location": {
+            "cell": "N43",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =FALSE>\"TRUE\"; the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "TRUE"
+        },
+        {
+          "expected": "FALSE",
+          "kind": "cell",
+          "location": {
+            "cell": "O43",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =TRUE>\"TRUER\"; the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "TRUE"
+        },
+        {
+          "expected": "1.0",
+          "kind": "cell",
+          "location": {
+            "cell": "Q59",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =B18*B16; the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#VALUE!"
+        },
+        {
+          "expected": "-1.0",
+          "kind": "cell",
+          "location": {
+            "cell": "K79",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =B19-B18; the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#VALUE!"
+        },
+        {
+          "expected": "-1.0",
+          "kind": "cell",
+          "location": {
+            "cell": "O83",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =-B18; the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#VALUE!"
+        },
+        {
+          "expected": "1.0",
+          "kind": "cell",
+          "location": {
+            "cell": "P96",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ABS(B18); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#VALUE!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "E108",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ACOSH(B12); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "F108",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ACOSH(B13); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        },
+        {
+          "expected": "0.0",
+          "kind": "cell",
+          "location": {
+            "cell": "H108",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ACOSH(B18); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#VALUE!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "I108",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ACOSH(D7); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "J108",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ACOSH(C7); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "K108",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ACOSH(C14); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "L108",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ACOSH(E14); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        },
+        {
+          "expected": "0.0",
+          "kind": "cell",
+          "location": {
+            "cell": "D168",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ATAN2(B7,B7); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#DIV/0!"
+        },
+        {
+          "expected": "0.785398163397448",
+          "kind": "cell",
+          "location": {
+            "cell": "H168",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ATAN2(B18,B16); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#VALUE!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "E172",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ATANH(C9); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "F172",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ATANH(B13); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        },
+        {
+          "expected": "#VALUE!",
+          "kind": "cell",
+          "location": {
+            "cell": "G172",
+            "part": "xl/worksheets/sheet1.xml",
+            "sheet": "EverythingTests"
+          },
+          "note": "formula =ATANH(B16); the built-in evaluator reproduces the stored value but LibreOffice does not; recorded as a LibreOffice difference, not a workbook defect",
+          "observed": "#NUM!"
+        }
+      ],
+      "layer": "E",
+      "message": "No confirmed disagreement, but 4 cell(s) not verified by either engine. Coverage: 1227 of 1295 stored results recalculated by the built-in evaluator, 64 more confirmed by LibreOffice, 4 not verified. Second engine: LibreOffice 24.2.7.2 420(Build:2) (private copy; temporary profile (recalculate on load, macros disabled, links never updated); no network (empty network namespace); 13056 MiB address-space limit; 180s limit).",
+      "reason": "4 cell(s) not verified by either engine",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only E-REC-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'  (shows the formula, stored value and inputs)"
+      },
+      "rule_id": "E-REC-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "INCONCLUSIVE",
+      "title": "Stored formula results match an independent recalculation"
+    },
+    {
+      "axis": "technical",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "E",
+      "message": "Not implemented in this build. Manual today: save a copy in Excel, then run 'eae diff ORIGINAL RESAVED' (formulas, values, names, sheets, calc settings). Automated native save planned for stage 7.",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only E-RTR-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only E-RTR-001"
+      },
+      "rule_id": "E-RTR-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "Excel save round-trip preserves formulas, dates, names and styles (verify-excel-save)"
+    },
+    {
+      "axis": "financial",
+      "category": "controls",
+      "confidence": "MEDIUM",
+      "layer": "F",
+      "message": "No check formulas were found.",
+      "reason": "No check formulas were found.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only F-CHK-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "F-CHK-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_APPLICABLE",
+      "title": "The model's own checks report no errors"
+    },
+    {
+      "axis": "financial",
+      "category": "controls",
+      "confidence": "MEDIUM",
+      "layer": "F",
+      "message": "No check formulas were found (formulas comparing two amounts that are labelled as checks or return OK/Error text).",
+      "reason": "No check formulas were found (formulas comparing two amounts that are labelled as checks or return OK/Error text).",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only F-CTL-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'  (then change one listed input on a copy in Excel)"
+      },
+      "rule_id": "F-CTL-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_APPLICABLE",
+      "title": "The model's checks can actually fail (control effectiveness)"
+    },
+    {
+      "axis": "financial",
+      "category": "statements",
+      "confidence": "MEDIUM",
+      "layer": "F",
+      "message": "No period-based line items were found (no header row with three or more increasing years or period-end dates and labelled rows beneath it).",
+      "reason": "No period-based line items were found (no header row with three or more increasing years or period-end dates and labelled rows beneath it).",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only F-FIN-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "F-FIN-001",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "NOT_APPLICABLE",
+      "title": "Financial statements are internally consistent"
+    },
+    {
+      "axis": "financial",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "F",
+      "message": "Not implemented in this build. Planned stage 5.",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only F-VAL-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only F-VAL-001"
+      },
+      "rule_id": "F-VAL-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "Valuation plugins (DCF, LBO, comps, project finance) with independent Decimal recomputation"
+    },
+    {
+      "axis": "provenance",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "G",
+      "message": "Not implemented in this build. Planned stage 6.",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only G-PRV-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only G-PRV-001"
+      },
+      "rule_id": "G-PRV-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "Provenance consistency against a declared author/provenance record (never authorship inference)"
+    },
+    {
+      "axis": "sourcing",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "G",
+      "message": "Not implemented in this build. Planned stage 8.",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only G-SRC-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only G-SRC-001"
+      },
+      "rule_id": "G-SRC-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "Primary-source verification of material inputs (network-consent profile only)"
+    },
+    {
+      "axis": "user_experience",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "H",
+      "message": "Not implemented in this build. Planned stage 6.",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only H-UX-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only H-UX-001"
+      },
+      "rule_id": "H-UX-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "Presentation, accessibility and print checks"
+    },
+    {
+      "axis": "security",
+      "category": "external",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "No external relationships other than hyperlinks.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-EXT-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx 'xl/externalLinks/_rels/*'"
+      },
+      "rule_id": "I-EXT-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "External (non-hyperlink) relationships: linked workbooks, remote resources"
+    },
+    {
+      "axis": "security",
+      "category": "external",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "No data connection or query table parts.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-EXT-002 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "I-EXT-002",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Data connections and query tables"
+    },
+    {
+      "axis": "security",
+      "category": "formula-security",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "No DDE, code-calling or external-data functions in formulas.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-FRM-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "I-FRM-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "Formulas that execute code or reach outside the workbook"
+    },
+    {
+      "axis": "security",
+      "category": "external",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "1 external hyperlink(s) checked; none use risky schemes.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-HYP-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx 'xl/worksheets/_rels/*'"
+      },
+      "rule_id": "I-HYP-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Hyperlinks use safe schemes"
+    },
+    {
+      "axis": "security",
+      "category": "macros",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "No VBA project or macro-sheet parts found (by name, content type or relationship).",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-MAC-001 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "I-MAC-001",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Macro content (VBA project, Excel 4.0 macro sheets)"
+    },
+    {
+      "axis": "security",
+      "category": "macros",
+      "confidence": "MEDIUM",
+      "layer": "I",
+      "message": "0 defined names checked; none are auto-run names.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-MAC-002 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx xl/workbook.xml | grep -io 'definedName[^>]*auto_[a-z]*'"
+      },
+      "rule_id": "I-MAC-002",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "Auto-run defined names (Auto_Open and similar)"
+    },
+    {
+      "axis": "security",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "Not implemented in this build. Planned stage 6.",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-NEST-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only I-NEST-001"
+      },
+      "rule_id": "I-NEST-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "Recursive inspection of embedded packages and OLE objects"
+    },
+    {
+      "axis": "security",
+      "category": "embedded",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "No embedded OLE objects or ActiveX controls.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-OLE-001 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "I-OLE-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "title": "Embedded OLE objects and ActiveX controls"
+    },
+    {
+      "axis": "security",
+      "category": "privacy",
+      "confidence": "HIGH",
+      "evidence": [
+        {
+          "expected": "no local paths",
+          "kind": "package-part",
+          "location": {
+            "char_offset": 656,
+            "part": "xl/workbook.xml"
+          },
+          "observed": "Windows user folder: C:\\Users\\M***k\\"
+        }
+      ],
+      "false_positive_patterns": "Paths inside http(s) URLs are ignored.",
+      "layer": "I",
+      "message": "1 local path(s) found (user names masked in this report).",
+      "remedy": "Use Excel's Document Inspector on a COPY, or re-save from a neutral location; check external links.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-PII-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | grep -aoE '[A-Za-z]:\\\\Users\\\\[^\\\\]+'"
+      },
+      "rule_id": "I-PII-001",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "WARN",
+      "title": "No local file paths or user names embedded in the package"
+    },
+    {
+      "axis": "security",
+      "category": "privacy",
+      "confidence": "MEDIUM",
+      "evidence": [
+        {
+          "kind": "package-part",
+          "location": {
+            "part": "docProps/core.xml"
+          },
+          "observed": "creator: a*******h"
+        },
+        {
+          "kind": "package-part",
+          "location": {
+            "part": "docProps/core.xml"
+          },
+          "observed": "lastModifiedBy: M*********l"
+        },
+        {
+          "kind": "package-part",
+          "location": {
+            "part": "xl/comments1.xml"
+          },
+          "observed": "comment author: A***l"
+        }
+      ],
+      "layer": "I",
+      "message": "3 personal identifier(s) listed for information (privacy policy 'standard').",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-PII-002 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx docProps/core.xml"
+      },
+      "rule_id": "I-PII-002",
+      "rule_version": "1.0",
+      "severity": "MINOR",
+      "status": "PASS",
+      "title": "Personal identifiers in properties, comments and cell text"
+    },
+    {
+      "axis": "security",
+      "category": "secrets",
+      "confidence": "MEDIUM",
+      "layer": "I",
+      "message": "No credential or key patterns found.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-SEC-002 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | grep -aoiE 'password=[^;]+'"
+      },
+      "rule_id": "I-SEC-002",
+      "rule_version": "1.0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "title": "No embedded credentials or secret keys"
+    },
+    {
+      "axis": "security",
+      "category": "signatures",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "No package digital signature parts.",
+      "reason": "No package digital signature parts.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-SIG-001 --profile general",
+        "independent": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" FormulaEvalTestData_Copy.xlsx"
+      },
+      "rule_id": "I-SIG-001",
+      "rule_version": "1.0",
+      "severity": "INFO",
+      "status": "NOT_APPLICABLE",
+      "title": "Package digital signatures"
+    },
+    {
+      "axis": "security",
+      "category": "content-sniffing",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "20 entries sniffed; no executable signatures.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-SNF-001 --profile general",
+        "independent": "unzip -p FormulaEvalTestData_Copy.xlsx <part> | xxd | head -2"
+      },
+      "rule_id": "I-SNF-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "No executable payloads inside the package"
+    },
+    {
+      "axis": "security",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "layer": "I",
+      "message": "Not implemented in this build. Planned stage 6.",
+      "reason": "capability not implemented in this build",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only I-VBA-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --only I-VBA-001"
+      },
+      "rule_id": "I-VBA-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_TESTED",
+      "title": "VBA / XLM macro source analysis"
+    },
+    {
+      "axis": "technical",
+      "category": "compatibility",
+      "confidence": "MEDIUM",
+      "layer": "J",
+      "message": "No compatibility target is declared in profile 'general' (key compat_target). Minimum Excel for Windows version required by the functions used: 2007.",
+      "reason": "no compatibility target declared",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only J-CMP-001 --profile general",
+        "independent": "eae trace FormulaEvalTestData_Copy.xlsx '<sheet>!<cell>'"
+      },
+      "rule_id": "J-CMP-001",
+      "rule_version": "1.0",
+      "severity": "MAJOR",
+      "status": "NOT_APPLICABLE",
+      "title": "Functions used are available in the target Excel version and platforms"
+    },
+    {
+      "axis": "technical",
+      "category": "engine",
+      "confidence": "HIGH",
+      "layer": "K",
+      "message": "The audit ran to completion inside the worker.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only K-ENG-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --timeout 600 --memory-mb 4096"
+      },
+      "rule_id": "K-ENG-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "PASS",
+      "title": "Audit worker completed within its resource limits"
+    },
+    {
+      "axis": "submission",
+      "category": "eligibility",
+      "confidence": "HIGH",
+      "layer": "K",
+      "message": "Profile 'general' defines no submission constraints.",
+      "reason": "Profile 'general' defines no submission constraints.",
+      "reproduce": {
+        "engine": "eae audit FormulaEvalTestData_Copy.xlsx --only K-SUB-001 --profile general",
+        "independent": "eae audit FormulaEvalTestData_Copy.xlsx --profile <profile> --only K-SUB-001"
+      },
+      "rule_id": "K-SUB-001",
+      "rule_version": "1.0",
+      "severity": "BLOCKER",
+      "status": "NOT_APPLICABLE",
+      "title": "Workbook meets the profile's submission constraints"
+    }
+  ],
+  "schema_version": "1.3",
+  "verdict": {
+    "axes": {
+      "financial": "NOT_TESTED",
+      "numerical": "FAIL",
+      "provenance": "NOT_TESTED",
+      "security": "INCOMPLETE",
+      "sourcing": "NOT_TESTED",
+      "submission": "NOT_TESTED",
+      "technical": "INCOMPLETE",
+      "user_experience": "INCOMPLETE"
+    },
+    "full_verification": false,
+    "overall": "FAIL",
+    "statement": "FAIL under profile 'general' v1.0, rule catalogue 2026.10.9: at least one rule failed with evidence."
+  }
+}

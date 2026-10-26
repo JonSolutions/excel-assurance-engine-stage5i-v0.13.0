@@ -1,0 +1,27 @@
+{
+  "id": "submission",
+  "version": "1.2",
+  "description": "Third-party submission gate: .xlsx only, macro-free, external-link-free, full precision, cached formula results present, no very hidden sheets, no personal names in document properties (strict privacy, as submission reviewers flag Author and Last Author), at most 50 MB. '50 MB' is taken as 50,000,000 bytes; confirm the platform's definition (MB vs MiB) and edit max_file_bytes. All axes are required, so this profile cannot PASS until every layer is implemented.",
+  "required_axes": [
+    "security",
+    "technical",
+    "numerical",
+    "financial",
+    "sourcing",
+    "submission",
+    "provenance",
+    "user_experience"
+  ],
+  "macros": "fail",
+  "external_links": "fail",
+  "supported_extensions": [
+    ".xlsx"
+  ],
+  "precision_as_displayed": "fail",
+  "submission": {
+    "max_file_bytes": 50000000,
+    "require_formula_caches": true,
+    "forbid_very_hidden_sheets": true
+  },
+  "privacy": "strict"
+}

@@ -1,0 +1,459 @@
+{
+  "changes": [
+    {
+      "after": "=_xlfn.XLOOKUP(MAX(Calc!D2:D8),Calc!D2:D8,Calc!A2:A8)",
+      "before": "=XLOOKUP(MAX(Calc!D2:D8),Calc!D2:D8,Calc!A2:A8)",
+      "class": "add-xlfn-prefix",
+      "location": "Summary!B2",
+      "note": "storage form only; Excel shows the same formula",
+      "rule_id": "D-FN-002"
+    },
+    {
+      "after": "1000.0",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!B2",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A2-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "600.0",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!C2",
+      "note": "formula =B2*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "400.0",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!D2",
+      "note": "formula =B2-C2 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "1050.0",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!B3",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A3-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "630.0",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!C3",
+      "note": "formula =B3*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "420.0",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!D3",
+      "note": "formula =B3-C3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "1102.5",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!B4",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A4-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "661.5",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!C4",
+      "note": "formula =B4*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "441.0",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!D4",
+      "note": "formula =B4-C4 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "1157.6250000000002",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!B5",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A5-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "694.5750000000002",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!C5",
+      "note": "formula =B5*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "745.1250000000002",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!D5",
+      "note": "formula =B5-C6 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "1215.5062500000001",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!B6",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A6-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "803.0062500000001",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!D6",
+      "note": "formula =B6-C6 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "1276.2815625000003",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!B7",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A7-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "765.7689375000001",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!C7",
+      "note": "formula =B7*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "510.5126250000002",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!D7",
+      "note": "formula =B7-C7 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "1340.0956406250004",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!B8",
+      "note": "formula =Inputs!$B$1*(1+Inputs!$B$2)^(A8-2022) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "804.0573843750002",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!C8",
+      "note": "formula =B8*Inputs!$B$3 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "536.0382562500002",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!D8",
+      "note": "formula =B8-C8 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "8956.209298437501",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Calc!B9",
+      "note": "formula =SUM(B2:B8)*1.1 unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    },
+    {
+      "after": "2026.0",
+      "before": "no stored result",
+      "class": "store-results",
+      "location": "Summary!B2",
+      "note": "formula =_xlfn.XLOOKUP(MAX(Calc!D2:D8),Calc!D2:D8,Calc!A2:A8) unchanged; result recalculated by the built-in evaluator",
+      "rule_id": "D-CACHE-001"
+    }
+  ],
+  "classes_applied": [
+    "add-xlfn-prefix",
+    "store-results"
+  ],
+  "classes_dropped_after_verification": {},
+  "input": {
+    "file_name": "formula_defects.xlsx",
+    "sha256": "c02284b05bc8bca4df1e6ce89644ec4009404a3f7697c42235189a1c1283ad1f"
+  },
+  "not_applied": [
+    "store-results: 3 stale or missing result(s) the built-in evaluator cannot recalculate exactly were left as they are (recalculate in Excel)",
+    "store-results: 1 missing result(s) in circular references or of time/random functions are never filled (recalculate in Excel)",
+    "store-results: 2 stale or missing result(s) the built-in evaluator cannot recalculate exactly were left as they are (recalculate in Excel)"
+  ],
+  "output": {
+    "file_name": "formula_defects.fixed.xlsx",
+    "sha256": "41a51f44e988834649ef3a0655e1c576b841aaa91c47b79e26598327a61ab558"
+  },
+  "plan_before": {
+    "auto_fixable": [
+      "D-FN-002",
+      "D-CACHE-001"
+    ],
+    "human_minutes_estimate": 30,
+    "reviewer_style": {
+      "basis": "Inferred, not published: one submission review priced 16 warnings and 9 minor findings at 283 minutes; 15 minutes per warning and 5 per minor finding give 285. Critical findings had no price in that review and are counted here at the warning rate, so this is a lower bound when any exist. A reviewer finding is counted per rule and sheet: one issue in one place, however many cells. Use it to compare with the reviewer, not as this engine's estimate.",
+      "critical": 2,
+      "minor": 1,
+      "minutes_estimate": 65,
+      "warning": 2,
+      "within_budget": false
+    }
+  },
+  "remaining_plan": {
+    "auto_fixable": [],
+    "budget_minutes": 30,
+    "budget_plan": {
+      "left_out": [
+        "D-HC-001"
+      ],
+      "minutes_estimate": 28.0,
+      "partial": {
+        "D-HC-001": {
+          "minutes_estimate": 3,
+          "of": 2,
+          "root_causes": 1
+        }
+      },
+      "rule_ids": [
+        "D-CACHE-001",
+        "D-PAT-002",
+        "D-REF-001",
+        "D-PAT-001",
+        "D-CYC-001"
+      ]
+    },
+    "drivers": [
+      {
+        "items": 1,
+        "kind": "judgment",
+        "minutes_estimate": 15,
+        "rule_id": "D-CYC-001",
+        "share": 0.484
+      },
+      {
+        "items": 2,
+        "kind": "mechanical",
+        "minutes_estimate": 6,
+        "rule_id": "D-HC-001",
+        "share": 0.194
+      },
+      {
+        "items": 1,
+        "kind": "judgment",
+        "minutes_estimate": 5,
+        "rule_id": "D-REF-001",
+        "share": 0.161
+      },
+      {
+        "items": 1,
+        "kind": "mechanical",
+        "minutes_estimate": 3,
+        "rule_id": "D-PAT-001",
+        "share": 0.097
+      },
+      {
+        "items": 3,
+        "kind": "mechanical",
+        "minutes_estimate": 1,
+        "rule_id": "D-CACHE-001",
+        "share": 0.032
+      },
+      {
+        "items": 1,
+        "kind": "mechanical",
+        "minutes_estimate": 1,
+        "rule_id": "D-PAT-002",
+        "share": 0.032
+      }
+    ],
+    "estimate_basis": "Estimate, not a measurement: the author's per-finding-type judgement of the minutes an analyst who knows the workbook needs in desktop Excel (base minutes per rule plus minutes per root cause; table in eae.remediation.FIXES; criteria in docs/time-budget.md). A root cause is one formula copied to many cells, one run of adjacent cells with the same finding, one statement identity off by the same amount in every period, or one cell where an error chain starts: fixing it once and copying the fix is one item. A cause that shows under several rules is charged once. Expect +/-50%. Judgment items (diagnosing why a check fails) vary most.",
+    "findings": [
+      {
+        "action": "Store the missing results: recalculate in Excel (Ctrl+Alt+F9) and save. `eae fix` fills those it can recalculate exactly.",
+        "cells": 3,
+        "items": 3,
+        "kind": "mechanical",
+        "minutes_estimate": 1,
+        "rank": 1,
+        "rule_id": "D-CACHE-001",
+        "severity": "MAJOR",
+        "status": "WARN",
+        "steps": [
+          "Calc!D9: formula with no cached value (expected: cached result)",
+          "Summary!B1: formula with no cached value (expected: cached result)",
+          "Summary!B3: formula with no cached value (expected: cached result)"
+        ],
+        "title": "Formula cells carry cached results"
+      },
+      {
+        "action": "Replace the typed number with the formula its neighbours use, unless it is a deliberate, documented override (then move it to a labelled input cell).",
+        "cells": 1,
+        "items": 1,
+        "kind": "mechanical",
+        "minutes_estimate": 1,
+        "rank": 2,
+        "rule_id": "D-PAT-002",
+        "severity": "MAJOR",
+        "status": "WARN",
+        "steps": [
+          "Calc!C6: replace constant 412.5 with the formula used in C5: =B5*Inputs!$B$3 (adjusted to this cell)"
+        ],
+        "title": "No typed numbers inside runs of copied formulas"
+      },
+      {
+        "action": "Point the reference at the intended cell, sheet or name again.",
+        "cells": 1,
+        "diagnose": "Compare with an earlier version of the file or with neighbouring formulas.",
+        "items": 1,
+        "kind": "judgment",
+        "likely_causes": "rows, columns or a sheet were deleted, or a sheet was renamed outside Excel",
+        "minutes_estimate": 5,
+        "rank": 3,
+        "rule_id": "D-REF-001",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "steps": [
+          "Summary!B3: =Calc!D9*Assumptions!B4 (expected: references that resolve)"
+        ],
+        "title": "Formula references resolve inside the workbook"
+      },
+      {
+        "action": "Compare the formula with its neighbour's; if the difference is not intended, copy the neighbour's formula into this cell.",
+        "cells": 1,
+        "items": 1,
+        "kind": "mechanical",
+        "minutes_estimate": 3,
+        "rank": 4,
+        "rule_id": "D-PAT-001",
+        "severity": "MAJOR",
+        "status": "WARN",
+        "steps": [
+          "Calc!D5: =B5-C6 differs from its neighbours (like D4: =B4-C4); copy the neighbour's formula if unintended"
+        ],
+        "title": "Copied formulas are consistent with their neighbours"
+      },
+      {
+        "action": "Break the loop: move the feedback into an explicit input or a copy-paste-values step, or enable iterative calculation deliberately and document it.",
+        "cells": 1,
+        "diagnose": "Formulas > Error Checking > Circular References lists the cells.",
+        "items": 1,
+        "kind": "judgment",
+        "likely_causes": "a total that includes itself, or interest computed on a balance that includes the interest",
+        "minutes_estimate": 15,
+        "rank": 5,
+        "rule_id": "D-CYC-001",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "steps": [
+          "Calc!D9: =SUM(D2:D9) (expected: no dependency on itself)"
+        ],
+        "title": "No circular references"
+      },
+      {
+        "action": "Put the number in a labelled input cell and refer to that cell instead.",
+        "cells": 8,
+        "items": 2,
+        "kind": "mechanical",
+        "minutes_estimate": 6,
+        "rank": 6,
+        "rule_id": "D-HC-001",
+        "severity": "MINOR",
+        "status": "WARN",
+        "steps": [
+          "Calc!B2: =Inputs!$B$1*(1+Inputs!$B$2)^(A2-2022) (expected: references to labelled inputs)",
+          "Calc!B9: =SUM(B2:B8)*1.1 (expected: references to labelled inputs)"
+        ],
+        "title": "Hard-coded numbers in formulas"
+      }
+    ],
+    "human_minutes_estimate": 31,
+    "open_checks": [
+      "B-SCH-001",
+      "E-NAT-001",
+      "E-RTR-001",
+      "F-VAL-001",
+      "G-PRV-001",
+      "G-SRC-001",
+      "H-UX-001",
+      "I-NEST-001",
+      "I-VBA-001"
+    ],
+    "reviewer_style": {
+      "basis": "Inferred, not published: one submission review priced 16 warnings and 9 minor findings at 283 minutes; 15 minutes per warning and 5 per minor finding give 285. Critical findings had no price in that review and are counted here at the warning rate, so this is a lower bound when any exist. A reviewer finding is counted per rule and sheet: one issue in one place, however many cells. Use it to compare with the reviewer, not as this engine's estimate.",
+      "critical": 2,
+      "minor": 1,
+      "minutes_estimate": 95,
+      "warning": 4,
+      "within_budget": false
+    },
+    "statement": "About 31 minutes of human work (estimate): more than 30 minutes. The 30-minute plan covers 5 of 6 remaining finding types and 1 of the 2 D-HC-001 root causes, highest risk removed per minute first. Even with every fix done this cannot show the workbook has no errors: the audit is FAIL and 9 check(s) could not run or reach a conclusion. Only a PASS verdict from a fresh audit says that.",
+    "within_budget": false
+  },
+  "statement": "23 change(s) written to a copy; the copy was audited again: FAIL -> FAIL. The original file is unchanged. The copy is not a PASS, so it cannot be called error-free; the remaining plan lists what is left.",
+  "verification": {
+    "after": {
+      "counts": {
+        "FAIL": 2,
+        "NOT_APPLICABLE": 10,
+        "NOT_TESTED": 9,
+        "PASS": 64,
+        "WARN": 4
+      },
+      "overall": "FAIL"
+    },
+    "before": {
+      "counts": {
+        "FAIL": 3,
+        "NOT_APPLICABLE": 11,
+        "NOT_TESTED": 9,
+        "PASS": 62,
+        "WARN": 4
+      },
+      "overall": "FAIL"
+    },
+    "fixed": [
+      {
+        "after": "PASS",
+        "before": "FAIL",
+        "class": "add-xlfn-prefix",
+        "locations_cleared": 1,
+        "rule_id": "D-FN-002"
+      },
+      {
+        "after": "WARN",
+        "before": "WARN",
+        "class": "store-results",
+        "locations_cleared": 21,
+        "rule_id": "D-CACHE-001"
+      }
+    ],
+    "independent_diff": {
+      "counts": {
+        "formula-changed": 1,
+        "stored-result-changed": 22
+      },
+      "problems": [],
+      "unexpected": {}
+    },
+    "regressions": []
+  }
+}

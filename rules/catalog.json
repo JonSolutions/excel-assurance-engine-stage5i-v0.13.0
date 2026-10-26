@@ -1,0 +1,2665 @@
+{
+  "rule_catalog_version": "2026.10.10",
+  "rules": [
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "intake",
+      "confidence": "HIGH",
+      "detection": "Byte length of the snapshot read at intake.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-INT-001",
+      "implemented": true,
+      "layer": "A",
+      "needs": [],
+      "rationale": "A zero-byte upload cannot be a workbook; it usually indicates a failed transfer.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Re-export or re-upload the workbook.",
+      "remedy_risk": "",
+      "reproduce_template": "wc -c {file}",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Input file is non-empty",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "intake",
+      "confidence": "HIGH",
+      "detection": "Magic bytes at offset 0, plus CFB stream-name sniffing for encryption (heuristic, see evidence).",
+      "false_positives": "CFB stream-name sniffing is a heuristic; a CFB file is never reported as PASS either way.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-INT-002",
+      "implemented": true,
+      "layer": "A",
+      "needs": [],
+      "rationale": "OOXML workbooks are ZIP packages. OLE2/CFB containers are either legacy .xls or encrypted / rights-managed OOXML, which this engine never decrypts.",
+      "references": [
+        "OWASP File Upload Cheat Sheet",
+        "MS-OFFCRYPTO: Office Document Cryptography Structure"
+      ],
+      "remedy": "Provide an unencrypted .xlsx/.xlsm. If encrypted, supply an authorised decrypted copy.",
+      "remedy_risk": "",
+      "reproduce_template": "xxd -l 16 {file}",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Container is a supported OOXML (ZIP) package",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "intake",
+      "confidence": "HIGH",
+      "detection": "Lower-cased file extension compared with the profile allow-list and the sniffed container.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-INT-003",
+      "implemented": true,
+      "layer": "A",
+      "needs": [],
+      "rationale": "Extensions select the application's trust behaviour; a mismatch can hide macros or legacy formats.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Save the workbook in an allowed format with the matching extension.",
+      "remedy_risk": "",
+      "reproduce_template": "file {file}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "File extension is allowed by the profile and consistent with the container",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "xml",
+      "confidence": "HIGH",
+      "detection": "Streaming expat parse of every .xml/.rels part, then a defusedxml tree build.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-XML-001",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "xml"
+      ],
+      "rationale": "A malformed part makes Excel refuse the file or 'repair' it by discarding content.",
+      "references": [
+        "W3C XML 1.0 (Fifth Edition)",
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application; never patch XML by hand without a diff.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | head -c 2000",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "XML parts are well-formed",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "xml",
+      "confidence": "HIGH",
+      "detection": "expat DOCTYPE/ENTITY handlers abort the parse at the declaration; nothing is expanded or fetched.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-XML-002",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "xml"
+      ],
+      "rationale": "OOXML never needs a DTD. DOCTYPE and ENTITY declarations enable external entity (XXE) reads and billion-laughs expansion in vulnerable consumers.",
+      "references": [
+        "OWASP File Upload Cheat Sheet",
+        "OWASP XML External Entity Prevention Cheat Sheet"
+      ],
+      "remedy": "Reject the file.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | head -c 2000",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "No DTD or entity declarations (XXE / entity expansion)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "xml",
+      "confidence": "HIGH",
+      "detection": "Element depth counted during the streaming parse against limits.max_xml_depth.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-XML-003",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "xml"
+      ],
+      "rationale": "Pathologically deep nesting exhausts recursive consumers (stack exhaustion).",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Reject the file.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | head -c 2000",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "XML nesting depth within limit",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "xml",
+      "confidence": "HIGH",
+      "detection": "Byte-order mark, else the encoding pseudo-attribute of the XML declaration.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-XML-004",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "xml"
+      ],
+      "rationale": "OPC requires XML parts to use UTF-8 or UTF-16.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | head -c 2000",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "XML parts are encoded as UTF-8 or UTF-16",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "xml",
+      "confidence": "HIGH",
+      "detection": "Elements in the XInclude namespace during the streaming parse.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-XML-005",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "xml"
+      ],
+      "rationale": "XInclude can pull external content into a document in consumers that process it; OOXML does not use it.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Reject the file.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | head -c 2000",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "No XInclude elements",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Independent parse of the end-of-central-directory record (and ZIP64 records) and every central directory record, with bounds checks.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-001",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip_parse"
+      ],
+      "rationale": "Truncated or inconsistent archives are read differently by different tools; Excel may refuse or 'repair' them, silently discarding content.",
+      "references": [
+        "PKWARE APPNOTE.TXT (.ZIP File Format Specification)",
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save the workbook from the authoring application; do not hand-repack the archive.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "ZIP end record and central directory are readable and consistent",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Byte length of each central directory file name versus limits.max_name_bytes.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-002",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "Oversized entry names are used to exhaust parsers and to hide content in listings.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Entry names are within the configured length limit",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Exact byte comparison of central directory names.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-003",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "With duplicate names, different readers pick different copies: a reviewer and Excel can see different content in the same file.",
+      "references": [
+        "PKWARE APPNOTE.TXT (.ZIP File Format Specification)",
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "No duplicate entry names",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Group distinct names by NFC-normalised, case-folded form.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-004",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "OPC part names are compared case-insensitively; names that differ only by case or Unicode normalisation are the same part to a conforming consumer.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Remove or rename the colliding part after confirming which copy is authoritative.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "No case-insensitive or Unicode-normalisation name collisions",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Each entry name is checked for: absolute path, drive letter, '..' segment, backslash, NUL or control character.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-005",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "Absolute paths, '..' segments, drive letters and backslashes can write outside an extraction directory in naive tools (zip-slip).",
+      "references": [
+        "OWASP File Upload Cheat Sheet",
+        "PKWARE APPNOTE.TXT (.ZIP File Format Specification)"
+      ],
+      "remedy": "Reject the file; re-export cleanly.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "No unsafe entry paths (zip-slip)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Unix mode bits (S_IFLNK) in the external attributes of entries made on Unix.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-006",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "Symlink entries can redirect extraction to arbitrary filesystem locations; OOXML never needs them.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Reject the file.",
+      "remedy_risk": "",
+      "reproduce_template": "zipinfo {file}",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "No symbolic-link entries",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "General-purpose flag bit 0 in the central directory.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-007",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "OPC packages must not use ZIP encryption; encrypted entries cannot be inspected.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)",
+        "PKWARE APPNOTE.TXT (.ZIP File Format Specification)"
+      ],
+      "remedy": "Remove ZIP encryption.",
+      "remedy_risk": "",
+      "reproduce_template": "zipinfo -v {file}",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "No ZIP-level encrypted entries",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Compression method field of each central directory record.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-008",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "OPC permits only the stored (0) and deflate (8) methods; anything else is unreadable to Office.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save the workbook.",
+      "remedy_risk": "",
+      "reproduce_template": "zipinfo -v {file}",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Only stored or deflate compression is used",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "For each central record: local header signature at the referenced offset, identical name, method and flags; CRC and sizes too when no data descriptor is used.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-009",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "Streaming readers use local headers, Office uses the central directory. Disagreement means two tools can extract different files from the same archive.",
+      "references": [
+        "PKWARE APPNOTE.TXT (.ZIP File Format Specification)"
+      ],
+      "remedy": "Reject; re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Local headers agree with the central directory",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Byte ranges [local header, end of data] of all entries sorted by offset must not intersect.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-010",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "Overlapping entries are the basis of non-recursive ZIP bombs and of hiding one part inside another.",
+      "references": [
+        "PKWARE APPNOTE.TXT (.ZIP File Format Specification)",
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Reject the file.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "No overlapping entries",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Prepended bytes from the central-directory offset shift; trailing bytes after the end record; gaps between consecutive entries larger than a data descriptor (24 bytes); local-header signatures in gaps; multiple end-record signatures.",
+      "false_positives": "Some signing tools append data; such files are reported, never silently accepted.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-011",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "zip"
+      ],
+      "rationale": "Bytes before the first entry, between entries, or after the end record let one file be valid as two formats (polyglot) or carry content no listing shows.",
+      "references": [
+        "PKWARE APPNOTE.TXT (.ZIP File Format Specification)",
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Reject or re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "xxd {file} | head",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "No data outside the ZIP structure (polyglot / hidden content)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Streaming inflate of every entry with per-entry, cumulative and ratio caps on actual output (defaults 4 GiB per entry, 16 GiB in total, 500:1 above 10 MiB). Large parts are streamed, not held, so the caps bound work rather than memory and an honest large workbook stays well inside them.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-012",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "inflated"
+      ],
+      "rationale": "Declared sizes can lie. Limits are enforced on bytes actually produced while inflating.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Reject the file, or for a trusted, explained workbook raise the profile limits max_entry_uncompressed, max_total_uncompressed, max_ratio or ratio_floor_bytes in a custom profile.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Decompressed sizes and ratios stay within limits (ZIP bomb guard)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "CRC-32 and byte count of the inflated stream compared with the central directory.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-013",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "inflated"
+      ],
+      "rationale": "A CRC or size mismatch means corruption or tampering after the archive was written.",
+      "references": [
+        "PKWARE APPNOTE.TXT (.ZIP File Format Specification)"
+      ],
+      "remedy": "Obtain an uncorrupted copy; do not repair by repacking.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -m zipfile -t {file}",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Every entry decompresses with matching CRC-32 and size",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "container",
+      "confidence": "HIGH",
+      "detection": "Magic bytes at the start of every inflated entry (PK.., D0CF11E0).",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "A-ZIP-014",
+      "implemented": true,
+      "layer": "A",
+      "needs": [
+        "inflated"
+      ],
+      "rationale": "Embedded ZIP or OLE/CFB payloads can carry their own macros, links or malware.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Inspect embedded objects separately, or remove them in the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Nested containers are identified (not recursively inspected in this build)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "calculation",
+      "confidence": "MEDIUM",
+      "detection": "If the calcChain part exists, every <c> element's effective i (sheet id, inherited from the previous element when omitted) must be a sheetId in the workbook.",
+      "false_positives": "NEGATIVE CONTROL: a missing calcChain.xml must never be reported as a defect.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-CALC-001",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc",
+        "workbook"
+      ],
+      "rationale": "calcChain.xml is OPTIONAL: its absence is legal, is not corruption and is not evidence of how the file was authored (Excel rebuilds the chain at load). A chain that names non-existent sheets is stale and can trigger Excel's repair prompt.",
+      "references": [
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-the-calculation-chain",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Let Excel rebuild the chain (remove calcChain.xml and its relationship in a reviewed re-save).",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/calcChain.xml | head -c 2000",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "calcChain.xml, if present, refers only to existing sheets",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "detection": "Presence of the ZIP item, well-formed parse, root element {OPC content-types namespace}Types.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-OPC-001",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Without a valid content-types stream no part has a defined type; Excel refuses or repairs.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} '[Content_Types].xml'",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "[Content_Types].xml is present, parseable and in the OPC namespace",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "detection": "Defaults unique per extension (case-insensitive), Overrides unique per part name, required attributes present, Override part names start with '/', and each Override names an existing part.",
+      "false_positives": "Overrides for absent parts are tolerated by Excel; reported as WARN, not FAIL.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-OPC-002",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Duplicate or incomplete declarations are ambiguous; overrides for absent parts indicate a package assembled or edited outside the authoring application.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} '[Content_Types].xml'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Content-type declarations are unique, complete and refer to existing parts",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "detection": "Each ZIP item (except [Content_Types].xml) must match an Override or a Default extension.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-OPC-003",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "A part without a content type is not a valid OPC part; Excel shows a repair prompt.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} '[Content_Types].xml'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Every part has a content type",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "detection": "Segment checks derived from the OPC part-name rules.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-OPC-004",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Invalid part names (empty segments, trailing dots, encoded separators) are rejected or remapped inconsistently by consumers.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Part names follow the OPC part-name grammar",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "package",
+      "confidence": "MEDIUM",
+      "detection": "Breadth-first walk of internal relationships from _rels/.rels; parts never reached are listed.",
+      "false_positives": "Some third-party tools leave harmless leftovers (e.g. unreferenced thumbnails).",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-PKG-001",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Parts no relationship chain reaches are invisible to Excel but still travel with the file; they can carry stale or hidden data.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Inspect orphaned parts; remove them in a reviewed re-save if they are not needed.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -l {file} '*.rels' && unzip -p {file} '_rels/.rels' 'xl/_rels/workbook.xml.rels'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "No orphaned parts (unreachable from the package root)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "detection": "Declared content type of the main workbook part compared with the content type implied by the extension.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-PKG-002",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "A macro-enabled workbook renamed to .xlsx (or vice versa) misleads users and gatekeepers; Excel refuses to open such files.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Save with the extension that matches the workbook type.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} '[Content_Types].xml'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Workbook content type matches the file extension",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "detection": "Root element namespace of the workbook part and of every worksheet/chartsheet part.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-PKG-003",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "A wrong root namespace makes the part unreadable; mixing Strict and Transitional namespaces in one package is not a valid conformance class.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml | head -c 600",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "SpreadsheetML parts use the correct root namespace consistently",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "package",
+      "confidence": "HIGH",
+      "detection": "For each parsed part root, each token of mc:Ignorable must be declared on the root element.",
+      "false_positives": "Prefixes declared on an ancestor are impossible for a root element, so none expected.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-PKG-004",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "xml"
+      ],
+      "rationale": "Markup Compatibility requires every prefix listed in mc:Ignorable to be a declared namespace; otherwise conforming consumers must treat the part as an error.",
+      "references": [
+        "ECMA-376 Part 3: Markup Compatibility and Extensibility (ISO/IEC 29500-3)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | head -c 800",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "mc:Ignorable prefixes are declared",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "detection": "Parse _rels/.rels; exactly one internal officeDocument relationship whose target exists.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-REL-001",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Excel locates the workbook only through the officeDocument relationship in _rels/.rels.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -l {file} '*.rels' && unzip -p {file} '_rels/.rels' 'xl/_rels/workbook.xml.rels'",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Package root relationships identify exactly one main workbook part",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "detection": "Each .rels part: root {OPC relationships namespace}Relationships; each Relationship has Id, Type and Target; Ids unique within the part and valid xsd:ID; TargetMode is Internal or External.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-REL-002",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Duplicate or missing relationship Ids make references ambiguous; Excel repairs such files.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -l {file} '*.rels' && unzip -p {file} '_rels/.rels' 'xl/_rels/workbook.xml.rels'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Relationship parts are well-formed (namespace, attributes, unique valid Ids)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "detection": "Each internal Target resolved against its source part (RFC 3986 relative reference, percent-decoded) must name an existing part inside the package.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-REL-003",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "A dangling relationship points to content that does not exist; Excel repairs or refuses.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -l {file} '*.rels' && unzip -p {file} '_rels/.rels' 'xl/_rels/workbook.xml.rels'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Internal relationship targets resolve to existing parts",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "detection": "For relationship types in the engine's table, the target's declared content type must be in the allowed set. Relationship types outside the table are listed as not checked.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-REL-004",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "A worksheet relationship pointing at a styles part (for example) breaks loading.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -l {file} '*.rels' && unzip -p {file} '_rels/.rels' 'xl/_rels/workbook.xml.rels'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Relationship targets have the content type their relationship type requires",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "detection": "Source part derived from the .rels path (dir/_rels/name.rels -> dir/name) must exist.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-REL-005",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "A .rels part whose source part is missing is a leftover from incomplete editing.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Remove the orphan relationships part after confirming it is unused.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "Relationship parts belong to existing source parts",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "relationships",
+      "confidence": "HIGH",
+      "detection": "Resolved internal targets compared with '[Content_Types].xml' and '*.rels'.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-REL-006",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "OPC forbids relationships to the content-types stream or to relationship parts.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -l {file} '*.rels' && unzip -p {file} '_rels/.rels' 'xl/_rels/workbook.xml.rels'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "No relationship targets [Content_Types].xml or a relationships part",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Planned stage 6 (.NET OpenXmlValidator bridge).",
+      "ground_truth": "",
+      "id": "B-SCH-001",
+      "implemented": false,
+      "layer": "B",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Schema validation of every part against ECMA-376 (Open XML SDK OpenXmlValidator or XSD)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "workbook",
+      "confidence": "HIGH",
+      "detection": "Match every sheet's r:id against the workbook part's relationships.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-WB-001",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "workbook",
+        "opc"
+      ],
+      "rationale": "Each <sheet r:id> must reference a worksheet/chartsheet/dialogsheet/macrosheet relationship whose target exists, or the sheet cannot load.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml xl/_rels/workbook.xml.rels",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Workbook sheet entries resolve to sheet parts",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "workbook",
+      "confidence": "HIGH",
+      "detection": "Each sheet name attribute in the workbook part.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-WB-002",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "workbook"
+      ],
+      "rationale": "Excel requires sheet names of 1-31 characters, without []:*?/\\, not beginning or ending with an apostrophe, and unique ignoring case.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)",
+        "Microsoft Excel specifications and limits"
+      ],
+      "remedy": "Rename the sheet in Excel.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Sheet names are valid and unique",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "workbook",
+      "confidence": "HIGH",
+      "detection": "sheetId attribute of every sheet element.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-WB-003",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "workbook"
+      ],
+      "rationale": "Duplicate or invalid sheetId values break calcChain and defined-name scoping.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Re-save from the authoring application.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "sheetId values are unique positive integers",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "user_experience",
+      "category": "workbook",
+      "confidence": "MEDIUM",
+      "detection": "state attribute of every sheet element (absent means visible).",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "B-WB-004",
+      "implemented": true,
+      "layer": "B",
+      "needs": [
+        "workbook"
+      ],
+      "rationale": "A workbook whose sheets are all hidden or veryHidden is unusable without repair or VBA.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Unhide at least one sheet in Excel.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "At least one sheet is visible",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "calculation",
+      "confidence": "HIGH",
+      "detection": "calcPr attributes in the workbook part: fullPrecision, calcMode, iterate, iterateCount, iterateDelta.",
+      "false_positives": "Iterative calculation is legitimate for documented interest/cash-sweep circularities; it is reported as WARN, never FAIL.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "C-CALC-001",
+      "implemented": true,
+      "layer": "C",
+      "needs": [
+        "workbook"
+      ],
+      "rationale": "'Set precision as displayed' permanently rounds stored values at the next recalculation; manual calculation mode lets saved results go stale; iterative calculation hides circular references unless convergence is documented.",
+      "references": [
+        "Microsoft Support: Change formula recalculation, iteration, or precision in Excel",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "File > Options > Formulas: automatic calculation, full precision; document any intended iteration.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml | grep -o '<calcPr[^>]*>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Calculation settings do not silently alter or freeze results",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "user_experience",
+      "category": "hidden-content",
+      "confidence": "HIGH",
+      "detection": "Sheet state='veryHidden'; definedName hidden='1' excluding Excel's built-in prefixes (_xlnm., _xlfn., _xlpm., _xll., _xlws.). Ordinary hidden sheets are listed but not flagged.",
+      "false_positives": "Add-ins (e.g. Solver) create hidden names legitimately; review the listed names.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "C-HID-001",
+      "implemented": true,
+      "layer": "C",
+      "needs": [
+        "workbook"
+      ],
+      "rationale": "'veryHidden' sheets and hidden names cannot be revealed from Excel's normal interface, so a reviewer may never see the logic or data they contain.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)",
+        "Microsoft Support: Remove hidden data and personal information by inspecting documents, presentations, or workbooks"
+      ],
+      "remedy": "Unhide (VBA editor or a reviewed re-save) or document why the content is hidden.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml | grep -oE 'state=\"veryHidden\"|<definedName[^>]*hidden=\"1\"[^>]*>'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "Very hidden sheets and hidden user-defined names",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "inventory",
+      "confidence": "HIGH",
+      "detection": "Streaming scan of every worksheet part reachable from the workbook (cells, formulas, cached values, types, errors, merges, validations, conditional formats), plus shared strings, comments, document properties and feature parts.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "C-INV-001",
+      "implemented": true,
+      "layer": "C",
+      "needs": [
+        "inventory"
+      ],
+      "rationale": "Every later check depends on a complete inventory; a sheet that could not be scanned is a gap that must be visible.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "If a sheet could not be scanned, see the related A-/B- rules for the cause.",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --json | jq .inventory",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Workbook inventory completed for every worksheet",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "names",
+      "confidence": "HIGH",
+      "detection": "Every definedName in xl/workbook.xml is checked: its text is an error value or contains #REF!, or the formula graph cannot resolve it (missing sheet, undefined name, missing table). Names that a formula reaches, directly or through other names, are left to D-REF-001 (FAIL there); the unused ones are reported here.",
+      "false_positives": "Names Excel writes for newer functions when an older version saves the file (_xlfn.SUMIFS = #NAME?) are harmless to recalculation but still read as broken.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "C-NAME-001",
+      "implemented": true,
+      "layer": "C",
+      "needs": [
+        "workbook",
+        "formulas"
+      ],
+      "rationale": "A defined name that refers to #REF!, #NAME? or another error, to a missing sheet or to an undefined name is broken; hidden ones are invisible in Name Manager's default view yet show in any review tool. One that no formula uses is clutter that a reviewer still counts.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Delete the unused broken names (`eae fix` does this): Formulas > Name Manager, filter 'Names with Errors'.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml | grep -o '<definedName[^<]*</definedName>'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "No broken defined names are left unused",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "inventory",
+      "confidence": "LOW",
+      "detection": "Per sheet: share of formulas among numeric cells, text cells, and cross-sheet references in and out; compared with the sheet name. Confidence is HIGH when structure and name agree, LOW when they disagree. Roles declared in the profile (sheet_roles) override discovery.",
+      "false_positives": "This is a classification, not a finding; it never fails.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "C-ROLE-001",
+      "implemented": true,
+      "layer": "C",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "Financial checks need to know which sheets are inputs, calculations and outputs; mixed sheets (typed inputs among formulas) are a common source of error.",
+      "references": [
+        "FAST Standard (Flexible, Appropriate, Structured, Transparent) for financial modelling"
+      ],
+      "remedy": "Declare roles in the profile when discovery is LOW confidence.",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --json | jq .inventory.sheet_roles",
+      "reviewer_effort": "",
+      "severity": "INFO",
+      "title": "Sheet roles discovered",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "caches",
+      "confidence": "HIGH",
+      "detection": "Cells with an <f> element and no non-empty <v> element.",
+      "false_positives": "Files written by libraries (openpyxl, XlsxWriter) legitimately omit caches.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-CACHE-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "inventory"
+      ],
+      "rationale": "A formula without a cached value has no result until a spreadsheet engine recalculates it, so viewers, previews and graders that do not recalculate see blanks. This is NOT evidence of how or by whom the file was made.",
+      "references": [
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-the-calculation-chain",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Open in Excel, recalculate (Ctrl+Alt+F9) and save.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | grep -o '<c r=\"<cell>\"[^/]*</c>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Formula cells carry cached results",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "formula-graph",
+      "confidence": "HIGH",
+      "detection": "Sparse dependency graph over formula cells, defined names and distinct ranges (ranges point only at the formula cells inside them); strongly connected components by iterative Tarjan. Shared formulas are expanded per cell. Arguments that only read an address (ROW, COLUMN, ROWS, COLUMNS, ISREF, AREAS, SHEET, SHEETS, OFFSET's base) are kept separate: a loop that exists only through them is REVIEW_REQUIRED. A cell whose references are computed (INDIRECT, OFFSET with non-literal arguments, ranges built from functions, data tables, unparsed formulas) and that other formulas depend on makes the result INCONCLUSIVE, because a hidden loop cannot be excluded.",
+      "false_positives": "Deliberate circularity (interest on average cash balance) with iterative calculation enabled is reported as REVIEW_REQUIRED, not FAIL.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-CYC-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "workbook"
+      ],
+      "rationale": "A circular reference has no well-defined result unless iterative calculation is deliberately enabled and converges; with iteration off Excel returns 0 or the last value and warns on open.",
+      "references": [
+        "Microsoft Support: Remove or allow a circular reference in Excel",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Break the loop (move the feedback into an explicit input or a copy-paste-values step), or enable iterative calculation deliberately and document convergence.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "No circular references",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "errors",
+      "confidence": "MEDIUM",
+      "detection": "Cells with t=\"e\" in every worksheet, split into formula results and typed error constants, and formula results stored as text (t=\"str\") that spell an error code (#NAME?, #REF!, ...; written that way by some non-Excel applications). Values are as cached in the file; they are not recalculated (see E-REC-001).",
+      "false_positives": "#N/A is used deliberately for chart gaps and lookups with no match; #N/A alone is a WARN. Stale caches can show errors that a recalculation would clear (or hide errors it would produce).",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-ERR-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "inventory"
+      ],
+      "rationale": "Cells whose saved value is #REF!, #DIV/0!, #VALUE!, #NAME? etc. are broken results that propagate into totals and outputs.",
+      "references": [
+        "Microsoft Support: How to correct a #REF!, #DIV/0!, #N/A ... error",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Fix the formula or its inputs; avoid masking with IFERROR unless the fallback is intended.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | grep -o '<c r=\"<cell>\"[^/]*</c>'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "No stored formula error values",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "functions",
+      "confidence": "MEDIUM",
+      "detection": "Function names (without _xlfn./_xlws. storage prefixes) are compared with this engine's catalogue of Excel worksheet functions and with the workbook's defined names (LAMBDA functions).",
+      "false_positives": "The catalogue can lag behind new Excel releases, so unknown names are REVIEW_REQUIRED, not FAIL.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-FN-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "A function Excel does not know evaluates to #NAME?; add-in (_xll.) and external user functions only work where that add-in or workbook is installed.",
+      "references": [
+        "Microsoft Support: How to correct a #NAME? error"
+      ],
+      "remedy": "Replace the function, or document the add-in the workbook requires.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Functions are known Excel worksheet functions",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "functions",
+      "confidence": "MEDIUM",
+      "detection": "Function tokens whose canonical name is in the post-2007 list but were written without the _xlfn. prefix (including worksheet-function forms such as _xlws.FILTER, which Excel stores as _xlfn._xlws.FILTER).",
+      "false_positives": "Other spreadsheet applications may accept the bare name; Excel is the reference here.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-FN-002",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "Functions added after Excel 2007 (XLOOKUP, IFS, TEXTJOIN, FILTER, STDEV.S ...) are stored as _xlfn.NAME. A file that stores the bare name (typical of generated workbooks) shows #NAME? in Excel until each formula is re-entered.",
+      "references": [
+        "openpyxl documentation: Simple usage > Using formulae (_xlfn. prefix for newer functions)",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Write the function as _xlfn.NAME in the file (the user still sees NAME), or have Excel re-save it.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Newer functions are stored with the _xlfn. prefix",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "formula-graph",
+      "confidence": "HIGH",
+      "detection": "Each distinct formula text (shared-formula children use their master's text) and each defined name is tokenized and parsed with the stored-formula grammar of ECMA-376 Part 1 §18.17. The tokenizer's reference and function extraction is cross-checked in the test suite against openpyxl's independent tokenizer on every formula of the real-file corpus.",
+      "false_positives": "A failure here is usually a parser limitation, not a workbook defect; it is reported as INCONCLUSIVE, never FAIL.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-FRM-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "Static checks (cycles, broken references, function checks) only cover formulas the engine could parse; anything it could not read must be visible as a gap.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Inspect the listed formulas; if Excel accepts them, report the formula so the parser can be extended.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Every formula and defined name was parsed",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "patterns",
+      "confidence": "LOW",
+      "detection": "Numeric literals that are operands of + - * / ^ (function arguments such as ROUND(x,2) are not counted; 0 and 1, squaring (^2) and percentage scaling by 100 are exempt; unit and calendar conversions used to multiply or divide (8760 hours, 365 days, 12 months, 1000, 1000000 ...) are counted separately and not flagged), and formulas that are only a typed value (=5, =2/3). Findings are grouped by pattern: copies of one formula that differ only in a typed number (an exponent typed 3, 4, 5 ... down a column) are one finding with every value listed.",
+      "false_positives": "Physical constants and other conversions not in the unit list; review the list. The unit list is shown in the result.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-HC-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "Numbers typed into formulas (=B5*1.17) are invisible assumptions: they are not labelled, not sourced and are missed when inputs change.",
+      "references": [
+        "FAST Standard (Flexible, Appropriate, Structured, Transparent) for financial modelling"
+      ],
+      "remedy": "Move the number into a labelled input cell and reference it; for a number that changes from row to row, reference the column that holds it (a period counter, a year).",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "Hard-coded numbers in formulas",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "user_experience",
+      "category": "layout",
+      "confidence": "HIGH",
+      "detection": "A row whose leftmost label equals the label one or two rows above (same column, ignoring case) and whose every cell copies the cell above (=C4 under C4) or shows the same value.",
+      "false_positives": "Deliberate helper rows; relabelling them still helps the reader.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-HDR-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "Two adjacent rows with the same label, one a copy of the other, leave the reader guessing which one the model uses and invite edits to the wrong one.",
+      "references": [
+        "FAST Standard 02c, sections on timelines, labels and error checks"
+      ],
+      "remedy": "Delete the copy and point its readers at the original, or relabel it to say why it exists. `eae fix` relabels it as a copy of the original row (relabel-duplicate-rows); results do not change.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "No duplicate header rows",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "inputs",
+      "confidence": "MEDIUM",
+      "detection": "The first typed number in a row with a text label to its left, no formula before it, at most one other typed number in the row (a typed copy) and not inside a column of typed data, on sheets whose name says input/assumption/driver/parameter/scenario or where other such inputs are read. Source, ledger, history, register and benchmark sheets hold documentation, not drivers, and are skipped. An input is used when any formula or defined name reads it, directly or inside a range. Address-only arguments (ROW(A1)) do not count as use.",
+      "false_positives": "Inputs read only through INDIRECT/OFFSET text that cannot be resolved statically (the result is then REVIEW_REQUIRED), notes typed as numbers, and inputs kept for documentation.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-INP-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A labelled input that no formula reads looks like a model driver, but changing it changes nothing. A reviewer reads it as a dead input, often with a typed copy used in its place.",
+      "references": [
+        "FAST Standard 02c, sections on inputs and on links",
+        "ICAEW Financial Modelling Code (2nd edition), sections on inputs and on sensitivities"
+      ],
+      "remedy": "Link the model to the input, or delete it (and its label). If a typed copy is used instead, replace the copy with a link to the input (see D-INP-002).",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Every labelled input is used by the model",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "inputs",
+      "confidence": "MEDIUM",
+      "detection": "A numeric constant that formulas read, outside input sheets, whose value equals exactly one labelled input that is on an input sheet or is itself unread (D-INP-001). Only values unlikely to match by coincidence count: non-integers with two or more significant digits, integers with three or more (years excluded).",
+      "false_positives": "Two inputs that are genuinely independent but happen to hold the same value today.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-INP-002",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A calculation that uses a typed copy of an input stops following the input: change the input and the model silently keeps the old value.",
+      "references": [
+        "FAST Standard 02c, sections on inputs and on links",
+        "ICAEW Financial Modelling Code (2nd edition), sections on inputs and on sensitivities"
+      ],
+      "remedy": "Replace the copy with a link to the input (`eae fix` does this when the match is unique: the value stays the same, so no result changes).",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Inputs are linked, not typed again",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "inputs",
+      "confidence": "HIGH",
+      "detection": "A non-zero typed number that starts a row of formulas (outside input, source and data sheets) and equals, to 1e-9, what the next cell's formula gives when copied into it, evaluated with the workbook's stored values. Only exact reproductions are reported: typed actuals and timeline starts differ from the copied formula and are not.",
+      "false_positives": "A deliberate hard-coded override that happens to equal the formula today.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-INP-003",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A number typed where the row calculates (the first period of a row of formulas) stops following its inputs; if they change, this period silently keeps the old figure.",
+      "references": [
+        "FAST Standard 02c, sections on inputs and on links",
+        "ICAEW Financial Modelling Code (2nd edition), sections on inputs and on sensitivities"
+      ],
+      "remedy": "Replace the typed number with the row's formula (`eae fix` does this: the value stays the same).",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "No calculated values typed by hand",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "inputs",
+      "confidence": "HIGH",
+      "detection": "A labelled input on an input sheet, typed with at least 7 significant digits, that equals (to half a unit in its last digit) a / b, a / b x 100, a / b x 365 or a / b x 360 for two typed numbers in one column of a source, ledger or history sheet.",
+      "false_positives": "A deliberately frozen historical ratio; label it as such.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-INP-004",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A margin or day count typed to many digits was computed from the source figures and pasted: when a source figure is corrected the assumption silently keeps the old value.",
+      "references": [
+        "FAST Standard 02c, sections on inputs, error checks and calculations",
+        "ICAEW Financial Modelling Code (2nd edition), sections on inputs, checks and calculations"
+      ],
+      "remedy": "Replace the typed value with the formula the evidence names (for example =Ledger!E11/Ledger!E7*365).",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "Ratios of source figures are formulas, not typed numbers",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "patterns",
+      "confidence": "LOW",
+      "detection": "Formulas are compared in R1C1 form (references relative to the cell). A cell is flagged when both neighbours in a column (or row) share one R1C1 formula and the cell's differs. 'Same structure' means only the references differ (the most suspicious case). A cell that starts a repeated block (it and the next cell repeat the cells k rows or columns before, which also start a block: scenario or case blocks stacked down a sheet) is a layout, not a break, and is counted, not flagged. So is a cell that differs from the cells above and below but matches the cell beside it in its own row (or column): a separate line item, such as a row of periods.",
+      "false_positives": "Deliberate one-off adjustments. Total rows/columns (SUM, SUBTOTAL ... over the range that ends at the preceding neighbour) are recognised and not flagged.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-PAT-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "A formula that differs from identical formulas directly above and below it (or left and right) is the classic sign of an overwritten or mis-copied cell.",
+      "references": [
+        "Microsoft Support: Detect errors in formulas (error checking rule 'Formulas inconsistent with other formulas in the region')",
+        "FAST Standard (Flexible, Appropriate, Structured, Transparent) for financial modelling"
+      ],
+      "remedy": "Re-copy the formula from its neighbour, or document why this cell is different.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Copied formulas are consistent with their neighbours",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "patterns",
+      "confidence": "MEDIUM",
+      "detection": "Numeric constant cells whose two neighbours in a column (or row) carry the same R1C1 formula.",
+      "false_positives": "Deliberate, documented overrides.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-PAT-002",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "A constant sitting between identical formulas is usually a formula overwritten with a typed value; it stops updating when inputs change.",
+      "references": [
+        "Microsoft Support: Detect errors in formulas (error checking rule 'Formulas inconsistent with other formulas in the region')",
+        "FAST Standard (Flexible, Appropriate, Structured, Transparent) for financial modelling"
+      ],
+      "remedy": "Restore the formula, or move the override to a clearly marked input cell.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "No typed numbers inside runs of copied formulas",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "formula-graph",
+      "confidence": "HIGH",
+      "detection": "Every reference in every formula (shared formulas expanded) and every defined name is resolved against the workbook's sheets, defined names (with sheet scope) and table definitions. A broken defined name counts here when a formula uses it; broken names nothing uses are C-NAME-001.",
+      "false_positives": "References to external workbooks ([1]Sheet!A1) are not resolved here; see I-EXT-001.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-REF-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "#REF! fragments, references to sheets that do not exist, undefined names and structured references to missing tables or columns all evaluate to errors, sometimes hidden by IFERROR.",
+      "references": [
+        "Microsoft Support: How to correct a #REF! error",
+        "Microsoft Support: How to correct a #NAME? error",
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)"
+      ],
+      "remedy": "Repoint or delete the broken reference; delete unused broken names (Formulas > Name Manager).",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Formula references resolve inside the workbook",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "sensitivities",
+      "confidence": "MEDIUM",
+      "detection": "A run of five or more typed numbers with one equal step heading a block of formulas (a sensitivity grid; whole-number runs with step 1 are timelines and are skipped). Flagged when its centre equals exactly one labelled input the model reads: the axis shows the base case today but will not follow it. Axes centred on no input value (relative shocks) are counted only.",
+      "false_positives": "Axes that are meant to be fixed (a standard grid independent of the base case).",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-SENS-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A sensitivity table whose axis values are typed stays centred on the old base case when the input changes: the 'base' column no longer shows the base.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), sections on inputs and on sensitivities"
+      ],
+      "remedy": "Link the centre to the base input (`eae fix` does this when the value is equal and the match unique), then write the other axis values as the centre plus or minus the step.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "Sensitivity axes are tied to the base inputs",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "inputs",
+      "confidence": "MEDIUM",
+      "detection": "On a sheet named or headed like a simulation (simulation, Monte Carlo, trials, draws ...), a block of at least 500 rows of typed numbers with formulas in the same rows.",
+      "false_positives": "A documented draw table imported from another tool; label its source and seed.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-SIM-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "Draws pasted as values cannot be regenerated, re-seeded or checked against the assumptions they claim to sample; when a shock or a floor changes, the pasted draws keep the old one.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), sections on inputs, checks and calculations"
+      ],
+      "remedy": "Generate the draws by formula from the base inputs and shock sizes (RAND with a fixed seed is not reproducible; a low-discrepancy sequence such as Halton, built with MOD and INT, is), or link them to a documented draw table and state its source.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Simulation draws are generated, not pasted",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "functions",
+      "confidence": "HIGH",
+      "detection": "Function calls in formula cells (shared formulas counted per cell).",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-VOL-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "NOW, TODAY, RAND, OFFSET, INDIRECT, INFO and CELL recalculate on every change: saved results cannot be reproduced from the inputs alone, and large models slow down.",
+      "references": [
+        "Microsoft Learn: Excel recalculation (volatile functions)"
+      ],
+      "remedy": "Replace OFFSET/INDIRECT with INDEX; put the valuation date in an input cell instead of TODAY().",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "Volatile functions",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "timeline",
+      "confidence": "MEDIUM",
+      "detection": "A labelled input holding a year (1900-2100, label mentioning year, start, acquisition, closing ...) and rows of three or more typed year labels in adjacent columns one year apart (text such as 2026E or FY2027, or typed numbers). Each such row is reported. When a period counter (1, 2, 3 ...) sits near the labels, the formula that reproduces them from the input is given. Labels whose period 1 is the closing/acquisition year itself, or that start more than a year from the input, are a question of intent and make the result REVIEW_REQUIRED.",
+      "false_positives": "Historical columns typed as actuals (2023A ...) are reported too when a start-year input exists; link them as well, or ignore them if they are deliberate.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "D-YEAR-001",
+      "implemented": true,
+      "layer": "D",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A model that declares a start year but types its period headers ('2026E', '2027E' ...) keeps the old years when the input changes, and the typed headers can disagree with the input today. A reviewer reads the input as dead and the headers as unsupported.",
+      "references": [
+        "FAST Standard 02c, sections on timelines, labels and error checks",
+        "ICAEW Financial Modelling Code (2nd edition), sections on structure, checks and scenarios"
+      ],
+      "remedy": "Write the first header row as a formula of the start-year input and the period counter (for example =(Inputs!$B$39+C$4-1)&\"E\") and link every other sheet's headers to it. `eae fix` does this when the formulas reproduce today's labels exactly (link-period-labels); whether period 1 is the closing year or the first year after it is for the modeller to decide.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Period headers follow the model's start-year input",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Planned stage 7 (optional Windows Excel Desktop agent). Never inferred from parser success.",
+      "ground_truth": "",
+      "id": "E-NAT-001",
+      "implemented": false,
+      "layer": "E",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Opens, recalculates and saves in Microsoft Excel without a repair prompt",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "numerical",
+      "category": "recalculation",
+      "confidence": "HIGH",
+      "detection": "Every formula cell with a stored value is evaluated by the engine's own evaluator with every other formula cell read at its stored value, and compared with the stored result (numbers within 1e-9 relative; when the application that saved the file rounded 80 % of stored results to N <= 12 significant digits, results with at most N digits are compared within 10^-(N-4) and counted separately). The evaluator implements a measured subset of Excel semantics and raises 'unsupported' for anything it cannot reproduce exactly (volatile functions, multi-cell arrays, 3-D and external references, unimplemented functions or TEXT formats, unsorted approximate lookups, ...). Its agreement with Excel is measured in the test suite against Excel-computed results in the real-file corpus.",
+      "false_positives": "A workbook saved with manual calculation or 'precision as displayed' can legitimately store values that differ from a full recalculation; the finding notes these settings when present.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "E-REC-001",
+      "implemented": true,
+      "layer": "E",
+      "needs": [
+        "formulas",
+        "workbook"
+      ],
+      "rationale": "Viewers, previews, importers and printed copies show the values stored in the file, not freshly calculated ones. A stored result that does not follow from its formula and stored inputs means the numbers a reader sees are stale or were edited by something other than Excel's calculation.",
+      "references": [
+        "ECMA-376 Part 1: SpreadsheetML (ISO/IEC 29500-1)",
+        "Microsoft Learn: Change formula recalculation, iteration, or precision in Excel"
+      ],
+      "remedy": "Open the workbook in Excel, recalculate fully (Ctrl+Alt+F9) with automatic calculation on, and save. If the stored values were typed over formula results by another tool, fix that tool.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'  (shows the formula, stored value and inputs)",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Stored formula results match an independent recalculation",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Manual today: save a copy in Excel, then run 'eae diff ORIGINAL RESAVED' (formulas, values, names, sheets, calc settings). Automated native save planned for stage 7.",
+      "ground_truth": "",
+      "id": "E-RTR-001",
+      "implemented": false,
+      "layer": "E",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Excel save round-trip preserves formulas, dates, names and styles (verify-excel-save)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "controls",
+      "confidence": "MEDIUM",
+      "detection": "For each check formula found by F-CTL-001's discovery, the stored result is read (and recomputed for confirmation). OK/Error text, TRUE/FALSE (with the comparison's direction) and zero differences decide the state. For IF(test, \"OK\", difference), a result other than the OK text came from the other branch and is an error. 'N/A' counts as not applicable only when the formula itself returns that text. A business-test outcome the formula itself returns (BREACH, CASH SHORTFALL, LOCK-UP ...) is a result of the case modelled: listed for confirmation (WARN), not counted as an integrity error. Anything else is 'unknown' and reported as such.",
+      "false_positives": "Polarity is inferred from the formula; an inverted check (TRUE = error) written as '=' is rare but would be misread. The formula is shown so this can be judged.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "F-CHK-001",
+      "implemented": true,
+      "layer": "F",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A model whose own balance or reconciliation checks show an error is internally inconsistent.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), section on checks and controls",
+        "FAST Standard 02c, section on error checks"
+      ],
+      "remedy": "Trace the failing check to the line items it compares and fix the model, not the check.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "The model's own checks report no errors",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "controls",
+      "confidence": "MEDIUM",
+      "detection": "Checks are formulas that compare two quantities and are labelled as checks or return OK/Error text. A check that compares a cell with itself, or two cells that are copies of the same cell, cannot fail. Otherwise each compared side is evaluated separately, recording every input cell (constant or blank) it reads, and faults are injected into in-memory copies: one input at a time is raised by 50 % (at least +1), and lowered by the same amount if raising it changed nothing, and the check is recomputed, inputs read by only one side first, then inputs read by both. A check that no injected fault can change is ineffective; when both sides read the same inputs it is reported as two computations of the same quantity. A check that currently reports an error has shown it can fail. A check that currently returns its own 'N/A' outcome (IF(debt=0,\"N/A\",...)) is not applicable in that period and is counted, not tested. Typed 'OK' statuses next to check formulas are reported as manual statuses. Before any fault is injected, a check whose two sides are the same sum of the same cells once every linear formula they read is written out (differing at most by a constant, such as a tolerance) is proved unable to fail by algebra. Faults are spread across a register (one per distinct value of a column), and a fault counts only if it changed a formula the check reads.",
+      "false_positives": "Check discovery uses labels and OK/Error strings; an unlabelled check is not found (so not assessed). The +50 % fault may be absorbed by deliberate caps or MIN/MAX logic; the evidence lists every fault so this can be judged.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "F-CTL-001",
+      "implemented": true,
+      "layer": "F",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A check that compares a value with itself, with a copy of itself, or with a tolerance wider than the amounts involved shows 'OK' whatever the model does. It gives false assurance.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), section on checks and controls",
+        "FAST Standard 02c, section on error checks"
+      ],
+      "remedy": "Compare independently derived quantities (e.g. assets vs liabilities + equity, a register total vs the statement line), use a tolerance in proportion to rounding, and compute every status.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'  (then change one listed input on a copy in Excel)",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "The model's checks can actually fail (control effectiveness)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "checks",
+      "confidence": "HIGH",
+      "detection": "On a checks sheet, the result columns are the columns where at least three rows hold a formula. Inside the span of those rows, a row with an ID and a description to their left but no formula and no number in any result column (or only a typed PASS / OK) is reported.",
+      "false_positives": "Section headings written as two text cells inside the table; give them one cell.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "F-CTL-002",
+      "implemented": true,
+      "layer": "F",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A check row that keeps its ID and description but computes nothing reads like coverage the model does not have; a summary that counts failures counts it as passed.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), sections on inputs, checks and calculations",
+        "FAST Standard 02c, sections on inputs, error checks and calculations"
+      ],
+      "remedy": "Write the check against an independent source (a filed figure, a separately built schedule, a closed-form recomputation), or delete the row and its ID so the table lists only real checks.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Every row of a checks table computes its check",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "finance",
+      "confidence": "MEDIUM",
+      "detection": "A formula on a row labelled free cash flow (FCF, UFCF) that reads a row labelled D&A / depreciation and a row labelled EBIT / NOPAT / operating income, where the D&A cell (or the cell it links to) is not among the precedents of the EBIT cell.",
+      "false_positives": "An EBIT forecast that deducts D&A through a separately built but equal schedule; tie them.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "F-DA-001",
+      "implemented": true,
+      "layer": "F",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "Free cash flow = EBIT x (1 - t) + D&A - capex - change in NWC holds only if the EBIT already deducts that D&A. When EBIT comes from a margin assumption and the D&A from a capex schedule, a rising D&A add-back raises cash flow with no matching fall in EBIT, and the valuation is overstated.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), sections on inputs, checks and calculations"
+      ],
+      "remedy": "Build EBIT as EBITDA minus the modelled D&A (EBITDA = margin EBIT plus the D&A embedded in the margin), or add back the D&A implied by the margin; then the add-back and the deduction are the same number.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "The D&A added back is the D&A the EBIT forecast deducts",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "statements",
+      "confidence": "MEDIUM",
+      "detection": "Line items are found where periods run across columns (years, FY labels or period-end dates in a header row) and a label sits to the left. The values a reader sees (constants and stored formula results) are then tested against: total assets = total liabilities + equity; closing cash = opening cash + net change; every opening balance = the previous period's closing balance; balance-sheet cash = cash-flow closing cash; retained earnings = previous + net income - dividends. Unit captions such as 'USD 000' are applied before comparing across blocks. Tolerance: 1e-6 relative.",
+      "false_positives": "Line items are typed by their labels; an unusual label is simply not tested and is listed. A deliberately different presentation (e.g. cash including restricted cash on one statement only) is reported and needs judgement.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "F-FIN-001",
+      "implemented": true,
+      "layer": "F",
+      "needs": [
+        "formulas",
+        "finance_checks",
+        "line_items"
+      ],
+      "rationale": "A balance sheet that does not balance, cash that does not roll forward, or an opening balance that differs from the previous closing balance means the statements are wrong, whatever the checks say.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), section on checks and controls",
+        "IAS 1 Presentation of Financial Statements; IAS 7 Statement of Cash Flows"
+      ],
+      "remedy": "Trace the unbalanced period to the line that breaks the identity (the evidence lists every cell on both sides) and correct the model.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Financial statements are internally consistent",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "scenarios",
+      "confidence": "MEDIUM",
+      "detection": "A scenario selector is a typed integer that formulas use as a CHOOSE/SWITCH index or compare with two or more integers. A sizing cell is a formula labelled purchase price, deal size, tranche or note amount, amount at closing, sources of funds and the like. A sizing cell that depends on the selector through formulas is reported once (the first one on the path), with its value recomputed for every option of the selector.",
+      "false_positives": "Models built to compare deals sized on each case; the result is REVIEW_REQUIRED, not FAIL.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "F-SCN-001",
+      "implemented": true,
+      "layer": "F",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "When the purchase price or the tranche amounts are computed from the selected case, switching to the downside also shrinks the deal: every tranche is re-sized on the weaker cash flows and the downside looks safer than it is. Whether that is intended is a judgment for the modeller.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), sections on structure, checks and scenarios"
+      ],
+      "remedy": "Size the deal on a fixed case (for example the base case's own projection, ='Case Royalty Base'!C909*(1-i_Svc)-i_Trust) so that switching case changes performance, not the amounts raised; or state on the inputs sheet that re-sizing per case is intended.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Deal sizing does not move with the scenario selector",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "controls",
+      "confidence": "MEDIUM",
+      "detection": "Checks are found as in F-CTL-001. A summary is a check that reads other checks (directly or through formulas that are not checks); a top-level summary is one no other check reads. The headline is a formula on a cover/summary/dashboard sheet, or labelled overall/status, that reads a summary. The headline is reported when a top-level summary is outside what it reads; the evidence names the fewest summaries that would complete it.",
+      "false_positives": "A summary deliberately kept out of the headline (a memo test); say so next to it.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "F-STAT-001",
+      "implemented": true,
+      "layer": "F",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "A cover or overall status that reads one check sheet while another sheet holds its own summary check shows OK even when that other summary fails: the reader is told the model is clean when part of it is not checked.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), sections on structure, checks and scenarios",
+        "FAST Standard 02c, sections on timelines, labels and error checks"
+      ],
+      "remedy": "Point the headline at an overall cell that combines every top-level summary (for example =IF(AND(Checks!B28=\"OK\",'Forecast Audit'!B18=\"PASS\"),\"OK\",\"CHECK\")). `eae fix` rewrites the headline that way when today's result does not change (wire-headline-status).",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "The headline status covers every check summary",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Planned stage 5.",
+      "ground_truth": "",
+      "id": "F-VAL-001",
+      "implemented": false,
+      "layer": "F",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Valuation plugins (DCF, LBO, comps, project finance) with independent Decimal recomputation",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "financial",
+      "category": "waterfall",
+      "confidence": "LOW",
+      "detection": "Category-specific (Multi-Tranche Returns, LBO, Project Finance). A row labelled residual/distribution/to equity and a row labelled as the senior balance (Class A, senior, notes, debt) on the same sheet; periods where equity receives cash while the senior balance is outstanding are counted, and the formula cells labelled trigger/lock-up/cover/test that the distribution depends on are listed as its gates. One gate or none, with leakage, is reported for review.",
+      "false_positives": "Structures where equity is meant to receive excess spread from day one; confirm and note it.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "F-WF-001",
+      "implemented": true,
+      "layer": "F",
+      "needs": [
+        "formulas",
+        "finance_checks"
+      ],
+      "rationale": "In a multi-tranche, LBO or project-finance waterfall, cash paid to equity while senior debt is outstanding is leakage. Reviewers expect it to pass a lock-up or cash-trap test (often two: a cover ratio and a balance or rating test). With one gate, a single good year sends cash out that the senior class may later need. Whether that is the deal's intent is a judgment.",
+      "references": [
+        "ICAEW Financial Modelling Code (2nd edition), sections on structure, checks and scenarios"
+      ],
+      "remedy": "Add a second lock-up condition (for example no equity release until the senior balance falls below a target, or a cash trap when cover falls below a second threshold), or state on the inputs sheet that the single trigger is the intended structure.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Cash leaks to equity only past the intended lock-up tests",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "provenance",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Planned stage 6.",
+      "ground_truth": "",
+      "id": "G-PRV-001",
+      "implemented": false,
+      "layer": "G",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Provenance consistency against a declared author/provenance record (never authorship inference)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "sourcing",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Planned stage 8.",
+      "ground_truth": "",
+      "id": "G-SRC-001",
+      "implemented": false,
+      "layer": "G",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Primary-source verification of material inputs (network-consent profile only)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "user_experience",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Planned stage 6.",
+      "ground_truth": "",
+      "id": "H-UX-001",
+      "implemented": false,
+      "layer": "H",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Presentation, accessibility and print checks",
+      "version": "1.0"
+    },
+    {
+      "applicability": "Outcome follows the profile 'external_links' policy (fail | warn | review).",
+      "axis": "security",
+      "category": "external",
+      "confidence": "HIGH",
+      "detection": "Relationships with TargetMode=External whose type is not hyperlink.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-EXT-001",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "External targets make results depend on files the reviewer does not have and can leak paths or fetch remote content when opened.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Break links in Excel (Data > Edit Links) after pasting verified values, or include the sources.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} 'xl/externalLinks/_rels/*'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "External (non-hyperlink) relationships: linked workbooks, remote resources",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "external",
+      "confidence": "HIGH",
+      "detection": "connections, queryTable and customData/Power Query parts by content type or name.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-EXT-002",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Connections (ODBC/OLEDB/web/Power Query) can refresh from remote sources; this engine never refreshes them, so their results are unverified.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Document each connection's source, or convert to static values with source citations.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Data connections and query tables",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "formula-security",
+      "confidence": "HIGH",
+      "detection": "DDE tokens, function calls and literal HYPERLINK targets in every formula cell.",
+      "false_positives": "Legitimate market-data workbooks use RTD/STOCKHISTORY; these are REVIEW_REQUIRED, not FAIL.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-FRM-001",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "DDE references (app|'topic'!item) and CALL/REGISTER.ID can start programs or load code when the workbook recalculates; WEBSERVICE, RTD, IMAGE, STOCKHISTORY and CUBE functions contact external services; HYPERLINK to non-web targets can open local files.",
+      "references": [
+        "OWASP: CSV Injection",
+        "Microsoft Support: Block or unblock external content (DDE)"
+      ],
+      "remedy": "Remove DDE and CALL/REGISTER.ID formulas; review every external data function.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Formulas that execute code or reach outside the workbook",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "external",
+      "confidence": "HIGH",
+      "detection": "Targets of external hyperlink relationships, by scheme.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-HYP-001",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Script schemes run code when clicked; file/UNC/protocol-handler links can leak credentials or launch local handlers.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Replace with https links or remove.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} 'xl/worksheets/_rels/*'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Hyperlinks use safe schemes",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All packages; outcome depends on extension and profile 'macros' policy.",
+      "axis": "security",
+      "category": "macros",
+      "confidence": "HIGH",
+      "detection": "Part names, content types and relationship types for vbaProject and macro sheets.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-MAC-001",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Macros are executable code. In a macro-free format (.xlsx/.xltx) they indicate a disguised package; in a macro-enabled format they require explicit review.",
+      "references": [
+        "Microsoft: Macro security in Office files; Excel 4.0 (XLM) macro guidance",
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "Remove macros in Excel and save as .xlsx, or obtain an approved exception for a reviewed .xlsm.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Macro content (VBA project, Excel 4.0 macro sheets)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "macros",
+      "confidence": "MEDIUM",
+      "detection": "Defined names in the workbook part matching auto_open/close/activate/deactivate.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-MAC-002",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "workbook"
+      ],
+      "rationale": "Defined names such as Auto_Open trigger Excel 4.0 macros automatically when the file opens.",
+      "references": [
+        "Microsoft: Macro security in Office files; Excel 4.0 (XLM) macro guidance"
+      ],
+      "remedy": "Remove the auto-run name and its macro.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} xl/workbook.xml | grep -io 'definedName[^>]*auto_[a-z]*'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "Auto-run defined names (Auto_Open and similar)",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Planned stage 6.",
+      "ground_truth": "",
+      "id": "I-NEST-001",
+      "implemented": false,
+      "layer": "I",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Recursive inspection of embedded packages and OLE objects",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "embedded",
+      "confidence": "HIGH",
+      "detection": "Parts under xl/embeddings/ or xl/activeX/, oleObject/control relationships, OLE/ActiveX content types.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-OLE-001",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "OLE objects and ActiveX controls can carry executable content or links; this build does not inspect their contents.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Remove the objects or have them reviewed.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Embedded OLE objects and ActiveX controls",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "privacy",
+      "confidence": "HIGH",
+      "detection": "Regular expressions for Windows/macOS/Linux user folders and UNC paths over the decoded text of every XML part. Values in the report are masked; the part and character offset locate the original.",
+      "false_positives": "Paths inside http(s) URLs are ignored.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-PII-001",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "xml"
+      ],
+      "rationale": "Absolute paths (e.g. x15ac:absPath, external-link paths, connection files) reveal user names, folder structures and network shares to every recipient.",
+      "references": [
+        "Microsoft Support: Remove hidden data and personal information by inspecting documents, presentations, or workbooks"
+      ],
+      "remedy": "Use Excel's Document Inspector on a COPY, or re-save from a neutral location; check external links.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | grep -aoE '[A-Za-z]:\\\\Users\\\\[^\\\\]+'",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "No local file paths or user names embedded in the package",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "privacy",
+      "confidence": "MEDIUM",
+      "detection": "docProps core/app/custom (creator, lastModifiedBy, Company, Manager), legacy and threaded comment authors, and e-mail addresses in shared strings, inline strings and comments. Values are masked.",
+      "false_positives": "Names are listed, never judged: nothing here is evidence of authorship.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-PII-002",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "inventory"
+      ],
+      "rationale": "Author names, companies, comment authors and e-mail addresses travel with the file. Whether that is acceptable is a policy decision; under the 'strict' privacy policy it is a WARN.",
+      "references": [
+        "Microsoft Support: Remove hidden data and personal information by inspecting documents, presentations, or workbooks"
+      ],
+      "remedy": "Run Document Inspector on a COPY (it can remove substantive data), or remove the identifiers manually.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} docProps/core.xml",
+      "reviewer_effort": "",
+      "severity": "MINOR",
+      "title": "Personal identifiers in properties, comments and cell text",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "secrets",
+      "confidence": "MEDIUM",
+      "detection": "Patterns for connection-string passwords, private-key blocks and well-known API token formats over every XML part. Matches are masked in the report.",
+      "false_positives": "A cell that documents the pattern itself (e.g. 'Password=<your password>') can match.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-SEC-002",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "xml"
+      ],
+      "rationale": "Passwords in data-connection strings and API keys or private keys pasted into cells are exposed to every recipient.",
+      "references": [
+        "OWASP Secrets Management Cheat Sheet"
+      ],
+      "remedy": "Remove the secret, rotate it, and use integrated authentication or a credential store.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | grep -aoiE 'password=[^;]+'",
+      "reviewer_effort": "",
+      "severity": "CRITICAL",
+      "title": "No embedded credentials or secret keys",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "signatures",
+      "confidence": "HIGH",
+      "detection": "Presence of _xmlsignatures parts or digital-signature relationships.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-SIG-001",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "opc"
+      ],
+      "rationale": "Signed packages carry integrity claims that must be verified, not assumed.",
+      "references": [
+        "ECMA-376 Part 2: Open Packaging Conventions (ISO/IEC 29500-2)"
+      ],
+      "remedy": "None required if absent.",
+      "remedy_risk": "",
+      "reproduce_template": "python3 -c \"import zipfile,sys;[print(i.header_offset,i.compress_size,i.file_size,hex(i.CRC),repr(i.filename)) for i in zipfile.ZipFile(sys.argv[1]).infolist()]\" {file}",
+      "reviewer_effort": "",
+      "severity": "INFO",
+      "title": "Package digital signatures",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "content-sniffing",
+      "confidence": "HIGH",
+      "detection": "Magic bytes at the start of every inflated entry: MZ (PE), ELF, Mach-O, '#!' scripts.",
+      "false_positives": "A 2-byte 'MZ' or '#!' prefix can occur in arbitrary binary data; evidence shows the part so a reviewer can confirm.",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "I-SNF-001",
+      "implemented": true,
+      "layer": "I",
+      "needs": [
+        "inflated"
+      ],
+      "rationale": "Executables or scripts have no place in a workbook package regardless of their part name.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Reject the file.",
+      "remedy_risk": "",
+      "reproduce_template": "unzip -p {file} <part> | xxd | head -2",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "No executable payloads inside the package",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "security",
+      "category": "not-implemented",
+      "confidence": "HIGH",
+      "detection": "Not implemented in this build; always reported NOT_TESTED.",
+      "false_positives": "",
+      "follow_up": "Planned stage 6.",
+      "ground_truth": "",
+      "id": "I-VBA-001",
+      "implemented": false,
+      "layer": "I",
+      "needs": [],
+      "rationale": "Required by the master specification.",
+      "references": [],
+      "remedy": "n/a",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --only {rule_id}",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "VBA / XLM macro source analysis",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "compatibility",
+      "confidence": "MEDIUM",
+      "detection": "Every function in every parsed formula and defined name is looked up in a hand-maintained table of the first Excel for Windows version providing it (post-2007 functions only; earlier functions are treated as Excel 2007) and in a list of Windows-only functions. The table follows Microsoft's function reference; it is data, not a test of a real Excel installation.",
+      "false_positives": "Version boundaries for perpetual-licence Excel vs Microsoft 365 can shift as Microsoft ships features; confidence is MEDIUM. Unparsed formulas are not covered (see D-FRM-001).",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "J-CMP-001",
+      "implemented": true,
+      "layer": "J",
+      "needs": [
+        "formulas"
+      ],
+      "rationale": "A function newer than the reader's Excel shows #NAME? (or a stale cached value until the next recalculation); Windows-only functions fail on Mac and on the web.",
+      "references": [
+        "Microsoft Support: Excel functions (by category) and per-function availability notes"
+      ],
+      "remedy": "Replace the newer functions (e.g. XLOOKUP with INDEX/MATCH) or raise the declared target version.",
+      "remedy_risk": "",
+      "reproduce_template": "eae trace {file} '<sheet>!<cell>'",
+      "reviewer_effort": "",
+      "severity": "MAJOR",
+      "title": "Functions used are available in the target Excel version and platforms",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "technical",
+      "category": "engine",
+      "confidence": "HIGH",
+      "detection": "Set by the supervisor: PASS when the worker returned a report; ERROR_DURING_TEST otherwise, with the limit, the peak memory and the stage that was running. After a failed full audit the worker is run again in light mode (package, security and inventory rules only; every rule that needs the formula model is NOT_TESTED with the reason), so the package-level results are still reported.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "K-ENG-001",
+      "implemented": true,
+      "layer": "K",
+      "needs": [],
+      "rationale": "If the isolated worker is killed (time, memory, crash) no other result can be trusted, and the run must never read as a pass.",
+      "references": [
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "remedy": "Re-run with a larger limit on a trusted file (eae audit --memory-mb N, or the profile limit worker_memory_mb; --verbose shows memory per stage), or treat the file as hostile.",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --timeout 600 --memory-mb 4096",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Audit worker completed within its resource limits",
+      "version": "1.0"
+    },
+    {
+      "applicability": "All OOXML spreadsheet packages",
+      "axis": "submission",
+      "category": "eligibility",
+      "confidence": "HIGH",
+      "detection": "Each constraint in profile.submission: max_file_bytes, min_worksheets, min_formula_cells, require_formula_caches, forbid_hidden_sheets, forbid_very_hidden_sheets.",
+      "false_positives": "",
+      "follow_up": "",
+      "ground_truth": "",
+      "id": "K-SUB-001",
+      "implemented": true,
+      "layer": "K",
+      "needs": [
+        "inventory"
+      ],
+      "rationale": "Platforms impose explicit, versioned eligibility rules. They are policy, not evidence of quality, and are checked only when the profile states them.",
+      "references": [
+        "Profile-defined platform rules"
+      ],
+      "remedy": "Meet the constraint with real content. Never pad files or add filler formulas to reach thresholds.",
+      "remedy_risk": "",
+      "reproduce_template": "eae audit {file} --profile <profile> --only K-SUB-001",
+      "reviewer_effort": "",
+      "severity": "BLOCKER",
+      "title": "Workbook meets the profile's submission constraints",
+      "version": "1.0"
+    }
+  ]
+}

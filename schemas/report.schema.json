@@ -1,0 +1,614 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://excel-assurance-engine.local/schemas/report-1.1.json",
+  "title": "EAE report.json (schema_version 1.1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "engine",
+    "profile",
+    "input",
+    "verdict",
+    "counts",
+    "results",
+    "coverage",
+    "inventory",
+    "limitations",
+    "fix_plan"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "WARN",
+        "REVIEW_REQUIRED",
+        "INCONCLUSIVE",
+        "NOT_APPLICABLE",
+        "NOT_TESTED",
+        "ERROR_DURING_TEST",
+        "ACCEPTED_EXCEPTION"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "FAIL",
+        "ERROR_DURING_TEST",
+        "REVIEW_REQUIRED",
+        "INCONCLUSIVE",
+        "INCOMPLETE",
+        "NOT_TESTED",
+        "PASS_WITH_WARNINGS",
+        "PASS"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "kind",
+        "location",
+        "observed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object"
+        },
+        "observed": {},
+        "expected": {},
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "rule_id",
+        "rule_version",
+        "title",
+        "layer",
+        "axis",
+        "category",
+        "status",
+        "severity",
+        "confidence",
+        "message",
+        "reproduce"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[A-K]-[A-Z]+-[0-9]{3}$"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string",
+          "pattern": "^[A-K]$"
+        },
+        "axis": {
+          "enum": [
+            "security",
+            "technical",
+            "numerical",
+            "financial",
+            "sourcing",
+            "submission",
+            "provenance",
+            "user_experience"
+          ]
+        },
+        "category": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "original_status": {
+          "$ref": "#/$defs/status"
+        },
+        "severity": {
+          "enum": [
+            "BLOCKER",
+            "CRITICAL",
+            "MAJOR",
+            "MINOR",
+            "INFO"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 1
+        },
+        "evidence_truncated": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "remedy": {
+          "type": "string"
+        },
+        "remedy_risk": {
+          "type": "string"
+        },
+        "false_positive_patterns": {
+          "type": "string"
+        },
+        "waiver": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "reproduce": {
+          "type": "object",
+          "required": [
+            "engine",
+            "independent"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "engine": {
+              "type": "string"
+            },
+            "independent": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "FAIL",
+                  "WARN",
+                  "REVIEW_REQUIRED"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidence",
+              "remedy"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "NOT_TESTED",
+                  "INCONCLUSIVE",
+                  "ERROR_DURING_TEST",
+                  "NOT_APPLICABLE"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ACCEPTED_EXCEPTION"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "original_status",
+              "waiver"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.3"
+    },
+    "engine": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "rule_catalog_version"
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "sha256",
+        "required_axes"
+      ]
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "file_name",
+        "extension",
+        "size_bytes",
+        "sha256",
+        "container"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "overall",
+        "axes",
+        "full_verification",
+        "statement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "overall": {
+          "$ref": "#/$defs/verdict"
+        },
+        "axes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/verdict"
+          }
+        },
+        "full_verification": {
+          "type": "boolean"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      },
+      "minItems": 1
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "layers",
+        "not_tested"
+      ]
+    },
+    "inventory": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "waivers": {
+      "type": "object"
+    },
+    "fix_plan": {
+      "type": "object",
+      "required": [
+        "estimate_basis",
+        "budget_minutes",
+        "findings",
+        "auto_fixable",
+        "human_minutes_estimate",
+        "within_budget",
+        "budget_plan",
+        "open_checks",
+        "statement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "estimate_basis": {
+          "type": "string"
+        },
+        "budget_minutes": {
+          "type": "integer"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule_id",
+              "title",
+              "status",
+              "severity",
+              "kind",
+              "items",
+              "minutes_estimate",
+              "action",
+              "steps",
+              "rank"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/$defs/status"
+              },
+              "severity": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "auto",
+                  "mechanical",
+                  "judgment",
+                  "reject"
+                ]
+              },
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "root causes: one formula copied to many cells, one run of adjacent cells, or one identity off by the same amount every period"
+              },
+              "minutes_estimate": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "action": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rank": {
+                "type": "integer"
+              },
+              "auto_fix": {
+                "type": "object"
+              },
+              "likely_causes": {
+                "type": "string"
+              },
+              "diagnose": {
+                "type": "string"
+              },
+              "estimate_note": {
+                "type": "string"
+              },
+              "cells": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "located items (cells, parts) the root causes cover"
+              },
+              "key": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "auto_fixable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "human_minutes_estimate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "within_budget": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "budget_plan": {
+          "type": "object"
+        },
+        "open_checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "statement": {
+          "type": "string"
+        },
+        "drivers": {
+          "type": "array",
+          "description": "human findings by estimated minutes, largest first, with their share of the total",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule_id",
+              "minutes_estimate",
+              "items",
+              "kind",
+              "share"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule_id": {
+                "type": "string"
+              },
+              "minutes_estimate": {
+                "type": "number",
+                "minimum": 0
+              },
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "type": "string"
+              },
+              "share": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "reviewer_style": {
+          "type": "object",
+          "description": "the open human findings counted per rule and sheet and priced the way one submission reviewer appears to (inferred; see basis)",
+          "required": [
+            "critical",
+            "warning",
+            "minor",
+            "minutes_estimate",
+            "within_budget",
+            "basis"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "critical": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "warning": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minutes_estimate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "within_budget": {
+              "type": "boolean"
+            },
+            "basis": {
+              "type": "string"
+            }
+          }
+        },
+        "human_minutes_range": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "v0.12.0: [low, high] estimate; judgement and untested items widen it"
+        },
+        "judgment_minutes_estimate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "not_covered": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "rules not implemented for this file: work a reviewer may find that no minutes here cover"
+        },
+        "calibrated": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "description": "v0.12.0: the model category (requested or detected), its category-specific rules, the reviewer checklist the engine cannot see, and the calibration of the estimate",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "requested": {
+          "type": "string"
+        },
+        "detection": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checklist_not_checked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calibration": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

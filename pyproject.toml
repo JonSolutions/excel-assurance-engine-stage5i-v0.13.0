@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "excel-assurance-engine"
+version = "0.13.0"
+description = "Evidence-first assurance engine for Excel workbooks"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["defusedxml>=0.7.1,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "hypothesis>=6.100", "jsonschema>=4.20", "openpyxl>=3.1"]
+
+[project.scripts]
+eae = "eae.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eae = ["profile_data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+pythonpath = ["src"]

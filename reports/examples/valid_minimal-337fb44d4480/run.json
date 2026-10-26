@@ -1,0 +1,108 @@
+{
+  "duration_seconds": 0.187,
+  "engine_version": "0.9.0",
+  "file_bytes": 2567,
+  "input_sha256": "337fb44d44806c03a9ad07ee555d16d65a2e0bae3bd87774d34e56c6a5a26965",
+  "isolation": "separate process, RLIMIT_AS=12874 MiB, wall-clock timeout",
+  "limits": null,
+  "network": "blocked (socket guard)",
+  "pid": 17079,
+  "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "resources": {
+    "full": {
+      "peak": {
+        "peak_rss": 25,
+        "peak_vsz": 31,
+        "rss": 25,
+        "vsz": 31
+      },
+      "stages": [
+        {
+          "peak_rss": 24,
+          "peak_vsz": 30,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build zip_parse",
+          "vsz": 30
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 30,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build zip",
+          "vsz": 30
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 30,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build inflated",
+          "vsz": 30
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 31,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build xml",
+          "vsz": 31
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 31,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build opc",
+          "vsz": 31
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 31,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build workbook",
+          "vsz": 31
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 31,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build inventory",
+          "vsz": 31
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 31,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build formulas",
+          "vsz": 31
+        },
+        {
+          "peak_rss": 24,
+          "peak_vsz": 31,
+          "rss": 24,
+          "seconds": 0.0,
+          "stage": "build finance_checks",
+          "vsz": 31
+        },
+        {
+          "peak_rss": 25,
+          "peak_vsz": 31,
+          "rss": 25,
+          "seconds": 0.0,
+          "stage": "build line_items",
+          "vsz": 31
+        }
+      ]
+    },
+    "memory_limit_mb": 12874,
+    "memory_limit_source": "automatic: 85% of available memory (MemAvailable 15146 MiB of 16093 MiB), at least 1024 MiB",
+    "timeout_seconds": 420
+  },
+  "started_utc": "2026-10-14T14:13:33+00:00"
+}

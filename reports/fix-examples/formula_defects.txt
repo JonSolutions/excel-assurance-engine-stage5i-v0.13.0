@@ -1,0 +1,39 @@
+23 change(s) written to a copy; the copy was audited again: FAIL -> FAIL. The original file is unchanged. The copy is not a PASS, so it cannot be called error-free; the remaining plan lists what is left.
+Corrected copy: reports/fix-examples/formula_defects/formula_defects.fixed.xlsx
+Change log:     reports/fix-examples/formula_defects/formula_defects.fix-log.json
+  add-xlfn-prefix: 1 change(s)
+  store-results: 22 change(s)
+  verified D-FN-002: FAIL -> PASS (1 location(s) cleared)
+  verified D-CACHE-001: WARN -> WARN (21 location(s) cleared)
+  not applied: store-results: 3 stale or missing result(s) the built-in evaluator cannot recalculate exactly were left as they are (recalculate in Excel)
+  not applied: store-results: 1 missing result(s) in circular references or of time/random functions are never filled (recalculate in Excel)
+  not applied: store-results: 2 stale or missing result(s) the built-in evaluator cannot recalculate exactly were left as they are (recalculate in Excel)
+  human minutes (estimate): ~30 before the fix, ~31 after; reviewer-style count ~65 -> ~95
+
+FIX PLAN (minutes are estimates; see fix_plan.estimate_basis in report.json)
+  About 31 minutes of human work (estimate): more than 30 minutes. The 30-minute plan covers 5 of 6 remaining finding types and 1 of the 2 D-HC-001 root causes, highest risk removed per minute first. Even with every fix done this cannot show the workbook has no errors: the audit is FAIL and 9 check(s) could not run or reach a conclusion. Only a PASS verdict from a fresh audit says that.
+  Where the minutes go: D-CYC-001 ~15 min (48%), D-HC-001 ~6 min (19%), D-REF-001 ~5 min (16%), D-PAT-001 ~3 min (10%), D-CACHE-001 ~1 min (3%)
+  Reviewer-style count (inferred pricing, see fix_plan.reviewer_style.basis): 2 critical, 4 warning(s), 1 minor: ~95 min
+   1. [   ~1 min] D-CACHE-001 Formula cells carry cached results (3 root cause(s), mechanical)
+      Store the missing results: recalculate in Excel (Ctrl+Alt+F9) and save. `eae fix` fills those it can recalculate exactly.
+      - Calc!D9: formula with no cached value (expected: cached result)
+      - Summary!B1: formula with no cached value (expected: cached result)
+      - Summary!B3: formula with no cached value (expected: cached result)
+   2. [   ~1 min] D-PAT-002 No typed numbers inside runs of copied formulas (1 root cause(s), mechanical)
+      Replace the typed number with the formula its neighbours use, unless it is a deliberate, documented override (then move it to a labelled input cell).
+      - Calc!C6: replace constant 412.5 with the formula used in C5: =B5*Inputs!$B$3 (adjusted to this cell)
+   3. [   ~5 min] D-REF-001 Formula references resolve inside the workbook (1 root cause(s), judgment)
+      Point the reference at the intended cell, sheet or name again.
+      - Summary!B3: =Calc!D9*Assumptions!B4 (expected: references that resolve)
+      diagnose: Compare with an earlier version of the file or with neighbouring formulas.
+   4. [   ~3 min] D-PAT-001 Copied formulas are consistent with their neighbours (1 root cause(s), mechanical)
+      Compare the formula with its neighbour's; if the difference is not intended, copy the neighbour's formula into this cell.
+      - Calc!D5: =B5-C6 differs from its neighbours (like D4: =B4-C4); copy the neighbour's formula if unintended
+   5. [  ~15 min] D-CYC-001 No circular references (1 root cause(s), judgment)
+      Break the loop: move the feedback into an explicit input or a copy-paste-values step, or enable iterative calculation deliberately and document it.
+      - Calc!D9: =SUM(D2:D9) (expected: no dependency on itself)
+      diagnose: Formulas > Error Checking > Circular References lists the cells.
+   6. [   ~6 min] D-HC-001 Hard-coded numbers in formulas (2 root cause(s) in 8 cell(s), mechanical)
+      Put the number in a labelled input cell and refer to that cell instead.
+      - Calc!B2: =Inputs!$B$1*(1+Inputs!$B$2)^(A2-2022) (expected: references to labelled inputs)
+      - Calc!B9: =SUM(B2:B8)*1.1 (expected: references to labelled inputs)

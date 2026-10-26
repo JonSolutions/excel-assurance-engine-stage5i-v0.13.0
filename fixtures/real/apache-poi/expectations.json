@@ -1,0 +1,788 @@
+{
+  "files": {
+    "1_NoIden.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "C-NAME-001"
+      ],
+      "note": "C-NAME-001 WARN (moved from D-REF-001 in v0.9.0): built-in name _xlnm.Consolidate_Area is defined as #REF! and no formula uses it (true observation).",
+      "overall": "PASS",
+      "sha256": "87c8aa12cc031a54be9e2a3b1d6aec37b095eaafbb874218ad829528f13d286e"
+    },
+    "45431.xlsm": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "I-MAC-001"
+      ],
+      "note": "True positive: VBA project; profile 'package' forbids macros.",
+      "overall": "FAIL",
+      "sha256": "b3518c4e22f19e14781999fa74f9c849c8548d757a3c5c3d7c6b995371dbc94c"
+    },
+    "45540_classic_Footer.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "D-HC-001"
+      ],
+      "note": "D-HC-001 WARN: formulas such as =C10/567 divide by typed constants (true hard-codes; heuristic rule).",
+      "overall": "PASS",
+      "sha256": "090b7f22e7dd5309acd6122b225ac4124974d9c4c1caf574870aa5fafa5f4a8d"
+    },
+    "47090.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "80122a145bc4104c4d5f8e263b0ea91892564ee8cc30042c4a24eda81b5e44bb"
+    },
+    "47504.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "C-CALC-001"
+      ],
+      "note": "Negative control: Mac Excel same-document hyperlink Target='#Sheet1!A1' (was a false positive, fixed). True positive: calcMode=manual.",
+      "overall": "PASS",
+      "sha256": "37e7a84e23ba6df5d7a160d760101f309e1580f79e37d461b211177c83e6fd4f"
+    },
+    "47737.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "D-CACHE-001"
+      ],
+      "note": "D-CACHE-001 WARN: N12 (=L12) has no cached value. N14 =SUM(N11:N13) is a total row and is correctly not flagged by D-PAT-001 (regression for the total-row exemption).",
+      "overall": "PASS",
+      "sha256": "4bcb8da52e258c615aca1f2b2252b2ff9e05f51b40560cfeda084486c3f614b3"
+    },
+    "48495.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "4a315e728f49620a62855a51ff762005e36136aee63d64ada93343ecc24d5d26"
+    },
+    "48703.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "E-REC-001"
+      ],
+      "note": "E-REC-001 INCONCLUSIVE without a second engine: 1 of 2 stored results recalculated by the built-in evaluator, 1 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "10af0c1b25c30c09112f61f9e52980c8946f5379d85e7e3bf9daa5b02712c999"
+    },
+    "48923.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "2da36b428bff2b23b47358a5782dd7ced36fab7bf209f699ec636c753b461d80"
+    },
+    "49156.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "7376a8118afc503a82759ad2277f5781a44dce057b2b0984a5b3b5b805db347d"
+    },
+    "49273.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "f99d52971bc5bed1b18fb23743c330611a5d011504d7f0991a4f2b9426ab8041"
+    },
+    "49783.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "D-ERR-001",
+        "D-REF-001"
+      ],
+      "note": "POI bug file: A1 '=#REF!*#REF!', names sale_1/sale_2 defined as Sheet1!#REF! and used, B2 uses undefined name 'aaa'. D-REF-001 FAIL is corroborated by Excel's own cached #REF!/#NAME? values (D-ERR-001).",
+      "overall": "FAIL",
+      "sha256": "c6960c8e100dd4068686c8894cb00214ea8f1515fc70e5777e6e2ee9b1f77f84"
+    },
+    "49966.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "b34643668b81588e86bbd10f863d2b872e834dbf79848b945852913e806ee182"
+    },
+    "50096.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "af2f2b9465f6556621ef4c116edc972430e72463c196f856c899009ae448ec87"
+    },
+    "50755_workday_formula_example.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "E-REC-001"
+      ],
+      "note": "E-REC-001 INCONCLUSIVE without a second engine: 0 of 3 stored results recalculated by the built-in evaluator, 3 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "c519f7c90b74d2c92500c47370a6b85a0a19430a0ee6470254fcbeaaa71fc505"
+    },
+    "50784-font_theme_colours.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "5e5042f855d93ef36fa96db64f1a21f800f9ce4a662514fd0c0fa202e06d9545"
+    },
+    "50795.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "3c997b1d8529219326dd8191512751de7b50fd4b1215b59f659fe2fd933764de"
+    },
+    "50867_with_table.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "142c5e3e48bde3adb5378f7c143b7374f24177d949b6117e4cbfd7ab1e7bae1a"
+    },
+    "51519.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "3a68ed7bcd764b4f38ab6a66d5385a644b84de8572b00aefb4316b43a274882b"
+    },
+    "51585.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "0f6b5534e10bdc4e2919cc0ef57018d4381b2a4f732e36735a952e714f949e24"
+    },
+    "52348.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "0021fa21968bb6083b7f58506269cac214faecaf81d79c3091f36d0fca9cae76"
+    },
+    "52425.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "42462e58c1d01b70b69c280f9a42d54b3916da076b070d23d2a6518dc6a72168"
+    },
+    "52575_main.xlsx": {
+      "e_rec_001_with_libreoffice": "INCONCLUSIVE",
+      "flagged_rules": [
+        "E-REC-001"
+      ],
+      "note": "E-REC-001 INCONCLUSIVE without a second engine: 0 of 3 stored results recalculated by the built-in evaluator, 3 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "34dabf3b7cb6ab84d5429196259a3b95de77ae3ee46241f074126a8df65c7e4b"
+    },
+    "52716.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "5085d404c3fa54bef1d7e5d3234992ddfbea1057653730fb762cf5d26fef5235"
+    },
+    "53101.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "8b494d0eb63786f8c3a1ca64c7f3f4d2d07de27c1c02d073dd3720d0c87526dd"
+    },
+    "54034.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "6e6bd9c1376b2361320aec8b7be63b2a8083eb63bbc29edce15d8766fb2b72f6"
+    },
+    "54288-ref.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "91273f55a578438ab8fe57cb3dc8b2fc6e8c8274c18d215e75511567e642992d"
+    },
+    "54288.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "31eb4f7ca7b345d44265bb07212207dce09a53060f93ad03e51ed2d7e0e6e292"
+    },
+    "54436.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "E-REC-001"
+      ],
+      "note": "E-REC-001 INCONCLUSIVE without a second engine: 0 of 1 stored results recalculated by the built-in evaluator, 1 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "658dd3273ddb40f1984c38bd587973546b7adffaab1135c0c8bb47035bba0e52"
+    },
+    "54524.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "a8199a507f91e521baac4a3e5c8b44881ef6a3cc83227fbaf79235cee53382f3"
+    },
+    "55406_Conditional_formatting_sample.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "C-NAME-001"
+      ],
+      "note": "C-NAME-001 WARN (moved from D-REF-001 in v0.9.0): 21 defined names (avgcpa, avgcpc ...) are Summary!#REF! and unused (true observation).",
+      "overall": "PASS",
+      "sha256": "882c71f142549f67cfb1231352f0d87059054d9016582de6531142783f2353df"
+    },
+    "55864.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "d717501f966bfb57fac57cb6e358a7adefd1b7d763c62ead690b7e98f253041f"
+    },
+    "55906-MultiSheetRefs.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "E-REC-001"
+      ],
+      "note": "E-REC-001 INCONCLUSIVE without a second engine: 0 of 13 stored results recalculated by the built-in evaluator, 13 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "7a5cb4687ad8835a83fee98bf451b400b8ec7c2ae7fa88793930cab648c6e362"
+    },
+    "55923.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "I-EXT-002",
+        "I-PII-001"
+      ],
+      "note": "True positives: data connection part (REVIEW); UNC path to a file server in xl/connections.xml.",
+      "overall": "REVIEW_REQUIRED",
+      "sha256": "0ed4cebe5c65232841640364468187f6b60daa9459a05c93ffa734e322910508"
+    },
+    "56011.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "4ebeb7ad840439033ed573a74295ca700036d35a9be9fe6a04d7d9613dad8cbe"
+    },
+    "56170.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "0c5bfaed727ae07b46ca53a3a7d11d6bbfbc6d687f14460c2c975f548da407d7"
+    },
+    "56278.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "b82c3e993e54c89323afe50a44c8259de22bad42e1d705a64bb3f02a9ae37833"
+    },
+    "56420.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "4242d24c266c82004c039498f6b580b4c338c1b981e0f4cf4f6e692147fa5c5c"
+    },
+    "56502.xlsx": {
+      "e_rec_001_with_libreoffice": "INCONCLUSIVE",
+      "flagged_rules": [
+        "D-FN-001",
+        "E-REC-001",
+        "I-EXT-001",
+        "I-PII-001"
+      ],
+      "note": "Formula =[1]!LUCANET(\"Ist\") calls a function from the LucaNet add-in workbook (D-FN-001 REVIEW), linked via an external link to /Users/<user>/.../lucanet.xla (I-EXT-001, I-PII-001). All true. E-REC-001 INCONCLUSIVE without a second engine: 0 of 1 stored results recalculated by the built-in evaluator, 1 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "REVIEW_REQUIRED",
+      "sha256": "e03e09742a9ef67b3c988d83371b92bd25c771d17896d827a8af97c816a63fed"
+    },
+    "56574.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "D-VOL-001"
+      ],
+      "note": "D-VOL-001 WARN: TODAY() in 20 cells (true).",
+      "overall": "PASS",
+      "sha256": "e5eee015cd0de3def4b4a0d16cc3c68cfc340249fd830ed92b1c093ba53a38c3"
+    },
+    "57181.xlsm": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "E-REC-001",
+        "I-MAC-001"
+      ],
+      "note": "Macro-enabled workbook with vbaProject.bin: I-MAC-001 FAIL under the package profile (true). 3,087 formulas analysed with no formula findings. E-REC-001 INCONCLUSIVE without a second engine: 3071 of 3087 stored results recalculated by the built-in evaluator, 16 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "FAIL",
+      "sha256": "2cf7459faa9d15c1deef4c410fc05142c4f57ebee622668e2526d7b3e34e08fa"
+    },
+    "57236.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "326ed022df7d55ba01f8571830254b1d2aeaa3e4ba939be53e324d267554009a"
+    },
+    "57362.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "9f06f767e5b665965e892e3213e8c529ad42b2b12d2cccf9594eb3ffe945a86e"
+    },
+    "57423.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "4192016284070ba4f29e5a4ec5aba39894d2d8bc9c604dc2d548674a5eccc919"
+    },
+    "57893-many-merges.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "f1b0cc07459a2e00f1e930ff54330e45b9d0626f45468b1ffa7eb3dc21d6f46b"
+    },
+    "58325_lt.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "I-OLE-001"
+      ],
+      "note": "I-OLE-001 REVIEW: embedded OLE object xl/embeddings/attachment1.cbn (true; contents not inspected).",
+      "overall": "REVIEW_REQUIRED",
+      "sha256": "0f8733f7948f5d343e958d1f5b698506825ba531879fe64a4a9a37497bc82fa7"
+    },
+    "58616.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_TESTED",
+      "flagged_rules": [
+        "A-INT-002"
+      ],
+      "note": "Encrypted OOXML: LOCKED_OR_ENCRYPTED.",
+      "overall": "INCONCLUSIVE",
+      "sha256": "32613e96db73590cb63c9194e5b1190ba7eb4552f4638afecd584dfd5931988f"
+    },
+    "59021.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "997e89569a755137fe27ada119ab2850ed88b7ec1d2592e613567c3ad562de46"
+    },
+    "59736.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "5c7f47a903bfb7acdac72db42a9b2359ae4c48e77fa10a46c4233891458002ca"
+    },
+    "59746_NoRowNums.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "ebb5f8647fa9495bc49f08c7b42916bbef68527301d72053273376fb73fa62ff"
+    },
+    "60384.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "6301c882c7562c6e83d3d09ba7fc4db4b71fcc099d67e09bc4780af2056f729e"
+    },
+    "60825.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "B-WB-001"
+      ],
+      "note": "B-WB-001 FAIL: workbook.xml declares <sheet name=\"Module\" r:id=\"\"/> with no relationship (true structural defect; POI bug file).",
+      "overall": "FAIL",
+      "sha256": "5edd00c29d528fc987f50b86dd8ac407ec4e49f5a0d0b282662156ac726f4fa1"
+    },
+    "61034.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "I-PII-001"
+      ],
+      "note": "True positive: macOS user folder in xl/workbook.xml (absPath).",
+      "overall": "PASS_WITH_WARNINGS",
+      "sha256": "9b62e496695791931a51e0541e4fec1138e0b372a406ae7f87bb03bb5af5b2ce"
+    },
+    "61063.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "E-REC-001"
+      ],
+      "note": "E-REC-001 INCONCLUSIVE without a second engine: 0 of 1 stored results recalculated by the built-in evaluator, 1 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "c3e08940b17d4f0e1d2d278e26a4c59c4f4d66370ce6306aa930f31006473982"
+    },
+    "62629_target.xlsm": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "I-MAC-001",
+        "I-PII-001"
+      ],
+      "note": "Macro-enabled (I-MAC-001 FAIL under package profile) and workbook.xml contains a C:\\Users\\<user>\\ path (I-PII-001). Both true.",
+      "overall": "FAIL",
+      "sha256": "45734b66da5ae8c5268129b4ec7272d1850ac649afe1330fcb15b1962877e56c"
+    },
+    "64450.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "B-REL-002",
+        "I-EXT-001"
+      ],
+      "note": "True positive: pivot cache relationship without Id/Target (POI bug-repro file, no app.xml).",
+      "overall": "FAIL",
+      "sha256": "203eaf3275f3d4edaf000728defcece4bc44306852f27b59c9371e52d2338dec"
+    },
+    "64750.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "7f6de70efff0e048bca78f0aa9ca5e40f6d42b3acdeb5aea3d9612ffd4a37307"
+    },
+    "65016.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "B-OPC-002"
+      ],
+      "note": "B-OPC-002 WARN: [Content_Types].xml has an Override for '/.xml', a part that does not exist (true).",
+      "overall": "PASS_WITH_WARNINGS",
+      "sha256": "c66bdc4ea8135da1b05679ec2814952d10a01e35756fc0e768bcb1a199f13b03"
+    },
+    "Booleans.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "5803ffe3c16185b195d81bb475ed8b63623a4a19060f69165d97150708ec59da"
+    },
+    "ConditionalFormattingSamples.xlsx": {
+      "e_rec_001_with_libreoffice": "INCONCLUSIVE",
+      "flagged_rules": [
+        "D-HC-001",
+        "E-REC-001"
+      ],
+      "note": "D-HC-001 WARN: =(B3+(C3*3)+D3+(E3*3))/8 weights typed into the formula (true hard-codes; heuristic rule). E-REC-001 INCONCLUSIVE without a second engine: 330 of 352 stored results recalculated by the built-in evaluator, 22 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "8dfa997a642c00a1da8c0750c371f204553a98c537ca046028b052f9b424a074"
+    },
+    "CustomXMLMappings.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "6a5fbb160c7c9c2add5125ac07ceaf3f841d40e03d5c75025ab71946d49af289"
+    },
+    "DataTableCities.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "3b17486d4015b124423d38966a0aa88757b2177087941a905704b634204aed4e"
+    },
+    "DateFormatTests.xlsx": {
+      "e_rec_001_with_libreoffice": "INCONCLUSIVE",
+      "flagged_rules": [
+        "E-REC-001",
+        "I-PII-001"
+      ],
+      "note": "True positive: macOS user folder in xl/workbook.xml (absPath). E-REC-001 INCONCLUSIVE without a second engine: 0 of 45 stored results recalculated by the built-in evaluator, 45 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "16445dc0deba00671ee4315015a970d415ce9886da59c974532d946e99276c66"
+    },
+    "ExcelPivotTableSample.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "I-EXT-002",
+        "I-PII-001"
+      ],
+      "note": "True positives: data connection part (REVIEW); Windows user folder in xl/connections.xml.",
+      "overall": "REVIEW_REQUIRED",
+      "sha256": "f0ef1d61c9f3d8b27b18a876b8e24676314c6450ed64a725a7bfaa603fdd67e3"
+    },
+    "ExcelTables.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "D-HC-001"
+      ],
+      "note": "D-HC-001 WARN: =INT(B2/10) divides by a typed constant (true hard-code; heuristic rule).",
+      "overall": "PASS",
+      "sha256": "1e43011440eb39000d1751abaf9ded42d37b26f91b4f586a94bf91ce8ecbe9e5"
+    },
+    "ExcelWithAttachments.xlsm": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "I-MAC-001",
+        "I-OLE-001"
+      ],
+      "note": "True positive: VBA project and an embedded presentation.",
+      "overall": "FAIL",
+      "sha256": "34779a3208c1625d22058ae1f9dbe5afbde9c815785b77b1d883b4ef03ff42ee"
+    },
+    "Formatting.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "5a0aa7c36c53b22cd26e3eeb2ee49bf16f7e4101aafa8b1503a0778f4010ddbc"
+    },
+    "FormulaEvalTestData_Copy.xlsx": {
+      "e_rec_001_with_libreoffice": "INCONCLUSIVE",
+      "flagged_rules": [
+        "D-CACHE-001",
+        "D-ERR-001",
+        "D-HC-001",
+        "D-PAT-001",
+        "D-REF-001",
+        "D-VOL-001",
+        "E-REC-001",
+        "I-PII-001"
+      ],
+      "note": "POI formula-evaluation test sheet: deliberate error constants and #REF! arguments (D-ERR-001, D-REF-001 FAIL, true), formulas without cached values (D-CACHE-001), literal arguments (D-HC-001), INDIRECT/OFFSET (D-VOL-001), 4 deliberate one-off test formulas beside copied ones (D-PAT-001), C:\\Users path (I-PII-001). 5 INDIRECT/OFFSET cells have no dependents, so D-CYC-001 PASS is sound. E-REC-001 INCONCLUSIVE without a second engine: 1224 of 1295 stored results recalculated by the built-in evaluator, 71 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "FAIL",
+      "sha256": "01b21647d53501e8ec10f4eb522945d41ea3c8d1fdd57f8b0142ec34884c33eb"
+    },
+    "FormulaSheetRange.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "E-REC-001"
+      ],
+      "note": "E-REC-001 INCONCLUSIVE without a second engine: 0 of 2 stored results recalculated by the built-in evaluator, 2 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "1943a81a9d439e3bb843b66fd2f9bcdcf37e31232c850ea31d47681b5d5efa12"
+    },
+    "GroupTest.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "a14e6d478004720480cb99844fd6b00260c804bfa02b3da3f496e2c1fb5c8949"
+    },
+    "InlineStrings.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "bdfd54e82e7eec3a16bc12708dd2fbb8ebee12921215f6ed78fd32a84bfbfd74"
+    },
+    "MatrixFormulaEvalTestData.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "D-ERR-001",
+        "D-HC-001",
+        "E-REC-001",
+        "I-PII-001"
+      ],
+      "note": "True positives: stored #VALUE! results (deliberate in POI test data); Windows user folder (x15ac:absPath). D-HC-001 WARN: B130 is the array-constant formula ={1,2;3,4} (a typed value, true; heuristic rule). E-REC-001 INCONCLUSIVE without a second engine: 0 of 36 stored results recalculated by the built-in evaluator, 36 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "FAIL",
+      "sha256": "12f1dcef889c20fe54a09857790ba9803a7b061cc9fc5b85d0038cd6c86faa79"
+    },
+    "NewStyleConditionalFormattings.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "1e97af3b87636bd0a759c25439a21b928c2ff3b9a3c57ca49ae24cb1ccdb7e2f"
+    },
+    "NumberFormatTests.xlsx": {
+      "e_rec_001_with_libreoffice": "INCONCLUSIVE",
+      "flagged_rules": [
+        "E-REC-001",
+        "I-PII-001"
+      ],
+      "note": "True positive: macOS user folder in xl/workbook.xml (absPath). E-REC-001 INCONCLUSIVE without a second engine: 6 of 325 stored results recalculated by the built-in evaluator, 319 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "a11d437ee538abe36d630a4795dd30d5823a68dce02a404a45e085dd49c4435d"
+    },
+    "RepeatingRowsCols.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "ff67241b278977c97f8f540fe935e087763db0c0e404bd71777f913a3d698c0b"
+    },
+    "SampleSS.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "44f1b6ef310c370d4902ee3452e6174da25a67bdb09f47850d51b3287cb3db71"
+    },
+    "SimpleWithComments.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "d7d337b3436e863487d26439a57ef749950c599862325d7bce7e830acf1df0ba"
+    },
+    "SingleCellTable.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "I-PII-001"
+      ],
+      "note": "True positive: Windows user folder in xl/workbook.xml (absPath).",
+      "overall": "PASS_WITH_WARNINGS",
+      "sha256": "81703720d256b69aebfeefac6134e81fd1b014104408db752f0ff24d46e4ba61"
+    },
+    "StructuredReferences.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "I-PII-001"
+      ],
+      "note": "True positive: Windows user folder in xl/workbook.xml (absPath).",
+      "overall": "PASS_WITH_WARNINGS",
+      "sha256": "a746e336176f8157c50a0a3b017c4633b7b1d546bd1b8af0f8165a48d1bacc56"
+    },
+    "StructuredRefs-lots-with-lookups.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "C-HID-001",
+        "C-NAME-001",
+        "D-CYC-001",
+        "D-HC-001",
+        "D-VOL-001",
+        "I-EXT-001",
+        "I-EXT-002",
+        "I-PII-001"
+      ],
+      "note": "3,798 cells use INDIRECT(\"A\"&ROW(...)-1) and feed other formulas, so D-CYC-001 is INCONCLUSIVE (a hidden cycle cannot be excluded) and the overall verdict is REVIEW_REQUIRED via I-EXT-002 (query table). Also 3 unused names = dropdowns!#REF! (C-NAME-001 WARN (moved from D-REF-001 in v0.9.0)), external link [1]Dropdowns (I-EXT-001), hidden names (C-HID-001), literals (D-HC-001). All true.",
+      "overall": "REVIEW_REQUIRED",
+      "sha256": "09af82b9abae2ffcff04777b69cbb23dfd15df788426153bcfa1e9359c3552be"
+    },
+    "TestShiftRowSharedFormula.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "21f222c39b70fee2aad244b70a06123aa3bbd2e99ba29cfbc2ed157bcae095cd"
+    },
+    "TwoSheetsOneHidden.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "3e9749837cac5a19a7628d7e60c1a1c6d0ff7657f27fa7904b217b96e0dc534f"
+    },
+    "WithChart.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "51f27aabf7417f5aaa0542857b6bb56a92d4afbabdc5c63f084c06f92b67429d"
+    },
+    "WithConditionalFormatting.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "ead4aad13d2b975f795b50e7c8b7da443fb1525a8f9fa7347a5f09041a3ed426"
+    },
+    "WithDrawing.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "97b1ab359d6aecbe37864f30c85106e386f0a19bea8f290103927362a2701066"
+    },
+    "WithMoreVariousData.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "9cf5ac25bbe59ee30d954983e7803a854909be6d53e184933d4c47e8f6b248bb"
+    },
+    "WithTable.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "624b33056b0d2686f4264eb21281fc0245167490463d2fdeb556984c239f7fa8"
+    },
+    "WithTextBox.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "4626f09c5d870726d6c7837b37c2bbfe7376cb025f61648af39a63ee8be1b1be"
+    },
+    "WithThreeCharts.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "629b69bd250d9b4e173eb2088eb80b656b7748b0287cd7b0df0c2dc22c6af7b0"
+    },
+    "WithTwoCharts.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "7d29c92e9f7968a5bc9ec076458785295c24d13916b02b8a467c0a8fd013cddd"
+    },
+    "WithVariousData.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "1440a832bb810c09687d3498b841782964b0b697e9242428fed1072ab22d078a"
+    },
+    "atp.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "E-REC-001"
+      ],
+      "note": "E-REC-001 INCONCLUSIVE without a second engine: 2 of 7 stored results recalculated by the built-in evaluator, 5 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "32f3e668515150721147a1ee3a41c95b70beee7cc67dcbb005c8fca08f20d58f"
+    },
+    "chart_sheet.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "93e2d8663bc1a6b7d961f2a74440953ecdaadb1a3f171960129b730f7c935d3e"
+    },
+    "comments.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "6c0b2e28e42d80115d88ac70bf5a610a61bc325d5886a6689ddeee34eefe7a2d"
+    },
+    "evaluate_formula_with_structured_table_references.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "f460fced2f6bac1f5b4b7d400fd7f2e3ff379af478c01d26388744cefd37a93a"
+    },
+    "headerFooterTest.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "db7483ac7bc96d071db57ec6239d2c1b8593a5ef3c7f5b7418df0309753c1fe2"
+    },
+    "picture.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [
+        "B-OPC-002",
+        "B-REL-003"
+      ],
+      "note": "True positive: workbook relationship to a missing xl/connections.xml (non-Excel converter).",
+      "overall": "FAIL",
+      "sha256": "fea2f13189e87d06297d7b5313abca4d0b6cd8747d5ca450e4db11273b265279"
+    },
+    "protected_passtika.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_TESTED",
+      "flagged_rules": [
+        "A-INT-002"
+      ],
+      "note": "Encrypted OOXML: LOCKED_OR_ENCRYPTED.",
+      "overall": "INCONCLUSIVE",
+      "sha256": "e58713895915de62efead6d99018245cc5490cddd2493c84508b4a67fb001581"
+    },
+    "ref-56737.xlsx": {
+      "e_rec_001_with_libreoffice": "INCONCLUSIVE",
+      "flagged_rules": [
+        "E-REC-001",
+        "I-EXT-001"
+      ],
+      "note": "True positive: external workbook link (WARN under 'package'). E-REC-001 INCONCLUSIVE without a second engine: 4 of 7 stored results recalculated by the built-in evaluator, 3 not verified (reviewed: honest gap, no wrong value).",
+      "overall": "INCONCLUSIVE",
+      "sha256": "8d319dad6cbcd0d2279add01365d59f5ef4f5a60938d6dafdbe8d1cfbf47cc87"
+    },
+    "sample.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "7c88883ea9ff72d8f90239cb1a5f5d9744014b611d9b1588a090ba7629a381de"
+    },
+    "shared_formulas.xlsx": {
+      "e_rec_001_with_libreoffice": "PASS",
+      "flagged_rules": [
+        "C-NAME-001"
+      ],
+      "note": "C-NAME-001 WARN (moved from D-REF-001 in v0.9.0): 63 defined names are #REF! and unused (true). 40 shared-formula cells are expanded and analysed.",
+      "overall": "PASS",
+      "sha256": "31612d513b5ea5aaa69764779f87ac52588687770f3ccbf4b420ec21bc70561f"
+    },
+    "sharedhyperlink.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "91329edc5d293926c0294b6443449d90b3ac9d53a174c2f5c4d9e59ecea8fc73"
+    },
+    "styles.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "4b544c197c391a8eb1711e9c6a962fd6371a96815dded21aa2461d71e27a046c"
+    },
+    "unicodeSheetName.xlsx": {
+      "e_rec_001_with_libreoffice": "NOT_APPLICABLE",
+      "flagged_rules": [],
+      "overall": "PASS",
+      "sha256": "2d7414dd71e5b3e33602c19ad454f072771ea164d7477a3b3b4cddf6c622dc67"
+    }
+  },
+  "libreoffice_note": "e_rec_001_with_libreoffice is E-REC-001 under the same profile with LibreOffice 24.2.7.2 as second engine; checked only where LibreOffice is installed.",
+  "profile": "package",
+  "profile_overrides": {
+    "second_engine": "off"
+  }
+}
